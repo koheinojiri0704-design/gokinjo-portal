@@ -1,6 +1,7 @@
-import { Bookmark, Check, Clock } from "lucide-react";
+import { Bookmark, Check, Clock, Coffee, TrainFront } from "lucide-react";
 import { Link } from "react-router-dom";
 import type { AnchorId, Place, SavedEntry, VisitedEntry } from "../../lib/types.ts";
+import { formatUserRole } from "../../lib/privacy.ts";
 import { isLikelyOpenNow } from "../../lib/time.ts";
 import { getPlaceVisual } from "../lib/visuals.ts";
 import { WalkTimeChip } from "./WalkTimeChip.tsx";
@@ -24,6 +25,8 @@ export function PlaceCard({
 }: Props) {
   const openNow = isLikelyOpenNow(place.openingHours);
   const visual = getPlaceVisual(place);
+  const areaPill =
+    place.area === "home" ? "自宅周辺" : place.area === "office" ? "職場周辺" : "足を伸ばして";
 
   return (
     <article className="card card-interactive visual-card">
@@ -32,7 +35,7 @@ export function PlaceCard({
         <div className="visual-thumb-badges">
           <div style={{ display: "flex", gap: "5px", flexWrap: "wrap" }}>
             <span className="thumb-pill thumb-pill-gold">{place.category}</span>
-            {place.isStaple && <span className="thumb-pill">定番</span>}
+            <span className="thumb-pill">{areaPill}</span>
           </div>
           {openNow === true && <span className="thumb-pill">今営業中</span>}
         </div>
@@ -42,7 +45,14 @@ export function PlaceCard({
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: "10px" }}>
           <div style={{ minWidth: 0, flex: 1 }}>
             <div className="chip-row" style={{ marginBottom: "6px" }}>
-              <WalkTimeChip walkTimes={place.walkTimes} preferredAnchor={preferredAnchor} compact />
+              {place.area === "london" && place.transitNote ? (
+                <span className="chip chip-walk">
+                  <TrainFront size={12} aria-hidden="true" />
+                  <span>{place.transitNote}</span>
+                </span>
+              ) : (
+                <WalkTimeChip walkTimes={place.walkTimes} preferredAnchor={preferredAnchor} compact />
+              )}
               {visitedEntry && (
                 <span className="chip">
                   <Check size={12} aria-hidden="true" />
@@ -51,7 +61,7 @@ export function PlaceCard({
               )}
               {savedEntry && (
                 <span className="chip chip-gold">
-                  保存({savedEntry.savedBy === "wife" ? "妻" : "本人"})
+                  保存({formatUserRole(savedEntry.savedBy)})
                 </span>
               )}
             </div>
@@ -85,6 +95,16 @@ export function PlaceCard({
         <p className="line-clamp-2" style={{ fontSize: "13.5px", marginTop: "7px", color: "var(--ink-muted)" }}>
           {place.description}
         </p>
+
+        {place.cafeTip && (
+          <div className="crowd-tip-box" style={{ marginTop: "8px", fontSize: "12px" }}>
+            <span style={{ display: "inline-flex", alignItems: "center", gap: "5px", fontWeight: 600, color: "var(--accent)" }}>
+              <Coffee size={13} aria-hidden="true" />
+              <span>おすすめポイント:</span>
+            </span>{" "}
+            {place.cafeTip}
+          </div>
+        )}
 
         {showOfficeTip && (place.crowdTip || place.takeaway || place.afterWorkNote) && (
           <div

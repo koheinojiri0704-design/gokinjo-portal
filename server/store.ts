@@ -2,15 +2,16 @@ import fs from "node:fs";
 import path from "node:path";
 import type {
   AlertItem,
+  ChecklistSpot,
   CommuteLineStatus,
   CoupleState,
   CrimeAreaStats,
+  DealItem,
   EventItem,
   HistoryItem,
   OpeningItem,
   PipelineMeta,
   Place,
-  QuizItem,
   WalkRoute
 } from "../lib/types.ts";
 
@@ -41,8 +42,14 @@ export function loadRoutes(): WalkRoute[] {
   return readJson<WalkRoute[]>(path.join(DATA_DIR, "routes.json"), []);
 }
 
-export function loadQuiz(): QuizItem[] {
-  return readJson<QuizItem[]>(path.join(DATA_DIR, "quiz.json"), []);
+export function loadChecklist(): ChecklistSpot[] {
+  return readJson<ChecklistSpot[]>(path.join(DATA_DIR, "checklist.json"), []);
+}
+
+export function loadDeals(): DealItem[] {
+  const gen = readJson<DealItem[]>(path.join(GEN_DIR, "deals.json"), []);
+  if (gen.length > 0) return gen;
+  return readJson<DealItem[]>(path.join(DATA_DIR, "deals-curated.json"), []);
 }
 
 export function loadAlerts(): AlertItem[] {
@@ -76,16 +83,13 @@ export function loadPipelineMeta(): PipelineMeta | null {
 const DEFAULT_COUPLE_STATE: CoupleState = {
   saved: [],
   visited: {},
+  checklist: {},
   notifications: {
     safetyAndTransport: true,
     fridayHighlight: true,
     newOpenings: false
   },
   defaultAnchor: "home",
-  quiz: {
-    answeredIds: [],
-    correctIds: []
-  },
   updatedAt: new Date(0).toISOString()
 };
 
@@ -94,17 +98,13 @@ export function loadCoupleState(): CoupleState {
   return {
     saved: Array.isArray(raw.saved) ? raw.saved : [],
     visited: raw.visited && typeof raw.visited === "object" ? raw.visited : {},
+    checklist: raw.checklist && typeof raw.checklist === "object" ? raw.checklist : {},
     notifications: {
       safetyAndTransport: raw.notifications?.safetyAndTransport ?? true,
       fridayHighlight: raw.notifications?.fridayHighlight ?? true,
       newOpenings: raw.notifications?.newOpenings ?? false
     },
     defaultAnchor: raw.defaultAnchor === "office" ? "office" : "home",
-    quiz: {
-      answeredIds: Array.isArray(raw.quiz?.answeredIds) ? raw.quiz.answeredIds : [],
-      correctIds: Array.isArray(raw.quiz?.correctIds) ? raw.quiz.correctIds : [],
-      lastAnsweredDate: raw.quiz?.lastAnsweredDate
-    },
     updatedAt: raw.updatedAt ?? DEFAULT_COUPLE_STATE.updatedAt
   };
 }

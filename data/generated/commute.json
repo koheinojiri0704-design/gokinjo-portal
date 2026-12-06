@@ -3,13 +3,13 @@
     "lineId": "central",
     "name": "Central",
     "anchorGroup": "office",
-    "severityScore": 9,
-    "statusLabel": "Minor Delays",
-    "statusJa": "一部遅延",
-    "reason": "列車本数の調整等により、Centralの一部でやや遅れが出ています。",
+    "severityScore": 6,
+    "statusLabel": "Severe Delays",
+    "statusJa": "大幅遅延",
+    "reason": "White City〜Leytonstone and SEVERE DELAYS on the rest of the line while emergency services deal with a casualty on the track 間で一部区間運休があります（他区間や代替バスの案内が出ています）。",
     "isDisrupted": true,
     "officialUrl": "https://tfl.gov.uk/tube-dlr-overground/status",
-    "fetchedAt": "2026-12-06T14:47:33.385Z"
+    "fetchedAt": "2026-12-06T18:09:09.219Z"
   },
   {
     "lineId": "circle",
@@ -20,7 +20,7 @@
     "statusJa": "平常運転",
     "isDisrupted": false,
     "officialUrl": "https://tfl.gov.uk/tube-dlr-overground/status",
-    "fetchedAt": "2026-12-06T14:47:33.385Z"
+    "fetchedAt": "2026-12-06T18:09:09.219Z"
   },
   {
     "lineId": "district",
@@ -32,7 +32,7 @@
     "reason": "Turnham Green〜Richmond 間で一部区間運休があります（他区間や代替バスの案内が出ています）。",
     "isDisrupted": true,
     "officialUrl": "https://tfl.gov.uk/tube-dlr-overground/status",
-    "fetchedAt": "2026-12-06T14:47:33.385Z"
+    "fetchedAt": "2026-12-06T18:09:09.219Z"
   },
   {
     "lineId": "dlr",
@@ -43,7 +43,7 @@
     "statusJa": "平常運転",
     "isDisrupted": false,
     "officialUrl": "https://tfl.gov.uk/tube-dlr-overground/status",
-    "fetchedAt": "2026-12-06T14:47:33.385Z"
+    "fetchedAt": "2026-12-06T18:09:09.219Z"
   },
   {
     "lineId": "elizabeth",
@@ -54,7 +54,7 @@
     "statusJa": "平常運転",
     "isDisrupted": false,
     "officialUrl": "https://tfl.gov.uk/tube-dlr-overground/status",
-    "fetchedAt": "2026-12-06T14:47:33.385Z"
+    "fetchedAt": "2026-12-06T18:09:09.219Z"
   },
   {
     "lineId": "hammersmith-city",
@@ -65,7 +65,7 @@
     "statusJa": "平常運転",
     "isDisrupted": false,
     "officialUrl": "https://tfl.gov.uk/tube-dlr-overground/status",
-    "fetchedAt": "2026-12-06T14:47:33.385Z"
+    "fetchedAt": "2026-12-06T18:09:09.219Z"
   },
   {
     "lineId": "metropolitan",
@@ -76,7 +76,7 @@
     "statusJa": "平常運転",
     "isDisrupted": false,
     "officialUrl": "https://tfl.gov.uk/tube-dlr-overground/status",
-    "fetchedAt": "2026-12-06T14:47:33.385Z"
+    "fetchedAt": "2026-12-06T18:09:09.219Z"
   },
   {
     "lineId": "northern",
@@ -87,7 +87,7 @@
     "statusJa": "平常運転",
     "isDisrupted": false,
     "officialUrl": "https://tfl.gov.uk/tube-dlr-overground/status",
-    "fetchedAt": "2026-12-06T14:47:33.385Z"
+    "fetchedAt": "2026-12-06T18:09:09.219Z"
   },
   {
     "lineId": "waterloo-city",
@@ -99,6 +99,6 @@
     "reason": "平日（月〜金 06:00〜00:30頃）のみ運行のため、土日祝は終日運休です。",
     "isDisrupted": true,
     "officialUrl": "https://tfl.gov.uk/tube-dlr-overground/status",
-    "fetchedAt": "2026-12-06T14:47:33.385Z"
+    "fetchedAt": "2026-12-06T18:09:09.219Z"
   }
 ]

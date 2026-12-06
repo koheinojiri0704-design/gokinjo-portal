@@ -323,6 +323,198 @@
         }
       ],
       "updatedAt": "2026-12-06T09:30:00Z"
+    },
+    {
+      "id": "c-kew-christmas-2026",
+      "title": "Christmas at Kew 2026（王立植物園イルミネーション）",
+      "titleEn": "Christmas at Kew 2026",
+      "venue": "Royal Botanic Gardens, Kew (Zone 3)",
+      "area": "london",
+      "category": "季節",
+      "description": "世界遺産キュー・ガーデンの熱帯大温室や並木道が幻想的な光のトンネルに包まれる冬の人気トレイル（1月3日まで夕方〜22時開催）。",
+      "startsAt": "2026-12-06T16:20:00Z",
+      "endsAt": "2027-01-03T22:00:00Z",
+      "ticketNote": "要事前チケット予約（オフピーク £29.50〜 / ピーク £37〜）",
+      "stationNote": "District線 Kew Gardens駅 徒歩5分（またはOverground）",
+      "officialUrl": "https://www.kew.org/kew-gardens/whats-on/christmas",
+      "lat": 51.4787,
+      "lng": -0.2956,
+      "sources": [
+        {
+          "name": "Royal Botanic Gardens, Kew / Visit London",
+          "url": "https://www.visitlondon.com/things-to-do/event/39545651-christmas-at-kew",
+          "fetchedAt": "2026-12-06T12:00:00Z"
+        }
+      ],
+      "updatedAt": "2026-12-06T12:00:00Z"
+    },
+    {
+      "id": "c-kew-orchids-2027",
+      "title": "【先取り】Kew Gardens ラン祭り 2027「Amazon」",
+      "titleEn": "Kew Gardens Orchid Festival 2027: Amazon",
+      "venue": "Princess of Wales Conservatory (Kew Gardens)",
+      "area": "london",
+      "category": "季節",
+      "description": "真冬の2〜3月に暖かいガラス大温室で開催されるアマゾンがテーマの華やかなランの祭典。寒いロンドンの気分転換に最高です。",
+      "startsAt": "2027-02-06T10:00:00Z",
+      "endsAt": "2027-03-14T16:30:00Z",
+      "ticketNote": "園内入場券に含まれる（時間枠事前予約推奨）",
+      "stationNote": "District線 Kew Gardens駅 徒歩5分",
+      "officialUrl": "https://www.kew.org/kew-gardens/visit-kew-gardens",
+      "lat": 51.4787,
+      "lng": -0.2956,
+      "sources": [
+        {
+          "name": "Kew Gardens / Kew Orchid Festival 2027 案内",
+          "url": "https://www.kew.org/kew-gardens/visit-kew-gardens",
+          "fetchedAt": "2026-12-06T12:00:00Z"
+        }
+      ],
+      "updatedAt": "2026-12-06T12:00:00Z"
+    },
+    {
+      "id": "c-southbank-winter-market",
+      "title": "Southbank Centre ウィンター・マーケット",
+      "titleEn": "Southbank Centre Winter Market",
+      "venue": "Southbank Centre / Queen's Walk",
+      "area": "london",
+      "category": "マーケット",
+      "description": "テームズ川沿いに木製シャレーや多国籍ストリートフード、モルドワインの屋台が並ぶ冬の川辺散歩にぴったりの無料マーケット。",
+      "startsAt": "2026-12-06T11:00:00Z",
+      "endsAt": "2027-01-04T21:00:00Z",
+      "ticketNote": "入場無料（飲食・買い物は現地）",
+      "stationNote": "Waterloo駅 / Blackfriars駅経由（バス26番等で一本）",
+      "officialUrl": "https://www.southbankcentre.co.uk/activity/winter-market/",
+      "lat": 51.5067,
+      "lng": -0.1167,
+      "sources": [
+        {
+          "name": "Southbank Centre 公式サイト",
+          "url": "https://www.southbankcentre.co.uk/activity/winter-market/",
+          "fetchedAt": "2026-12-06T12:00:00Z"
+        }
+      ],
+      "updatedAt": "2026-12-06T12:00:00Z"
+    },
+    {
+      "id": "c-hampton-court-winter",
+      "title": "ハンプトン・コート宮殿 アイスリンク ＆ ウィンターパレス",
+      "titleEn": "Hampton Court Palace Ice Rink & Winter Palace",
+      "venue": "Hampton Court Palace (East Molesey)",
+      "area": "london",
+      "category": "季節",
+      "description": "テューダー朝の壮大な宮殿前庭に広がる屋外スケートリンクと冬期限定『Winter Palace』展示。週末の電車ミニトリップにおすすめです。",
+      "startsAt": "2026-12-06T10:00:00Z",
+      "endsAt": "2027-01-03T21:00:00Z",
+      "ticketNote": "スケート £13.50〜（宮殿入場券とは別予約）",
+      "stationNote": "Waterloo駅から電車直通35分（Hampton Court駅 徒歩5分）",
+      "officialUrl": "https://www.hamptoncourtpalaceicerink.co.uk/",
+      "lat": 51.4036,
+      "lng": -0.3378,
+      "sources": [
+        {
+          "name": "Hampton Court Palace Ice Rink 公式",
+          "url": "https://www.hamptoncourtpalaceicerink.co.uk/",
+          "fetchedAt": "2026-12-06T12:00:00Z"
+        }
+      ],
+      "updatedAt": "2026-12-06T12:00:00Z"
+    },
+    {
+      "id": "c-bath-christmas-market",
+      "title": "【電車で日帰り】バース・クリスマスマーケット 2026",
+      "titleEn": "Bath Christmas Market 2026",
+      "venue": "Bath Abbey & ジョージアン市街（世界遺産バース）",
+      "area": "london",
+      "category": "マーケット",
+      "description": "12月13日（日）まで開催！世界遺産バース修道院の周囲に200軒超の可愛い木製シャレーが並ぶ英国随一のクリスマスマーケット。朝一到着が快適です。",
+      "startsAt": "2026-12-06T10:00:00Z",
+      "endsAt": "2026-12-13T18:00:00Z",
+      "ticketNote": "入場無料（PaddingtonからGWR特急約80分・Two Together Railcard対象）",
+      "stationNote": "Paddington駅→Bath Spa駅（GWR直通約80分）徒歩5分",
+      "officialUrl": "https://www.bathchristmasmarket.co.uk/",
+      "lat": 51.3814,
+      "lng": -2.359,
+      "sources": [
+        {
+          "name": "Bath Christmas Market 公式",
+          "url": "https://www.bathchristmasmarket.co.uk/",
+          "fetchedAt": "2026-12-06T12:00:00Z"
+        }
+      ],
+      "updatedAt": "2026-12-06T12:00:00Z"
+    },
+    {
+      "id": "c-brighton-burning-clocks",
+      "title": "【電車で日帰り】ブライトン冬至ランタン祭り「Burning the Clocks」",
+      "titleEn": "Brighton Burning the Clocks",
+      "venue": "Brighton 市街 〜 海辺 Madeira Drive",
+      "area": "london",
+      "category": "季節",
+      "description": "12月21日（冬至の夜）限定！和紙と柳で作った手作り時計ランタンの大パレードが海辺へ向かうブライトンの名物冬祭りです。",
+      "startsAt": "2026-12-21T18:00:00Z",
+      "endsAt": "2026-12-21T21:00:00Z",
+      "ticketNote": "観覧無料（FarringdonからThameslink直通約65分）",
+      "stationNote": "Farringdon駅からThameslink直通約65分（Brighton駅）",
+      "officialUrl": "https://sussexexclusive.com/brightons-burning-the-clocks/",
+      "lat": 50.8225,
+      "lng": -0.1372,
+      "sources": [
+        {
+          "name": "Sussex Exclusive 開催案内",
+          "url": "https://sussexexclusive.com/brightons-burning-the-clocks/",
+          "fetchedAt": "2026-12-06T12:00:00Z"
+        }
+      ],
+      "updatedAt": "2026-12-06T12:00:00Z"
+    },
+    {
+      "id": "c-tate-modern-mendieta",
+      "title": "Tate Modern 大規模展「Ana Mendieta」＆ 金土 21時夜間開館",
+      "titleEn": "Ana Mendieta at Tate Modern",
+      "venue": "Tate Modern (Bankside)",
+      "area": "london",
+      "category": "展示",
+      "description": "自然と身体を表現した伝説的アーティストの大回顧展（1月10日まで）。Tate Modern は金・土曜21時まで開いており夜の川岸散歩と好相性です。",
+      "startsAt": "2026-12-06T10:00:00Z",
+      "endsAt": "2027-01-10T18:00:00Z",
+      "ticketNote": "常設展・タービンホール無料 / 企画展は要チケット",
+      "stationNote": "St Paul'sから徒歩またはBlackfriars駅徒歩7分（バス63/45系統等）",
+      "officialUrl": "https://www.tate.org.uk/whats-on/tate-modern/ana-mendieta",
+      "lat": 51.5076,
+      "lng": -0.0994,
+      "sources": [
+        {
+          "name": "Tate Modern 公式サイト",
+          "url": "https://www.tate.org.uk/whats-on/tate-modern/ana-mendieta",
+          "fetchedAt": "2026-12-06T12:00:00Z"
+        }
+      ],
+      "updatedAt": "2026-12-06T12:00:00Z"
+    },
+    {
+      "id": "c-greenwich-queens-house-skate",
+      "title": "世界遺産グリニッジ「Queen's House」アイスリンク",
+      "titleEn": "Queen's House Ice Rink Greenwich",
+      "venue": "Queen's House & Greenwich Park",
+      "area": "london",
+      "category": "季節",
+      "description": "白亜の歴史建築とロンドン・カナリーワーフの夜景を望む開放感抜群の屋外リンク。グリニッジ・マーケット食べ歩きとセットで半日楽しめます。",
+      "startsAt": "2026-12-06T10:00:00Z",
+      "endsAt": "2027-01-03T20:00:00Z",
+      "ticketNote": "滑走要予約（公園・海事博物館・クイーンズハウス自体は無料）",
+      "stationNote": "Bank駅からDLR約22分（Cutty Sark駅）／または船",
+      "officialUrl": "https://thequeenshouseicerink.com/ice-skating-london-christmas-2026/",
+      "lat": 51.4811,
+      "lng": -0.004,
+      "sources": [
+        {
+          "name": "The Queen's House Ice Rink 公式案内",
+          "url": "https://thequeenshouseicerink.com/ice-skating-london-christmas-2026/",
+          "fetchedAt": "2026-12-06T12:00:00Z"
+        }
+      ],
+      "updatedAt": "2026-12-06T12:00:00Z"
     }
   ],
   "openings": [

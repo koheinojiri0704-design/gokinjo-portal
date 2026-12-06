@@ -1,5 +1,9 @@
-import type { EventItem, Place, SavedEntry } from "./types.ts";
+import type { EventItem, Place, SavedEntry, UserRole } from "./types.ts";
 import { formatLondonDateTime } from "./time.ts";
+
+export function formatUserRole(role: UserRole): string {
+  return role === "wife" ? "香織" : "自分";
+}
 
 export const GENERAL_AREA_LABELS = {
   home: "Aldersgate St, EC1A 一帯",
@@ -53,7 +57,7 @@ export function buildSafeShareText(
   ];
 
   for (const entry of saved) {
-    const who = entry.savedBy === "wife" ? "妻" : "本人";
+    const who = formatUserRole(entry.savedBy);
     const prio = entry.priority === "high" ? "★優先" : entry.priority === "medium" ? "候補" : "メモ";
     if (entry.targetType === "place") {
       const p = placeMap.get(entry.targetId);

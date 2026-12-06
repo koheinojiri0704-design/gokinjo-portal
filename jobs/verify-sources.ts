@@ -1,6 +1,16 @@
 import fs from "node:fs";
 import path from "node:path";
-import type { AlertItem, EventItem, HistoryItem, OpeningItem, Place, QuizItem, SourceRef, WalkRoute } from "../lib/types.ts";
+import type {
+  AlertItem,
+  ChecklistSpot,
+  DealItem,
+  EventItem,
+  HistoryItem,
+  OpeningItem,
+  Place,
+  SourceRef,
+  WalkRoute
+} from "../lib/types.ts";
 import { containsForbiddenPersonalInfo } from "../lib/privacy.ts";
 
 interface AuditIssue {
@@ -61,13 +71,22 @@ async function main() {
     }
   }
 
+  let checklistCount = 0;
   for (const [fname, loader] of [
     ["data/history.json", (d: HistoryItem[]) => d.forEach((x) => checkSources("history.json", x.id, x.sources, JSON.stringify(x)))],
     ["data/routes.json", (d: WalkRoute[]) => d.forEach((x) => checkSources("routes.json", x.id, x.sources, JSON.stringify(x)))],
-    ["data/quiz.json", (d: QuizItem[]) => d.forEach((x) => checkSources("quiz.json", x.id, x.sources, JSON.stringify(x)))],
+    [
+      "data/checklist.json",
+      (d: ChecklistSpot[]) => {
+        checklistCount = d.length;
+        d.forEach((x) => checkSources("checklist.json", x.id, x.sources, JSON.stringify(x)));
+      }
+    ],
+    ["data/deals-curated.json", (d: DealItem[]) => d.forEach((x) => checkSources("deals-curated.json", x.id, x.sources, JSON.stringify(x)))],
     ["data/generated/events.json", (d: EventItem[]) => d.forEach((x) => checkSources("events.json", x.id, x.sources, JSON.stringify(x)))],
     ["data/generated/alerts.json", (d: AlertItem[]) => d.forEach((x) => checkSources("alerts.json", x.id, x.sources, JSON.stringify(x)))],
-    ["data/generated/openings.json", (d: OpeningItem[]) => d.forEach((x) => checkSources("openings.json", x.id, x.sources, JSON.stringify(x)))]
+    ["data/generated/openings.json", (d: OpeningItem[]) => d.forEach((x) => checkSources("openings.json", x.id, x.sources, JSON.stringify(x)))],
+    ["data/generated/deals.json", (d: DealItem[]) => d.forEach((x) => checkSources("deals.json", x.id, x.sources, JSON.stringify(x)))]
   ] as const) {
     const full = path.join(root, fname);
     if (fs.existsSync(full)) {
@@ -93,7 +112,7 @@ async function main() {
     console.error("Verification issues found:", issues);
     process.exit(1);
   }
-  console.log(`Source & privacy verification passed (places: ${places.length}).`);
+  console.log(`Source & privacy verification passed (places: ${places.length}, checklist: ${checklistCount}).`);
 }
 
 main().catch((err) => {

@@ -725,3 +725,82 @@
   flex-wrap: wrap;
   gap: 8px;
 }
+
+/* Checklist Progress & Crowd Tip Box */
+.progress-bar-track {
+  width: 100%;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--surface-muted);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent), var(--gold));
+  transition: width 280ms ease;
+}
+
+.crowd-tip-box {
+  background: color-mix(in srgb, var(--gold-soft) 55%, var(--surface-muted));
+  border: 1px solid color-mix(in srgb, var(--gold) 28%, var(--border));
+  border-radius: var(--radius-sm);
+  padding: 9px 11px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.stamp-btn {
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.stamp-btn:hover {
+  background: var(--surface-muted);
+}
+
+.stamp-btn.conquered {
+  background: var(--ok);
+  border-color: var(--ok);
+  color: #FAF7F2;
+}
+
+.stamp-btn.want {
+  background: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  color: var(--accent);
+}
+
+.deal-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+@media (max-width: 440px) {
+  .seg-tab {
+    font-size: 12.5px;
+    padding: 0 6px;
+    gap: 4px;
+  }
+}

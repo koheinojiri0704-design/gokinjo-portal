@@ -1,22 +1,22 @@
 {
-  "lastRunAt": "2026-12-06T14:47:33.385Z",
-  "lastSuccessfulRunAt": "2026-12-06T14:47:33.385Z",
+  "lastRunAt": "2026-12-06T18:09:09.219Z",
+  "lastSuccessfulRunAt": "2026-12-06T18:09:09.219Z",
   "sources": [
     {
       "id": "tfl",
       "name": "TfL 運行状況・道路規制",
       "ok": true,
       "itemCount": 17,
-      "lastSuccessAt": "2026-12-06T14:47:33.385Z",
-      "lastAttemptAt": "2026-12-06T14:47:33.385Z"
+      "lastSuccessAt": "2026-12-06T18:09:09.219Z",
+      "lastAttemptAt": "2026-12-06T18:09:09.219Z"
     },
     {
       "id": "police-news",
       "name": "City of London / Met Police",
       "ok": true,
       "itemCount": 2,
-      "lastSuccessAt": "2026-12-06T14:47:33.385Z",
-      "lastAttemptAt": "2026-12-06T14:47:33.385Z",
+      "lastSuccessAt": "2026-12-06T18:09:09.219Z",
+      "lastAttemptAt": "2026-12-06T18:09:09.219Z",
       "error": "City of London Police (Live): HTTP 403 (公式確認済みデータを保持)"
     },
     {
@@ -24,43 +24,51 @@
       "name": "Barbican Centre",
       "ok": true,
       "itemCount": 12,
-      "lastSuccessAt": "2026-12-06T14:47:33.385Z",
-      "lastAttemptAt": "2026-12-06T14:47:33.385Z"
+      "lastSuccessAt": "2026-12-06T18:09:09.219Z",
+      "lastAttemptAt": "2026-12-06T18:09:09.219Z"
     },
     {
       "id": "london-museum",
       "name": "London Museum (Smithfield)",
       "ok": true,
       "itemCount": 7,
-      "lastSuccessAt": "2026-12-06T14:47:33.385Z",
-      "lastAttemptAt": "2026-12-06T14:47:33.385Z"
+      "lastSuccessAt": "2026-12-06T18:09:09.219Z",
+      "lastAttemptAt": "2026-12-06T18:09:09.219Z"
     },
     {
       "id": "leadenhall",
       "name": "Leadenhall Market",
       "ok": true,
       "itemCount": 5,
-      "lastSuccessAt": "2026-12-06T14:47:33.385Z",
-      "lastAttemptAt": "2026-12-06T14:47:33.385Z"
+      "lastSuccessAt": "2026-12-06T18:09:09.219Z",
+      "lastAttemptAt": "2026-12-06T18:09:09.219Z"
     },
     {
       "id": "area-c",
       "name": "ロンドン必見イベント（公式確認済み）",
       "ok": true,
-      "itemCount": 12,
-      "lastSuccessAt": "2026-12-06T14:47:33.385Z",
-      "lastAttemptAt": "2026-12-06T14:47:33.385Z"
+      "itemCount": 20,
+      "lastSuccessAt": "2026-12-06T18:09:09.219Z",
+      "lastAttemptAt": "2026-12-06T18:09:09.219Z"
     },
     {
       "id": "openings",
       "name": "新店・閉店情報",
       "ok": true,
       "itemCount": 3,
-      "lastSuccessAt": "2026-12-06T14:47:33.385Z",
-      "lastAttemptAt": "2026-12-06T14:47:33.385Z"
+      "lastSuccessAt": "2026-12-06T18:09:09.219Z",
+      "lastAttemptAt": "2026-12-06T18:09:09.219Z"
+    },
+    {
+      "id": "deals",
+      "name": "電車・飛行機セール＆ロンドン耳より速報",
+      "ok": true,
+      "itemCount": 17,
+      "lastSuccessAt": "2026-12-06T18:09:09.219Z",
+      "lastAttemptAt": "2026-12-06T18:09:09.219Z"
     }
   ],
-  "newEventsCount": 34,
+  "newEventsCount": 0,
   "updatedEventsCount": 0,
-  "removedExpiredCount": 2
+  "removedExpiredCount": 3
 }

@@ -1,6 +1,14 @@
 import fs from "node:fs";
 import path from "node:path";
-import type { AlertItem, CommuteLineStatus, EventItem, OpeningItem, PipelineMeta, SourceRunStatus } from "../lib/types.ts";
+import type {
+  AlertItem,
+  CommuteLineStatus,
+  DealItem,
+  EventItem,
+  OpeningItem,
+  PipelineMeta,
+  SourceRunStatus
+} from "../lib/types.ts";
 import { mergeAndDedupeAlerts, mergeAndDedupeEvents } from "../lib/dedupe.ts";
 import { loadServerAnchorCoords } from "./compute-walk-times.ts";
 import { fetchTflData } from "./fetch-tfl.ts";
@@ -10,6 +18,7 @@ import { fetchLondonMuseumEvents } from "./fetch-london-museum.ts";
 import { fetchLeadenhallEvents } from "./fetch-leadenhall.ts";
 import { fetchAreaCEvents } from "./fetch-area-c.ts";
 import { fetchOpenings } from "./fetch-openings.ts";
+import { fetchDeals } from "./fetch-deals.ts";
 
 const GEN_DIR = path.resolve(process.cwd(), "data/generated");
 
@@ -36,6 +45,7 @@ export interface DailyJobSummary {
   alertsCount: number;
   eventsCount: number;
   openingsCount: number;
+  dealsCount: number;
 }
 
 export async function runDailyPipeline(now: Date = new Date()): Promise<DailyJobSummary> {
@@ -46,6 +56,7 @@ export async function runDailyPipeline(now: Date = new Date()): Promise<DailyJob
   const prevCommute = readJsonSafe<CommuteLineStatus[]>("commute.json", []);
   const prevEvents = readJsonSafe<EventItem[]>("events.json", []);
   const prevOpenings = readJsonSafe<OpeningItem[]>("openings.json", []);
+  const prevDeals = readJsonSafe<DealItem[]>("deals.json", []);
   const prevMeta = readJsonSafe<PipelineMeta | null>("pipeline-meta.json", null);
   const prevSourceMap = new Map((prevMeta?.sources ?? []).map((s) => [s.id, s]));
 
@@ -54,6 +65,7 @@ export async function runDailyPipeline(now: Date = new Date()): Promise<DailyJob
   const incomingEvents: EventItem[] = [];
   let commuteLines = prevCommute;
   let nextOpenings = prevOpenings;
+  let nextDeals = prevDeals;
 
   // 1. TfL
   try {
@@ -226,6 +238,31 @@ export async function runDailyPipeline(now: Date = new Date()): Promise<DailyJob
     });
   }
 
+  // 8. UK Travel Deals & London Insider Feeds
+  try {
+    const dealsRes = await fetchDeals(now);
+    nextDeals = dealsRes.deals;
+    sourceStatuses.push({
+      id: "deals",
+      name: "電車・飛行機セール＆ロンドン耳より速報",
+      ok: dealsRes.deals.length > 0,
+      itemCount: dealsRes.deals.length,
+      lastSuccessAt: attemptAt,
+      lastAttemptAt: attemptAt,
+      error: dealsRes.feedErrors.length > 0 ? dealsRes.feedErrors.join("; ") : undefined
+    });
+  } catch (e) {
+    sourceStatuses.push({
+      id: "deals",
+      name: "電車・飛行機セール＆ロンドン耳より速報",
+      ok: false,
+      itemCount: 0,
+      lastSuccessAt: prevSourceMap.get("deals")?.lastSuccessAt,
+      lastAttemptAt: attemptAt,
+      error: (e as Error).message
+    });
+  }
+
   const mergedAlerts = mergeAndDedupeAlerts(prevAlerts, incomingAlerts, now);
   const eventMerge = mergeAndDedupeEvents(prevEvents, incomingEvents, now);
 
@@ -252,13 +289,15 @@ export async function runDailyPipeline(now: Date = new Date()): Promise<DailyJob
   writeJsonAtomic("events.json", eventMerge.items);
   writeJsonAtomic("events-archive.json", nextArchive);
   writeJsonAtomic("openings.json", nextOpenings);
+  writeJsonAtomic("deals.json", nextDeals);
   writeJsonAtomic("pipeline-meta.json", meta);
 
   return {
     meta,
     alertsCount: mergedAlerts.length,
     eventsCount: eventMerge.items.length,
-    openingsCount: nextOpenings.length
+    openingsCount: nextOpenings.length,
+    dealsCount: nextDeals.length
   };
 }
 
@@ -266,7 +305,9 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   runDailyPipeline()
     .then((summary) => {
       console.log("Daily pipeline completed:");
-      console.log(`  Alerts: ${summary.alertsCount}, Events: ${summary.eventsCount}, Openings: ${summary.openingsCount}`);
+      console.log(
+        `  Alerts: ${summary.alertsCount}, Events: ${summary.eventsCount}, Openings: ${summary.openingsCount}, Deals: ${summary.dealsCount}`
+      );
       console.log(`  Added: ${summary.meta.newEventsCount}, Updated: ${summary.meta.updatedEventsCount}, Expired removed: ${summary.meta.removedExpiredCount}`);
       for (const s of summary.meta.sources) {
         console.log(`  - [${s.ok ? "OK" : "FAIL"}] ${s.name}: ${s.itemCount} items${s.error ? ` (${s.error})` : ""}`);

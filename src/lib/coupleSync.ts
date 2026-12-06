@@ -1,4 +1,11 @@
-import type { CoupleState, PriorityLevel, SavedEntry, UserRole, VisitedEntry } from "../../lib/types.ts";
+import type {
+  ChecklistProgressEntry,
+  CoupleState,
+  PriorityLevel,
+  SavedEntry,
+  UserRole,
+  VisitedEntry
+} from "../../lib/types.ts";
 
 interface CompactSavedEntry {
   i: string; // targetId
@@ -16,10 +23,19 @@ interface CompactVisitedEntry {
   u: string;
 }
 
+interface CompactChecklistEntry {
+  st: "c" | "w"; // conquered | want
+  d?: string; // visitedDate
+  m?: string; // memo
+  b: "h" | "w";
+  u: string;
+}
+
 interface CompactSyncPayload {
   v: 1;
   s?: CompactSavedEntry[];
   vis?: Record<string, CompactVisitedEntry>;
+  ck?: Record<string, CompactChecklistEntry>;
   qa?: string[];
   qc?: string[];
   u?: string;
@@ -63,8 +79,18 @@ export function encodeSyncPayload(state: CoupleState): string {
         }
       ])
     ),
-    qa: state.quiz.answeredIds,
-    qc: state.quiz.correctIds,
+    ck: Object.fromEntries(
+      Object.entries(state.checklist ?? {}).map(([k, v]) => [
+        k,
+        {
+          st: v.status === "conquered" ? "c" : "w",
+          ...(v.visitedDate ? { d: v.visitedDate } : {}),
+          ...(v.memo ? { m: v.memo } : {}),
+          b: encodeRole(v.updatedBy),
+          u: v.updatedAt
+        }
+      ])
+    ),
     u: state.updatedAt
   };
 
@@ -119,13 +145,25 @@ export function decodeSyncPayload(token: string): Partial<CoupleState> | null {
       }
     }
 
+    const checklist: Record<string, ChecklistProgressEntry> = {};
+    if (parsed.ck && typeof parsed.ck === "object") {
+      for (const [spotId, raw] of Object.entries(parsed.ck)) {
+        if (!raw || typeof raw !== "object") continue;
+        checklist[spotId] = {
+          spotId,
+          status: raw.st === "c" ? "conquered" : "want",
+          visitedDate: typeof raw.d === "string" ? raw.d : undefined,
+          memo: typeof raw.m === "string" ? raw.m : undefined,
+          updatedBy: decodeRole(raw.b),
+          updatedAt: typeof raw.u === "string" ? raw.u : new Date().toISOString()
+        };
+      }
+    }
+
     return {
       saved,
       visited,
-      quiz: {
-        answeredIds: Array.isArray(parsed.qa) ? parsed.qa.filter((x): x is string => typeof x === "string") : [],
-        correctIds: Array.isArray(parsed.qc) ? parsed.qc.filter((x): x is string => typeof x === "string") : []
-      },
+      checklist,
       updatedAt: typeof parsed.u === "string" ? parsed.u : new Date().toISOString()
     };
   } catch {
@@ -136,7 +174,7 @@ export function decodeSyncPayload(token: string): Partial<CoupleState> | null {
 export function mergeCoupleState(
   local: CoupleState,
   incoming: Partial<CoupleState>
-): { merged: CoupleState; addedSaved: number; addedVisited: number; addedQuiz: number } {
+): { merged: CoupleState; addedSaved: number; addedVisited: number; addedChecklist: number } {
   const savedMap = new Map<string, SavedEntry>();
   for (const entry of local.saved) {
     savedMap.set(`${entry.targetType}:${entry.targetId}`, entry);
@@ -165,14 +203,17 @@ export function mergeCoupleState(
     }
   }
 
-  const prevAnswered = new Set(local.quiz.answeredIds);
-  const nextAnswered = new Set(local.quiz.answeredIds);
-  let addedQuiz = 0;
-  for (const qid of incoming.quiz?.answeredIds ?? []) {
-    if (!prevAnswered.has(qid)) addedQuiz++;
-    nextAnswered.add(qid);
+  const mergedChecklist: Record<string, ChecklistProgressEntry> = { ...(local.checklist ?? {}) };
+  let addedChecklist = 0;
+  for (const [spotId, entry] of Object.entries(incoming.checklist ?? {})) {
+    const prev = mergedChecklist[spotId];
+    if (!prev) {
+      mergedChecklist[spotId] = entry;
+      addedChecklist++;
+    } else if (entry.updatedAt > prev.updatedAt) {
+      mergedChecklist[spotId] = entry;
+    }
   }
-  const nextCorrect = new Set([...local.quiz.correctIds, ...(incoming.quiz?.correctIds ?? [])]);
 
   const nowIso = new Date().toISOString();
   return {
@@ -180,16 +221,12 @@ export function mergeCoupleState(
       ...local,
       saved: Array.from(savedMap.values()),
       visited: mergedVisited,
-      quiz: {
-        ...local.quiz,
-        answeredIds: Array.from(nextAnswered),
-        correctIds: Array.from(nextCorrect)
-      },
+      checklist: mergedChecklist,
       updatedAt: nowIso
     },
     addedSaved,
     addedVisited,
-    addedQuiz
+    addedChecklist
   };
 }
 

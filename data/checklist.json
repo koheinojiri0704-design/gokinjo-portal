@@ -1,0 +1,663 @@
+[
+  {
+    "id": "chk-british-museum",
+    "name": "大英博物館",
+    "nameEn": "The British Museum",
+    "region": "london-classic",
+    "areaTag": "Bloomsbury",
+    "accessNote": "自宅周辺からバス243/55系統または徒歩約25分・地下鉄約12分",
+    "summary": "ロゼッタ・ストーンやパルテノン彫刻など人類史の至宝が無料で楽しめる世界屈指の博物館。何度分けて訪れても新しい発見があります。",
+    "bestSeason": "1月〜3月・11月の平日（夏休み7〜8月を除く通年）",
+    "bestTimeOfDay": "金曜 17:30〜20:30の夜間延長開館、または朝10:00開館直後（11〜15時は団体客で混みやすい）",
+    "durationHint": "ゆっくり2〜3時間（テーマ別に2〜3回に分けるのもおすすめ）",
+    "savingTip": "常設展無料（公式サイトで時間指定の無料予約を取ると入場スムーズ）",
+    "officialUrl": "https://www.britishmuseum.org/visit",
+    "imageKey": "smithfield",
+    "sources": [
+      {
+        "name": "The British Museum 公式",
+        "url": "https://www.britishmuseum.org/visit",
+        "fetchedAt": "2026-12-06T12:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "chk-tower-of-london",
+    "name": "ロンドン塔",
+    "nameEn": "Tower of London",
+    "region": "london-classic",
+    "areaTag": "Tower Hill",
+    "accessNote": "職場周辺から徒歩約12分・Circle / District線でTower Hill駅すぐ",
+    "summary": "約1000年の歴史を誇る世界遺産の城塞。英国王室の宝冠（クラウン・ジュエル）や衛兵ヨーマン・ウォーダーの案内は見応え抜群です。",
+    "bestSeason": "1月〜3月、または秋（9月中旬〜11月）。学校休暇と夏（7〜8月）は激混み",
+    "bestTimeOfDay": "開館直後の9:00（土日祝10:00）に入場し、最初にクラウン・ジュエルへ向かうのが鉄則",
+    "durationHint": "約2.5〜3.5時間",
+    "savingTip": "National Rail 2FOR1対象（要列車切符）／Farringdon等からの乗車条件は事前確認",
+    "officialUrl": "https://www.hrp.org.uk/tower-of-london/",
+    "imageKey": "london-landmark",
+    "sources": [
+      {
+        "name": "Historic Royal Palaces 公式",
+        "url": "https://www.hrp.org.uk/tower-of-london/",
+        "fetchedAt": "2026-12-06T12:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "chk-westminster-abbey",
+    "name": "ウェストミンスター寺院",
+    "nameEn": "Westminster Abbey",
+    "region": "london-classic",
+    "areaTag": "Westminster",
+    "accessNote": "Circle / District線でWestminster駅直結・自宅周辺から約22分",
+    "summary": "歴代英国王の戴冠式や王室行事が行われるゴシック建築の殿堂。詩人たちのコーナーや回廊の静謐な空気は圧巻です。",
+    "bestSeason": "1月〜3月・11月の平日",
+    "bestTimeOfDay": "9:30開館直後、または水曜夕方の延長拝観・日曜夕方の礼拝（Evensong・無料）も雰囲気抜群",
+    "durationHint": "約1.5〜2時間",
+    "savingTip": "公式オンライン事前予約で日時指定／夕方Evensong礼拝は観光見学とは別に無料参列可",
+    "officialUrl": "https://www.westminster-abbey.org/visit-us",
+    "imageKey": "london-landmark",
+    "sources": [
+      {
+        "name": "Westminster Abbey 公式",
+        "url": "https://www.westminster-abbey.org/visit-us",
+        "fetchedAt": "2026-12-06T12:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "chk-st-pauls-cathedral",
+    "name": "セント・ポール大聖堂",
+    "nameEn": "St Paul's Cathedral",
+    "region": "london-classic",
+    "areaTag": "City of London",
+    "accessNote": "自宅周辺・職場周辺どちらからも徒歩約12〜14分",
+    "summary": "クリストファー・レン設計の大ドームを戴くシティーの象徴。回廊から528段を上るゴールデン・ギャラリーの絶景は一度登る価値あり。",
+    "bestSeason": "晴れた冬〜春・秋の平日午前",
+    "bestTimeOfDay": "火〜土 8:30の開門直後（月曜は10:00開門・夕方Evensong見学のみ無料枠あり）",
+    "durationHint": "約1.5〜2時間（ドーム展望含む）",
+    "savingTip": "National Rail 2FOR1対象日あり／シティー在住・勤務者割引やEvensongも活用可",
+    "officialUrl": "https://www.stpauls.co.uk/visit",
+    "imageKey": "london-landmark",
+    "sources": [
+      {
+        "name": "St Paul's Cathedral 公式",
+        "url": "https://www.stpauls.co.uk/visit",
+        "fetchedAt": "2026-12-06T12:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "chk-national-gallery",
+    "name": "ナショナル・ギャラリー",
+    "nameEn": "The National Gallery",
+    "region": "london-classic",
+    "areaTag": "Trafalgar Square",
+    "accessNote": "バスまたは地下鉄で約20分（Charing Cross / Embankment駅すぐ）",
+    "summary": "ゴッホ『ひまわり』、ターナー、モネなど西洋絵画の名作2,300点超が常設無料。雨の日の贅沢なデートスポットにも最適です。",
+    "bestSeason": "通年（雨の週末にも最適）",
+    "bestTimeOfDay": "金曜 18:00〜21:00のFriday Lates（生演奏や静かな夜の鑑賞が人気）、または平日10:00直後",
+    "durationHint": "約1.5〜2.5時間",
+    "savingTip": "常設展無料（公式事前予約推奨）",
+    "officialUrl": "https://www.nationalgallery.org.uk/visiting",
+    "imageKey": "westend",
+    "sources": [
+      {
+        "name": "The National Gallery 公式",
+        "url": "https://www.nationalgallery.org.uk/visiting",
+        "fetchedAt": "2026-12-06T12:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "chk-tate-modern",
+    "name": "テート・モダン",
+    "nameEn": "Tate Modern",
+    "region": "london-classic",
+    "areaTag": "Bankside",
+    "accessNote": "St Paul'sからミレニアム橋を渡ってすぐ（Blackfriars駅から徒歩7分・バス63番等）",
+    "summary": "旧発電所を改装した世界最大級の現代美術館。巨大なタービンホールと展望テラスからのセント・ポール眺めが心地よい場所です。",
+    "bestSeason": "通年（冬の日暮れ前の展望景色も綺麗）",
+    "bestTimeOfDay": "金・土は21:00まで開館。18:00以降の夕方〜夜は観光客が引き、館内が一気に静かになります",
+    "durationHint": "約1.5〜2.5時間",
+    "savingTip": "常設コレクション・タービンホール入場無料（予約不要）",
+    "officialUrl": "https://www.tate.org.uk/visit/tate-modern",
+    "imageKey": "london-landmark",
+    "sources": [
+      {
+        "name": "Tate Modern 公式",
+        "url": "https://www.tate.org.uk/visit/tate-modern",
+        "fetchedAt": "2026-12-06T12:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "chk-vam-museum",
+    "name": "ヴィクトリア＆アルバート博物館（V&A）",
+    "nameEn": "Victoria and Albert Museum",
+    "region": "london-classic",
+    "areaTag": "South Kensington",
+    "accessNote": "Barbican等からCircle / District線でSouth Kensington駅約25分",
+    "summary": "工芸・ファッション・デザイン・建築の宝庫。世界で最初に館内レストランを作った歴史あるカフェルームはティータイムにも最高です。",
+    "bestSeason": "通年",
+    "bestTimeOfDay": "金曜 18:00〜22:00の夜間延長開館（特に月末金曜のFriday Late）、または平日10:00開館時",
+    "durationHint": "約2〜3時間",
+    "savingTip": "常設展無料（企画展のみ有料・Membersは無料）",
+    "officialUrl": "https://www.vam.ac.uk/visit",
+    "imageKey": "barbican-arts",
+    "sources": [
+      {
+        "name": "V&A 公式",
+        "url": "https://www.vam.ac.uk/visit",
+        "fetchedAt": "2026-12-06T12:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "chk-natural-history-museum",
+    "name": "ロンドン自然史博物館",
+    "nameEn": "Natural History Museum",
+    "region": "london-classic",
+    "areaTag": "South Kensington",
+    "accessNote": "South Kensington駅から地下連絡通路で徒歩約5分",
+    "summary": "大聖堂のような中央ホール（ヒンツェ・ホール）のシロナガスクジラ骨格は圧巻。恐竜から鉱物まで大人の知的好奇心も刺激されます。",
+    "bestSeason": "1月〜3月・秋の平日（英国の学校休み期間 half-term は大混雑のため回避推奨）",
+    "bestTimeOfDay": "平日10:00開館直後、または最終入館前の15:30〜17:50がもっとも落ち着いて回れます",
+    "durationHint": "約2時間",
+    "savingTip": "入場無料（公式事前チケット予約がほぼ必須・当日列を大幅短縮）",
+    "officialUrl": "https://www.nhm.ac.uk/visit.html",
+    "imageKey": "smithfield",
+    "sources": [
+      {
+        "name": "Natural History Museum 公式",
+        "url": "https://www.nhm.ac.uk/visit.html",
+        "fetchedAt": "2026-12-06T12:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "chk-kew-gardens",
+    "name": "キュー・ガーデン（王立植物園）",
+    "nameEn": "Royal Botanic Gardens, Kew",
+    "region": "london-around",
+    "areaTag": "Kew (Zone 3)",
+    "accessNote": "District線でKew Gardens駅（徒歩5分）、またはWaterlooから鉄道でKew Bridge駅",
+    "summary": "世界遺産の広大な王立植物園。大温室パームハウス、空中歩道ツリートップ・ウォークウェイ、冬のChristmasライト＆2月のラン祭りが名物。",
+    "bestSeason": "春（桜・新緑 4〜5月）、紅葉の秋（10〜11月）、冬イルミネーション（11〜1月初旬）＆2月ラン祭り",
+    "bestTimeOfDay": "開園10:00ちょうどに入り、正午前に人気の大温室（Palm House / Princess of Wales）へ",
+    "durationHint": "半日（約3〜4時間）",
+    "savingTip": "2人でよく行くならKew年間会員やTwo Together鉄道割引＋平日オフピーク活用がお得",
+    "officialUrl": "https://www.kew.org/kew-gardens/visit-kew-gardens",
+    "imageKey": "city-garden",
+    "sources": [
+      {
+        "name": "Kew Gardens 公式",
+        "url": "https://www.kew.org/kew-gardens/visit-kew-gardens",
+        "fetchedAt": "2026-12-06T12:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "chk-borough-bankside",
+    "name": "バラ・マーケット ＆ バンクサイド",
+    "nameEn": "Borough Market & Bankside",
+    "region": "london-classic",
+    "areaTag": "London Bridge",
+    "accessNote": "Bank駅からNorthern線で1駅（約5分）、またはロンドン橋を渡って徒歩18分",
+    "summary": "ロンドン最古のグルメ市場とテームズ川南岸の散策エリア。Monmouth Coffee の一杯片手に食べ歩きとシェイクスピア・グローブ周辺散歩を楽しめます。",
+    "bestSeason": "通年（火〜土が市場賑わい、月曜は一部屋台のみ）",
+    "bestTimeOfDay": "水・木・金曜の 9:30〜11:15（12:00〜14:30の土曜昼前後は激混みのため早めが快適）",
+    "durationHint": "約1.5〜2.5時間",
+    "savingTip": "市場入場無料・バンクサイド川沿い散歩とTate Modernを組み合わせると半日大充実",
+    "officialUrl": "https://boroughmarket.org.uk/visit-us/",
+    "imageKey": "cafe",
+    "sources": [
+      {
+        "name": "Borough Market 公式",
+        "url": "https://boroughmarket.org.uk/visit-us/",
+        "fetchedAt": "2026-12-06T12:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "chk-greenwich",
+    "name": "グリニッジ天文台 ＆ 旧王立海軍大学",
+    "nameEn": "Greenwich Observatory & Old Royal Naval College",
+    "region": "london-around",
+    "areaTag": "Greenwich",
+    "accessNote": "Bank駅からDLRでCutty Sark駅へ約22分、またはThames Clipper船旅",
+    "summary": "世界遺産の町。本初子午線を跨げる王立天文台、息を呑むPainted Hall、休日賑わうグリニッジ・マーケットを1日で満喫できます。",
+    "bestSeason": "4月〜6月・9〜10月の晴れた週末（12月はQueen's Houseスケートも）",
+    "bestTimeOfDay": "朝10:00頃に丘の上の天文台へ先に向かい、昼前にマーケット・川沿いへ下りるのがおすすめ",
+    "durationHint": "半日〜1日（約4〜5時間）",
+    "savingTip": "国立海事博物館・クイーンズハウス・公園丘上展望は無料／海軍大学Painted Hallは2FOR1対象日あり",
+    "officialUrl": "https://www.rmg.co.uk/plan-your-visit",
+    "imageKey": "london-landmark",
+    "sources": [
+      {
+        "name": "Royal Museums Greenwich 公式",
+        "url": "https://www.rmg.co.uk/plan-your-visit",
+        "fetchedAt": "2026-12-06T12:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "chk-hampton-court",
+    "name": "ハンプトン・コート宮殿",
+    "nameEn": "Hampton Court Palace",
+    "region": "london-around",
+    "areaTag": "East Molesey (Zone 6)",
+    "accessNote": "Waterloo駅からSouth Western Railway直通約35分（Contactless / Oyster利用可）",
+    "summary": "ヘンリー8世の壮麗なチューダー朝宮殿。大厨房、迷路（メイズ）、大庭園まであり、電車ですぐ非日常トリップができます。",
+    "bestSeason": "4〜6月の庭園花期、または12〜1月初旬のウィンターパレス＆屋外スケート",
+    "bestTimeOfDay": "水〜日の朝10:00開館直後（1月〜2月は半額キャンペーン実施年も多いので要チェック）",
+    "durationHint": "半日（約3.5〜4.5時間）",
+    "savingTip": "公式早割・半額キャンペーンやNational Rail 2FOR1対象日の活用が狙い目",
+    "officialUrl": "https://www.hrp.org.uk/hampton-court-palace/",
+    "imageKey": "uk-countryside",
+    "sources": [
+      {
+        "name": "Historic Royal Palaces 公式",
+        "url": "https://www.hrp.org.uk/hampton-court-palace/",
+        "fetchedAt": "2026-12-06T12:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "chk-hampstead-heath",
+    "name": "ハムステッド・ヒース ＆ ケンウッド・ハウス",
+    "nameEn": "Hampstead Heath & Kenwood House",
+    "region": "london-around",
+    "areaTag": "Hampstead",
+    "accessNote": "Moorgate / BankからNorthern線でHampstead駅またはBelsize Park駅約20分",
+    "summary": "「パーラメント・ヒル」からロンドン全体を見渡す大草原と、レンブラントやフェルメール作品を所蔵する無料の貴族邸宅ケンウッド・ハウス。",
+    "bestSeason": "新緑の5〜6月、黄金色に染まる10〜11月の晴天日",
+    "bestTimeOfDay": "午前9:30〜11:30にヒース散策→村のベーカリーやパブでランチ→午後ケンウッド鑑賞",
+    "durationHint": "約3〜4時間",
+    "savingTip": "ヒースもケンウッド・ハウスも完全無料（Londonバス・地下鉄のみ）",
+    "officialUrl": "https://www.english-heritage.org.uk/visit/places/kenwood/",
+    "imageKey": "city-garden",
+    "sources": [
+      {
+        "name": "English Heritage 公式",
+        "url": "https://www.english-heritage.org.uk/visit/places/kenwood/",
+        "fetchedAt": "2026-12-06T12:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "chk-richmond-park",
+    "name": "リッチモンド公園 ＆ ピーターシャム・ナーサリーズ",
+    "nameEn": "Richmond Park & Petersham Nurseries",
+    "region": "london-around",
+    "areaTag": "Richmond (Zone 4)",
+    "accessNote": "District線またはWaterlooからSouth Western RailwayでRichmond駅約20〜35分",
+    "summary": "野生の鹿の群れが暮らす王立公園と、温室カフェ＆雑貨で有名な「ピーターシャム・ナーサリーズ」を組み合わせる極上の週末散歩コース。",
+    "bestSeason": "ツツジ咲く5月のIsabella Plantation、または10〜11月の鹿の季節＆紅葉",
+    "bestTimeOfDay": "午前9:30〜11:30に公園の丘へ→12:00前後に川沿い＆ピーターシャムのティーハウスへ",
+    "durationHint": "半日（約4時間）",
+    "savingTip": "公園入場無料／ピーターシャム・レストランは人気のため早め予約が安心",
+    "officialUrl": "https://www.royalparks.org.uk/visit/parks/richmond-park",
+    "imageKey": "city-garden",
+    "sources": [
+      {
+        "name": "The Royal Parks 公式",
+        "url": "https://www.royalparks.org.uk/visit/parks/richmond-park",
+        "fetchedAt": "2026-12-06T12:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "chk-columbia-road",
+    "name": "コロンビア・ロード・フラワーマーケット",
+    "nameEn": "Columbia Road Flower Market",
+    "region": "london-around",
+    "areaTag": "Shoreditch / Bethnal Green",
+    "accessNote": "自宅周辺からバス55番または徒歩約25分、Overground Hoxton駅から徒歩約10分",
+    "summary": "毎週日曜だけ開かれるロンドン一有名な花市場。花束を抱えてショーディッチのカフェへ流れるのが最高にロンドンらしい日曜朝です。",
+    "bestSeason": "通年（春4〜5月、クリスマスリース並ぶ12月が特に華やか）",
+    "bestTimeOfDay": "日曜 8:15〜9:30の早朝（11:00〜13:30は大混雑で歩けなくなるほど）／閉店前の14:30頃は値下げも",
+    "durationHint": "約1.5時間（ショーディッチ散歩と合わせて2.5時間）",
+    "savingTip": "入場無料（小銭・エコバッグ持参推奨）",
+    "officialUrl": "https://columbiaroad.info/",
+    "imageKey": "city-garden",
+    "sources": [
+      {
+        "name": "Columbia Road Flower Market 公式",
+        "url": "https://columbiaroad.info/",
+        "fetchedAt": "2026-12-06T12:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "chk-little-venice",
+    "name": "リトル・ヴェニス ＆ リージェンツ運河散歩",
+    "name": "Little Venice & Regent's Canal Walk",
+    "nameEn": "Little Venice & Regent's Canal",
+    "region": "london-around",
+    "areaTag": "Paddington 〜 Camden",
+    "accessNote": "Farringdon駅からElizabeth lineでPaddington駅約10分・徒歩5分",
+    "summary": "カラフルなナローボートが浮かぶ都会のオアシス「リトル・ヴェニス」から、リージェンツ運河沿いにカムデンまで歩く爽やかな水辺散歩。",
+    "bestSeason": "春4月〜秋10月の晴れた週末",
+    "bestTimeOfDay": "朝10:00〜昼12:00（カムデン・マーケット着前に朝の静かな水面を楽しめます）",
+    "durationHint": "約2時間",
+    "savingTip": "運河ウォーク無料（Elizabeth line利用なら片道10分で起点に到着）",
+    "officialUrl": "https://canalrivertrust.org.uk/things-to-do/walking/canal-and-river-walks-near-me/little-venice-to-camden-walk",
+    "imageKey": "city-garden",
+    "sources": [
+      {
+        "name": "Canal & River Trust 公式",
+        "url": "https://canalrivertrust.org.uk/things-to-do/walking/canal-and-river-walks-near-me/little-venice-to-camden-walk",
+        "fetchedAt": "2026-12-06T12:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "chk-highgate",
+    "name": "ハイゲート・ビレッジ ＆ 歴史墓地",
+    "nameEn": "Highgate Village & Cemetery",
+    "region": "london-around",
+    "areaTag": "Highgate",
+    "accessNote": "Northern線でArchwayまたはHighgate駅約20分",
+    "summary": "ヴィクトリア朝の神秘的な森に囲まれた歴史墓地と、高台の可愛らしい村並み・パブ巡りが楽しめる北ロンドンの穴場スポット。",
+    "bestSeason": "秋（10〜11月）または初夏（5〜6月）の午前中",
+    "bestTimeOfDay": "10:00開門直後のガイドツアー、または人の少ない平日午後早め",
+    "durationHint": "約2.5時間",
+    "savingTip": "事前オンラインチケット購入で並ばず入場可",
+    "officialUrl": "https://highgatecemetery.org/visit",
+    "imageKey": "city-garden",
+    "sources": [
+      {
+        "name": "Highgate Cemetery 公式",
+        "url": "https://highgatecemetery.org/visit",
+        "fetchedAt": "2026-12-06T12:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "chk-windsor-castle",
+    "name": "ウィンザー城 ＆ イートンの街歩き",
+    "nameEn": "Windsor Castle & Eton",
+    "region": "uk-daytrip",
+    "areaTag": "Berkshire（電車約50分）",
+    "accessNote": "FarringdonからElizabeth lineでSlough乗り換え約45分（またはWaterloo直通）",
+    "summary": "現存する世界最古・最大の居城「ウィンザー城」。セント・ジョージ礼拝堂と、川を渡った先の歴史あるイートン校周辺の街並みも魅力です。",
+    "bestSeason": "1月〜3月・11月〜12月（クリスマス装飾が見事。火・水曜は休館なので要注意！）",
+    "bestTimeOfDay": "開館10:00枠を事前予約（衛兵交代を見る日は10:30までに城内待機が吉）",
+    "durationHint": "半日〜1日（約4〜5時間）",
+    "savingTip": "Two Together / Network Railcard＋公式事前予約で当日窓口より安価（年パス転換も可能）",
+    "officialUrl": "https://www.rct.uk/visit/windsor-castle",
+    "imageKey": "uk-countryside",
+    "sources": [
+      {
+        "name": "Royal Collection Trust 公式",
+        "url": "https://www.rct.uk/visit/windsor-castle",
+        "fetchedAt": "2026-12-06T12:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "chk-oxford",
+    "name": "オックスフォード（ボドリアン図書館 ＆ カレッジ巡り）",
+    "nameEn": "Oxford & Historic Colleges",
+    "region": "uk-daytrip",
+    "areaTag": "Oxfordshire（電車約55分）",
+    "accessNote": "Paddington駅からGWR特急で約55分（またはMaryleboneからChiltern線）",
+    "summary": "蜂蜜色の石造りカレッジが立ち並ぶ学園都市。クライスト・チャーチやボドリアン図書館、屋根付きマーケットでのランチが楽しい日帰り旅です。",
+    "bestSeason": "4月〜6月・9月〜10月（大学試験期を除く春・初秋）",
+    "bestTimeOfDay": "朝9:30〜10:00に着く電車に乗り、カレッジ開門に合わせて午前に主要建築を回るのが快適",
+    "durationHint": "日帰り1日（約5〜7時間）",
+    "savingTip": "Two Together / Network Railcardで電車1/3オフ／オフピーク日帰り券がお得",
+    "officialUrl": "https://www.experienceoxfordshire.org/",
+    "imageKey": "uk-countryside",
+    "sources": [
+      {
+        "name": "Experience Oxfordshire 公式",
+        "url": "https://www.experienceoxfordshire.org/",
+        "fetchedAt": "2026-12-06T12:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "chk-cambridge",
+    "name": "ケンブリッジ ＆ ケム川パンティング",
+    "nameEn": "Cambridge & River Cam Punting",
+    "region": "uk-daytrip",
+    "areaTag": "Cambridgeshire（電車約50分）",
+    "accessNote": "King's Cross駅またはLiverpool Street駅から直通約50〜70分",
+    "summary": "キングス・カレッジ礼拝堂の荘厳な扇型ヴォールトと、ザ・バックスを川から眺めるパンティング（舟遊び）は2人の思い出にぴったりの日帰り旅。",
+    "bestSeason": "5月〜9月の晴天日（特に初夏の新緑・秋10月のツタ紅葉も美しい）",
+    "bestTimeOfDay": "10:00〜11:30に礼拝堂と街中心→昼前に川沿いでパンティングが最も静か",
+    "durationHint": "日帰り1日（約5〜7時間）",
+    "savingTip": "King's CrossからTwo Together Railcard + Great Northern早割で往復割安",
+    "officialUrl": "https://www.visitcambridge.org/",
+    "imageKey": "uk-countryside",
+    "sources": [
+      {
+        "name": "Visit Cambridge 公式",
+        "url": "https://www.visitcambridge.org/",
+        "fetchedAt": "2026-12-06T12:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "chk-bath",
+    "name": "バース（ローマ浴場 ＆ ジョージアン建築の街）",
+    "nameEn": "Bath & The Roman Baths",
+    "region": "uk-daytrip",
+    "areaTag": "Somerset（電車約80分）",
+    "accessNote": "Paddington駅からGWR特急でBath Spa駅直通約1時間20分",
+    "summary": "街全体が世界遺産。湯気の立つ古代ローマ浴場と、ロイヤル・クレセントの優雅な曲線建築、温泉スパ（Thermae Bath Spa）も楽しめます。",
+    "bestSeason": "春（4〜5月）、秋（9〜10月）、または11月下旬〜12月中旬のクリスマスマーケット期",
+    "bestTimeOfDay": "9:00〜10:00台にローマ浴場へ入場（昼前後は入場待ちが伸びやすいため朝一が必須）",
+    "durationHint": "日帰り1日（約6〜8時間）",
+    "savingTip": "GWR Advance早割＋Two Together Railcardで乗車約12週間前に取ると大幅節約",
+    "officialUrl": "https://www.romanbaths.co.uk/",
+    "imageKey": "uk-countryside",
+    "sources": [
+      {
+        "name": "The Roman Baths 公式",
+        "url": "https://www.romanbaths.co.uk/",
+        "fetchedAt": "2026-12-06T12:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "chk-brighton",
+    "name": "ブライトン（ロイヤル・パビリオン ＆ ザ・レーンズ）",
+    "nameEn": "Brighton & Royal Pavilion",
+    "region": "uk-daytrip",
+    "areaTag": "East Sussex（電車約60分）",
+    "accessNote": "Farringdon駅からThameslink直通約65分（乗り換えなし・自宅から超便利！）",
+    "summary": "インド風の豪華宮殿ロイヤル・パビリオンと、アンティークや独立系カフェが密集する小道「The Lanes」、海風感じる桟橋への気軽な海辺旅。",
+    "bestSeason": "5月〜9月の海日和、および12月21日の冬至ランタン祭り",
+    "bestTimeOfDay": "午前10:00発のThameslinkで到着→午前中にパビリオン見学→午後レーンズ＆海辺散歩",
+    "durationHint": "日帰り約5〜6時間",
+    "savingTip": "Farringdonから直通Thameslink＋Network Railcard（土日も1/3オフ適用可）",
+    "officialUrl": "https://brightonmuseums.org.uk/visit/royal-pavilion-garden/",
+    "imageKey": "uk-countryside",
+    "sources": [
+      {
+        "name": "Brighton & Hove Museums 公式",
+        "url": "https://brightonmuseums.org.uk/visit/royal-pavilion-garden/",
+        "fetchedAt": "2026-12-06T12:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "chk-seven-sisters",
+    "name": "セブン・シスターズ（白亜の断崖ハイキング）",
+    "nameEn": "Seven Sisters Country Park",
+    "region": "uk-daytrip",
+    "areaTag": "East Sussex（電車＋バス約1時間45分）",
+    "accessNote": "Farringdon/St Pancras等→BrightonまたはEastbourne駅から12/12Xバスで直通",
+    "summary": "真っ白なチョークの断崖絶壁と碧い海、緑の牧草地が織りなす英国屈指の絶景海岸トレイル。都会の疲れが一瞬で吹き飛びます。",
+    "bestSeason": "5月〜9月の無風〜微風の晴天日（冬・強風時は防風防寒必須）",
+    "bestTimeOfDay": "午前9:30〜10:30にトレイル開始→海辺バーリン・ギャップのティールーム着後、日没前に帰路へ",
+    "durationHint": "日帰り1日（歩く時間約2.5〜3.5時間）",
+    "savingTip": "Eastbourne発着12系統バスは1日乗り放題切符も安価／Two Together・Network Railcard併用",
+    "officialUrl": "https://www.sevensisters.org.uk/",
+    "imageKey": "uk-countryside",
+    "sources": [
+      {
+        "name": "Seven Sisters Country Park 公式",
+        "url": "https://www.sevensisters.org.uk/",
+        "fetchedAt": "2026-12-06T12:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "chk-canterbury",
+    "name": "カンタベリー大聖堂 ＆ 運河のある古都",
+    "nameEn": "Canterbury Cathedral",
+    "region": "uk-daytrip",
+    "areaTag": "Kent（高速鉄道約55分）",
+    "accessNote": "St Pancras駅からSoutheastern高速列車でCanterbury West駅直通約56分",
+    "summary": "英国国教会の総本山・世界遺産のカンタベリー大聖堂と、中世の木組み家屋が並ぶ街並み。St Pancrasから1時間足らずで別世界へ。",
+    "bestSeason": "春4月〜秋10月（12月の大聖堂クリスマス礼拝・キャロルも荘厳）",
+    "bestTimeOfDay": "平日または土曜9:30〜11:00頃に大聖堂へ入るとステンドグラスの朝日が特に美しい",
+    "durationHint": "日帰り約5時間",
+    "savingTip": "Network Railcard + Southeastern早割＋Evensong参列（17:30）は無料",
+    "officialUrl": "https://www.canterbury-cathedral.org/visit/",
+    "imageKey": "uk-countryside",
+    "sources": [
+      {
+        "name": "Canterbury Cathedral 公式",
+        "url": "https://www.canterbury-cathedral.org/visit/",
+        "fetchedAt": "2026-12-06T12:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "chk-rye",
+    "name": "中世の石畳の街・ライ（Rye）",
+    "nameEn": "Rye, East Sussex",
+    "region": "uk-daytrip",
+    "areaTag": "East Sussex（電車約1時間10分）",
+    "accessNote": "St PancrasからAshford International経由でRye駅約1時間10分",
+    "summary": "マーメイド・ストリートの丸石坂やアンティークショップ、古いティールームが点在する「イギリスで最も絵本のような港町」です。",
+    "bestSeason": "5月〜9月・10月の晴れ間、または12月のRye Christmas Festival",
+    "bestTimeOfDay": "午前10:30〜14:00（個人店やティールームが開いている日中が◎、夕方は閉店早め）",
+    "durationHint": "日帰り約4〜5時間",
+    "savingTip": "Network Railcard利用で日帰り往復が1/3オフ",
+    "officialUrl": "https://www.visit1066country.com/destinations/rye",
+    "imageKey": "uk-countryside",
+    "sources": [
+      {
+        "name": "Visit 1066 Country 公式",
+        "url": "https://www.visit1066country.com/destinations/rye",
+        "fetchedAt": "2026-12-06T12:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "chk-cotswolds",
+    "name": "コッツウォルズ（バイブリー ＆ ボートン周辺）",
+    "nameEn": "The Cotswolds Villages",
+    "region": "uk-weekend",
+    "areaTag": "Gloucestershire / Oxfordshire",
+    "accessNote": "Paddington→Moreton-in-Marsh / Kemble駅（約1時間20分）＋ローカルバスまたはレンタカー",
+    "summary": "蜂蜜色の石造りコテージと緩やかな牧草地が続く、英国田園風景の代名詞。B&B に泊まって朝の澄んだ空気を歩くのが格別です。",
+    "bestSeason": "5月〜6月（バラと新緑）または9月中旬〜10月（観光客が少し落ち着く秋）",
+    "bestTimeOfDay": "観光バスが来る前の朝8:30〜10:30、または夕方16:30以降の村散歩（宿泊推奨）",
+    "durationHint": "1泊2日（週末トリップ最適）",
+    "savingTip": "電車＋1日レンタカーかローカルバス周遊、Paddington発のAdvance切符＋Two Together併用",
+    "officialUrl": "https://www.cotswolds.com/",
+    "imageKey": "uk-countryside",
+    "sources": [
+      {
+        "name": "Cotswolds 公式観光案内",
+        "url": "https://www.cotswolds.com/",
+        "fetchedAt": "2026-12-06T12:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "chk-york",
+    "name": "ヨーク（ヨーク・ミンスター ＆ シャンブルズ通り）",
+    "nameEn": "York & The Shambles",
+    "region": "uk-weekend",
+    "areaTag": "North Yorkshire（特急約1時間50分）",
+    "accessNote": "King's Cross駅からLNER新幹線（Azuma）直通約1時間50分（日帰りも可・1泊推奨）",
+    "summary": "城壁に囲まれた古都。北欧最大級のゴシック大聖堂ヨーク・ミンスター、ハリー・ポッターのモデルとも言われる木組み通り「シャンブルズ」は必見。",
+    "bestSeason": "4月〜6月、9〜10月、または11月下旬〜12月のクリスマス市",
+    "bestTimeOfDay": "シャンブルズ通りは朝9:00前か夕方17:30以降が写真撮影・散歩のベストタイム",
+    "durationHint": "1泊2日（または早朝発の1日旅）",
+    "savingTip": "LNER早割（約12週前発売）× Two Together Railcard、国立鉄道博物館は入場無料",
+    "officialUrl": "https://www.visityork.org/",
+    "imageKey": "rail-travel",
+    "sources": [
+      {
+        "name": "Visit York 公式",
+        "url": "https://www.visityork.org/",
+        "fetchedAt": "2026-12-06T12:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "chk-edinburgh",
+    "name": "エディンバラ（旧市街 ＆ アーサーの座）",
+    "nameEn": "Edinburgh & Old Town",
+    "region": "uk-weekend",
+    "areaTag": "Scotland（特急約4時間20分 / 飛行機約1時間15分）",
+    "accessNote": "King's CrossからLNERまたはLumoで約4時間20分、またはLondon空港から国内線",
+    "summary": "石畳のロイヤル・マイル、断崖の江戸城さながらのエディンバラ城、そして街を一望する丘「アーサーの座」。英国で外せない週末旅行先。",
+    "bestSeason": "5月〜6月、または9月〜10月（8月のミリタリータトゥー・フリンジ期は宿高騰・大混雑、12月クリスマス市も人気）",
+    "bestTimeOfDay": "朝8:30〜9:30のロイヤル・マイルとアーサーの座の朝散歩、城は9:30開館枠で予約",
+    "durationHint": "2泊3日（週末＋1日有給が理想）",
+    "savingTip": "格安列車LumoやBA/easyJet早割、寝台列車Caledonian Sleeper体験も話題",
+    "officialUrl": "https://edinburgh.org/",
+    "imageKey": "uk-countryside",
+    "sources": [
+      {
+        "name": "Forever Edinburgh 公式",
+        "url": "https://edinburgh.org/",
+        "fetchedAt": "2026-12-06T12:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "chk-lake-district",
+    "name": "湖水地方（ウィンダミア ＆ ピーター・ラビット）",
+    "nameEn": "Lake District National Park",
+    "region": "uk-weekend",
+    "areaTag": "Cumbria（電車約2時間50分〜3時間）",
+    "accessNote": "Euston駅からAvanti West CoastでOxenholme乗り換えWindermere約3時間",
+    "summary": "氷河が削った美しい湖と山々、ビアトリクス・ポターゆかりのヒル・トップや石造りのパブ。英国人が愛する自然の王道です。",
+    "bestSeason": "5月〜9月（水仙の春4月・紅葉の10月中旬も非常に美しい）",
+    "bestTimeOfDay": "朝9:30頃の湖畔遊覧船第1〜2便・朝のトレイル歩き（午後は天気が崩れやすいため朝行動が吉）",
+    "durationHint": "2泊3日推奨",
+    "savingTip": "Avanti West Coast早割＋Two Together Railcard＋現地Stagecoachバス1日券活用",
+    "officialUrl": "https://www.lakedistrict.gov.uk/visiting",
+    "imageKey": "uk-countryside",
+    "sources": [
+      {
+        "name": "Lake District National Park 公式",
+        "url": "https://www.lakedistrict.gov.uk/visiting",
+        "fetchedAt": "2026-12-06T12:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "chk-cornwall-st-ives",
+    "name": "コーンウォール ＆ セント・アイヴス",
+    "nameEn": "Cornwall & St Ives",
+    "region": "uk-weekend",
+    "areaTag": "Cornwall（鉄道または国内便）",
+    "accessNote": "PaddingtonからGWRまたはGatwick/StanstedからNewquay空港へ約1時間15分",
+    "summary": "ターコイズブルーの海と陶芸家バーナード・リーチゆかりのアートの港町セント・アイヴス。本場のコーニッシュ・パスティとクリームティーも絶品。",
+    "bestSeason": "5月〜6月、9月（7〜8月学校休暇は道路・宿ともに激混みのため初夏・初秋が最高）",
+    "bestTimeOfDay": "朝9:00〜11:00の海岸遊歩道（セント・マイケルズ・マウントは干潮時刻を事前確認！）",
+    "durationHint": "2〜3泊（連休旅）",
+    "savingTip": "夜行寝台列車 Night Riviera Sleeper や Gatwick→Newquay 早割便の活用がスマート",
+    "officialUrl": "https://www.tate.org.uk/visit/tate-st-ives",
+    "imageKey": "uk-countryside",
+    "sources": [
+      {
+        "name": "Tate St Ives / Cornwall 公式",
+        "url": "https://www.tate.org.uk/visit/tate-st-ives",
+        "fetchedAt": "2026-12-06T12:00:00Z"
+      }
+    ]
+  }
+]

@@ -1,13 +1,12 @@
 import { lazy, Suspense, useEffect, useMemo, useState } from "react";
-import { Briefcase, Clock, List, Map as MapIcon, Sparkles } from "lucide-react";
+import { Clock, Coffee, List, Map as MapIcon, Sparkles } from "lucide-react";
 import { Link, useSearchParams } from "react-router-dom";
-import type { AnchorId, CoupleState, EventItem, OpeningItem, Place, PlaceCategory, UserRole } from "../../lib/types.ts";
+import type { AnchorId, AreaId, CoupleState, OpeningItem, Place, PlaceCategory, UserRole } from "../../lib/types.ts";
 import { api, type PublicAreaCenters } from "../lib/api.ts";
 import { readCache } from "../lib/storage.ts";
 import { diffDaysLondon, getLondonDateString, isLikelyOpenNow } from "../../lib/time.ts";
 import { getWalkTimeForAnchor } from "../../lib/walkTime.ts";
 import { getOpeningVisual } from "../lib/visuals.ts";
-import { EventCard } from "../components/EventCard.tsx";
 import { PlaceCard } from "../components/PlaceCard.tsx";
 import { SourceBadge } from "../components/SourceBadge.tsx";
 import { WalkTimeChip } from "../components/WalkTimeChip.tsx";
@@ -27,6 +26,8 @@ const CATEGORIES: Array<"すべて" | PlaceCategory> = [
   "その他"
 ];
 
+type PlacesViewMode = "cafes" | "list" | "map" | "openings";
+
 interface Props {
   coupleState: CoupleState | null;
   userRole: UserRole;
@@ -35,9 +36,15 @@ interface Props {
 
 export function PlacesPage({ coupleState, userRole, onStateChange }: Props) {
   const [searchParams, setSearchParams] = useSearchParams();
-  const initialView = (searchParams.get("view") as "list" | "map" | "office" | "openings") || "list";
+  const rawView = searchParams.get("view");
+  const initialView: PlacesViewMode =
+    rawView === "cafes" || rawView === "list" || rawView === "map" || rawView === "openings"
+      ? rawView
+      : "list";
 
-  const [view, setView] = useState<"list" | "map" | "office" | "openings">(initialView);
+  const [view, setView] = useState<PlacesViewMode>(initialView);
+  const [areaFilter, setAreaFilter] = useState<"all" | AreaId>(rawView === "office" ? "office" : "all");
+  const [cafeAreaFilter, setCafeAreaFilter] = useState<"all" | AreaId>("all");
   const [anchor, setAnchor] = useState<AnchorId>(coupleState?.defaultAnchor ?? "home");
   const [maxMinutes, setMaxMinutes] = useState<0 | 5 | 10 | 20>(0);
   const [category, setCategory] = useState<"すべて" | PlaceCategory>("すべて");
@@ -47,17 +54,17 @@ export function PlacesPage({ coupleState, userRole, onStateChange }: Props) {
   const [places, setPlaces] = useState<Place[]>(() => cachedPlaces?.places ?? []);
   const [centers, setCenters] = useState<PublicAreaCenters | null>(() => cachedPlaces?.publicAreaCenters ?? null);
   const [loaded, setLoaded] = useState<boolean>(() => Boolean(cachedPlaces?.places?.length));
-  const [officeEvents, setOfficeEvents] = useState<EventItem[]>(() =>
-    (readCache<{ events: EventItem[] }>("events")?.events ?? []).filter((e) => e.area === "office")
-  );
   const [openings, setOpenings] = useState<OpeningItem[]>(() =>
     readCache<{ openings: OpeningItem[] }>("openings")?.openings ?? []
   );
 
   useEffect(() => {
     const v = searchParams.get("view");
-    if (v === "list" || v === "map" || v === "office" || v === "openings") {
+    if (v === "cafes" || v === "list" || v === "map" || v === "openings") {
       setView(v);
+    } else if (v === "office") {
+      setView("list");
+      setAreaFilter("office");
     }
   }, [searchParams]);
 
@@ -67,15 +74,12 @@ export function PlacesPage({ coupleState, userRole, onStateChange }: Props) {
       setCenters(r.publicAreaCenters);
       setLoaded(true);
     }).catch(() => setLoaded(true));
-    api.getEvents().then((r) => {
-      setOfficeEvents(r.events.filter((e) => e.area === "office"));
-    }).catch(() => {});
     api.getOpenings().then((r) => {
       setOpenings(r.openings);
     }).catch(() => {});
   }, []);
 
-  const switchView = (nextView: "list" | "map" | "office" | "openings") => {
+  const switchView = (nextView: PlacesViewMode) => {
     setView(nextView);
     setSearchParams(nextView === "list" ? {} : { view: nextView });
   };
@@ -85,31 +89,46 @@ export function PlacesPage({ coupleState, userRole, onStateChange }: Props) {
     [coupleState]
   );
 
-  const filteredPlaces = useMemo(() => {
+  const cafesList = useMemo(() => {
     return places
       .filter((p) => {
-        if (category !== "すべて" && p.category !== category) return false;
-        const wt = getWalkTimeForAnchor(p.walkTimes, anchor);
-        if (maxMinutes > 0 && (!wt || wt.minutes > maxMinutes)) return false;
+        if (p.category !== "カフェ") return false;
+        if (cafeAreaFilter !== "all" && p.area !== cafeAreaFilter) return false;
         if (openOnly && isLikelyOpenNow(p.openingHours) !== true) return false;
         return true;
       })
       .sort((a, b) => {
-        const wa = getWalkTimeForAnchor(a.walkTimes, anchor)?.minutes ?? 999;
-        const wb = getWalkTimeForAnchor(b.walkTimes, anchor)?.minutes ?? 999;
+        const order = { home: 0, office: 1, london: 2 };
+        if (a.area !== b.area) return order[a.area] - order[b.area];
+        const wa = getWalkTimeForAnchor(a.walkTimes, a.area === "office" ? "office" : anchor)?.minutes ?? 999;
+        const wb = getWalkTimeForAnchor(b.walkTimes, b.area === "office" ? "office" : anchor)?.minutes ?? 999;
         return wa - wb;
       });
-  }, [places, anchor, maxMinutes, category, openOnly]);
+  }, [places, cafeAreaFilter, openOnly, anchor]);
 
-  const officePlaces = useMemo(() => {
+  const filteredPlaces = useMemo(() => {
     return places
-      .filter((p) => p.area === "office")
+      .filter((p) => {
+        if (areaFilter !== "all" && p.area !== areaFilter) return false;
+        if (category !== "すべて" && p.category !== category) return false;
+        if (areaFilter !== "london" && maxMinutes > 0) {
+          const wt = getWalkTimeForAnchor(p.walkTimes, anchor);
+          if (!wt || wt.minutes > maxMinutes) return false;
+        }
+        if (openOnly && isLikelyOpenNow(p.openingHours) !== true) return false;
+        return true;
+      })
       .sort((a, b) => {
-        const wa = getWalkTimeForAnchor(a.walkTimes, "office")?.minutes ?? 999;
-        const wb = getWalkTimeForAnchor(b.walkTimes, "office")?.minutes ?? 999;
+        if (areaFilter === "all") {
+          const score = (x: Place) => (x.area === "london" ? 1 : 0);
+          if (score(a) !== score(b)) return score(a) - score(b);
+        }
+        const effAnchor = areaFilter === "office" ? "office" : anchor;
+        const wa = getWalkTimeForAnchor(a.walkTimes, effAnchor)?.minutes ?? 999;
+        const wb = getWalkTimeForAnchor(b.walkTimes, effAnchor)?.minutes ?? 999;
         return wa - wb;
       });
-  }, [places]);
+  }, [places, areaFilter, anchor, maxMinutes, category, openOnly]);
 
   const handleToggleSavePlace = async (placeId: string) => {
     const existing = savedMap.get(`place:${placeId}`);
@@ -120,14 +139,19 @@ export function PlacesPage({ coupleState, userRole, onStateChange }: Props) {
   };
 
   const todayStr = getLondonDateString();
+  const effectiveAnchor = areaFilter === "office" ? "office" : anchor;
 
   return (
     <main className="app-shell" style={{ paddingTop: "14px", paddingBottom: "20px" }}>
       <h1 className="serif" style={{ fontSize: "1.45rem", marginBottom: "10px" }}>
-        近所・職場の庭・地図
+        カフェ・おでかけ・地図
       </h1>
 
       <div className="seg-tabs" role="tablist" aria-label="表示切替">
+        <button type="button" role="tab" aria-selected={view === "cafes"} className={`seg-tab ${view === "cafes" ? "active" : ""}`} onClick={() => switchView("cafes")}>
+          <Coffee size={15} />
+          <span>カフェ</span>
+        </button>
         <button type="button" role="tab" aria-selected={view === "list"} className={`seg-tab ${view === "list" ? "active" : ""}`} onClick={() => switchView("list")}>
           <List size={15} />
           <span>スポット</span>
@@ -136,30 +160,100 @@ export function PlacesPage({ coupleState, userRole, onStateChange }: Props) {
           <MapIcon size={15} />
           <span>地図</span>
         </button>
-        <button type="button" role="tab" aria-selected={view === "office"} className={`seg-tab ${view === "office" ? "active" : ""}`} onClick={() => switchView("office")}>
-          <Briefcase size={15} />
-          <span>職場の庭</span>
-        </button>
         <button type="button" role="tab" aria-selected={view === "openings"} className={`seg-tab ${view === "openings" ? "active" : ""}`} onClick={() => switchView("openings")}>
           <Sparkles size={15} />
           <span>新店</span>
         </button>
       </div>
 
-      {(view === "list" || view === "map") && (
-        <div style={{ marginTop: "12px" }}>
-          <div className="filter-scroll" aria-label="起点と徒歩分数フィルター">
-            <button type="button" className={`filter-btn ${anchor === "home" ? "active" : ""}`} onClick={() => setAnchor("home")}>
-              自宅から
-            </button>
-            <button type="button" className={`filter-btn ${anchor === "office" ? "active" : ""}`} onClick={() => setAnchor("office")}>
-              職場から
-            </button>
-            {([5, 10, 20, 0] as const).map((min) => (
-              <button key={min} type="button" className={`filter-btn ${maxMinutes === min ? "active" : ""}`} onClick={() => setMaxMinutes(min)}>
-                {min === 0 ? "すべて" : `徒歩${min}分以内`}
+      {view === "cafes" && (
+        <section style={{ marginTop: "12px" }}>
+          <p style={{ fontSize: "13px", color: "var(--ink-muted)", marginBottom: "8px" }}>
+            自宅・職場まわりのサッと寄れるコーヒースタンドから、バスや地下鉄で足を伸ばしたいロンドンの名店カフェまで揃えています。
+          </p>
+          <div className="filter-scroll" style={{ marginBottom: "8px" }} aria-label="カフェのエリア絞り込み">
+            {[
+              { id: "all", label: "すべて" },
+              { id: "home", label: "自宅周辺" },
+              { id: "office", label: "職場周辺" },
+              { id: "london", label: "足を伸ばして" }
+            ].map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                className={`filter-btn ${cafeAreaFilter === tab.id ? "active" : ""}`}
+                onClick={() => setCafeAreaFilter(tab.id as "all" | AreaId)}
+              >
+                {tab.label}
               </button>
             ))}
+            <button type="button" className={`filter-btn ${openOnly ? "active" : ""}`} onClick={() => setOpenOnly((v) => !v)}>
+              <Clock size={14} />
+              <span>今営業中</span>
+            </button>
+          </div>
+
+          <div className="outing-grid">
+            {cafesList.map((cafe) => (
+              <PlaceCard
+                key={cafe.id}
+                place={cafe}
+                preferredAnchor={cafe.area === "office" ? "office" : anchor}
+                savedEntry={savedMap.get(`place:${cafe.id}`)}
+                visitedEntry={coupleState?.visited[cafe.id]}
+                showOfficeTip={cafe.area === "office"}
+                onToggleSave={handleToggleSavePlace}
+              />
+            ))}
+            {loaded && cafesList.length === 0 && (
+              <div className="card">
+                <p style={{ color: "var(--ink-muted)", fontSize: "14px" }}>
+                  現在条件に合うカフェがありません。営業時間フィルターを外してご確認ください。
+                </p>
+              </div>
+            )}
+          </div>
+        </section>
+      )}
+
+      {(view === "list" || view === "map") && (
+        <div style={{ marginTop: "12px" }}>
+          <div className="filter-scroll" aria-label="エリア切替">
+            {[
+              { id: "all", label: "すべて" },
+              { id: "home", label: "自宅周辺" },
+              { id: "office", label: "職場周辺" },
+              { id: "london", label: "ロンドン・近郊" }
+            ].map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                className={`filter-btn ${areaFilter === tab.id ? "active" : ""}`}
+                onClick={() => {
+                  const val = tab.id as "all" | AreaId;
+                  setAreaFilter(val);
+                  if (val === "home") setAnchor("home");
+                  if (val === "office") setAnchor("office");
+                }}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+
+          <div className="filter-scroll" aria-label="起点と徒歩分数フィルター">
+            <button type="button" className={`filter-btn ${effectiveAnchor === "home" ? "active" : ""}`} onClick={() => setAnchor("home")}>
+              自宅から
+            </button>
+            <button type="button" className={`filter-btn ${effectiveAnchor === "office" ? "active" : ""}`} onClick={() => setAnchor("office")}>
+              職場から
+            </button>
+            {areaFilter !== "london" &&
+              ([5, 10, 20, 0] as const).map((min) => (
+                <button key={min} type="button" className={`filter-btn ${maxMinutes === min ? "active" : ""}`} onClick={() => setMaxMinutes(min)}>
+                  {min === 0 ? "すべて" : `徒歩${min}分以内`}
+                </button>
+              ))}
             <button type="button" className={`filter-btn ${openOnly ? "active" : ""}`} onClick={() => setOpenOnly((v) => !v)}>
               <Clock size={14} />
               <span>今開いている</span>
@@ -179,16 +273,22 @@ export function PlacesPage({ coupleState, userRole, onStateChange }: Props) {
       {view === "list" && (
         <section style={{ marginTop: "10px" }}>
           <div style={{ fontSize: "13px", color: "var(--ink-muted)", marginBottom: "8px" }}>
-            {anchor === "home" ? "Aldersgate St, EC1A 一帯" : "Leadenhall Building 一帯"} 起点・{filteredPlaces.length}件
+            {areaFilter === "london"
+              ? "ロンドン・近郊（バス・地下鉄圏内）"
+              : effectiveAnchor === "home"
+                ? "Aldersgate St, EC1A 一帯"
+                : "Leadenhall Building 一帯"}{" "}
+            ・{filteredPlaces.length}件
           </div>
           <div className="outing-grid">
             {filteredPlaces.map((p) => (
               <PlaceCard
                 key={p.id}
                 place={p}
-                preferredAnchor={anchor}
+                preferredAnchor={effectiveAnchor}
                 savedEntry={savedMap.get(`place:${p.id}`)}
                 visitedEntry={coupleState?.visited[p.id]}
+                showOfficeTip={p.area === "office"}
                 onToggleSave={handleToggleSavePlace}
               />
             ))}
@@ -213,14 +313,17 @@ export function PlacesPage({ coupleState, userRole, onStateChange }: Props) {
           <Suspense fallback={<div className="card">地図を読み込み中...</div>}>
             <LazyMap
               publicAreaCenters={centers}
-              focusAnchor={anchor}
+              focusAnchor={effectiveAnchor}
               height={420}
               markers={filteredPlaces
                 .filter((p) => typeof p.lat === "number" && typeof p.lng === "number")
                 .map((p) => ({
                   id: p.id,
                   title: p.name,
-                  subtitle: `${p.category}・${anchor === "home" ? "自宅" : "職場"}徒歩${getWalkTimeForAnchor(p.walkTimes, anchor)?.minutes ?? "-"}分`,
+                  subtitle:
+                    p.area === "london" && p.transitNote
+                      ? `${p.category}・${p.transitNote}`
+                      : `${p.category}・${effectiveAnchor === "home" ? "自宅" : "職場"}徒歩${getWalkTimeForAnchor(p.walkTimes, effectiveAnchor)?.minutes ?? "-"}分`,
                   lat: p.lat!,
                   lng: p.lng!,
                   href: `/place/${p.id}`,
@@ -228,57 +331,6 @@ export function PlacesPage({ coupleState, userRole, onStateChange }: Props) {
                 }))}
             />
           </Suspense>
-        </section>
-      )}
-
-      {view === "office" && (
-        <section style={{ marginTop: "14px" }}>
-          <div className="card" style={{ marginBottom: "14px" }}>
-            <div className="small-caps">職場の庭・エリアB</div>
-            <h2 className="serif" style={{ fontSize: "1.15rem", marginTop: "4px" }}>
-              Leadenhall Building 一帯（徒歩15分圏）
-            </h2>
-            <p style={{ fontSize: "14px", color: "var(--ink-muted)", marginTop: "4px" }}>
-              Leadenhall Market の催し、混雑を避けやすいランチ候補、仕事帰りに寄れる「帰り道」スポットをまとめています。
-            </p>
-          </div>
-
-          {officeEvents.length > 0 && (
-            <div className="section-block" style={{ marginTop: "14px" }}>
-              <div className="section-head">
-                <h2 className="section-title">Leadenhall Market ＆ 職場周辺の催し</h2>
-              </div>
-              <div className="outing-grid">
-                {officeEvents.map((ev) => (
-                  <EventCard
-                    key={ev.id}
-                    event={ev}
-                    preferredAnchor="office"
-                    savedEntry={savedMap.get(`event:${ev.id}`)}
-                  />
-                ))}
-              </div>
-            </div>
-          )}
-
-          <div className="section-block">
-            <div className="section-head">
-              <h2 className="section-title">平日ランチ・帰り道スポット</h2>
-            </div>
-            <div className="outing-grid">
-              {officePlaces.map((p) => (
-                <PlaceCard
-                  key={p.id}
-                  place={p}
-                  preferredAnchor="office"
-                  savedEntry={savedMap.get(`place:${p.id}`)}
-                  visitedEntry={coupleState?.visited[p.id]}
-                  showOfficeTip
-                  onToggleSave={handleToggleSavePlace}
-                />
-              ))}
-            </div>
-          </div>
         </section>
       )}
 
@@ -313,7 +365,7 @@ export function PlacesPage({ coupleState, userRole, onStateChange }: Props) {
                       <div style={{ fontSize: "12px", color: "var(--ink-muted)" }}>{op.placeNameEn}</div>
                     )}
                     {op.description && <p style={{ fontSize: "13.5px", color: "var(--ink-muted)", marginTop: "6px" }}>{op.description}</p>}
-                    <div style={{ marginTop: "auto", paddingTop: "8px", fontSize: "12.5px", color: "var(--ink-muted)" }}>
+                    <div style={{ marginTop: "auto", paddingTop: "8px", fontSize: "12px", color: "var(--ink-muted)" }}>
                       開店日: {op.openedOn ? op.openedOn.slice(0, 10) : "開店日は未発表"}
                       {op.addressNote ? ` ・ ${op.addressNote}` : ""}
                     </div>

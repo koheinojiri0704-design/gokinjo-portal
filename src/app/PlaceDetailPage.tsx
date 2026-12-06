@@ -1,8 +1,9 @@
 import { lazy, Suspense, useEffect, useState } from "react";
-import { ArrowLeft, Bookmark, Check, Clock, ExternalLink, MapPin, Share2, Star } from "lucide-react";
+import { ArrowLeft, Bookmark, Check, Clock, Coffee, ExternalLink, MapPin, Share2, Star, TrainFront } from "lucide-react";
 import { useNavigate, useParams } from "react-router-dom";
 import type { CoupleState, Place, UserRole } from "../../lib/types.ts";
 import { api, type PublicAreaCenters } from "../lib/api.ts";
+import { formatUserRole } from "../../lib/privacy.ts";
 import { readCache } from "../lib/storage.ts";
 import { isLikelyOpenNow } from "../../lib/time.ts";
 import { ShareTextModal } from "../components/ShareTextModal.tsx";
@@ -88,7 +89,9 @@ export function PlaceDetailPage({ coupleState, userRole, onStateChange }: Props)
   const shareText = [
     `【ご近所ポータル スポット】${place.name}${place.nameEn ? ` (${place.nameEn})` : ""}`,
     `基準: Aldersgate St, EC1A 一帯 / Leadenhall Building 一帯`,
-    place.walkTimes.map((w) => `${w.anchor === "home" ? "自宅" : "職場"}徒歩${w.minutes}分`).join(" / "),
+    place.transitNote
+      ? `アクセス: ${place.transitNote}`
+      : place.walkTimes.map((w) => `${w.anchor === "home" ? "自宅" : "職場"}徒歩${w.minutes}分`).join(" / "),
     place.addressNote ? `場所: ${place.addressNote}` : "",
     place.officialUrl ? `公式: ${place.officialUrl}` : ""
   ]
@@ -106,7 +109,7 @@ export function PlaceDetailPage({ coupleState, userRole, onStateChange }: Props)
           <span className="chip chip-accent">{place.category}</span>
           {openNow === true && <span className="chip chip-ok">今営業中</span>}
           {openNow === false && <span className="chip">営業時間外</span>}
-          <WalkTimeChip walkTimes={place.walkTimes} showBoth />
+          {place.area !== "london" && <WalkTimeChip walkTimes={place.walkTimes} showBoth />}
         </div>
 
         <h1 className="serif" style={{ fontSize: "1.55rem" }}>{place.name}</h1>
@@ -116,7 +119,23 @@ export function PlaceDetailPage({ coupleState, userRole, onStateChange }: Props)
 
         <p style={{ marginTop: "12px", fontSize: "15px" }}>{place.description}</p>
 
+        {place.cafeTip && (
+          <div className="crowd-tip-box" style={{ marginTop: "12px" }}>
+            <div style={{ fontWeight: 700, fontSize: "12.5px", color: "var(--accent)", marginBottom: "2px", display: "flex", alignItems: "center", gap: "5px" }}>
+              <Coffee size={14} aria-hidden="true" />
+              <span>おすすめポイント</span>
+            </div>
+            <div>{place.cafeTip}</div>
+          </div>
+        )}
+
         <div style={{ marginTop: "14px", display: "flex", flexDirection: "column", gap: "8px", fontSize: "14px" }}>
+          {place.transitNote && (
+            <div style={{ display: "flex", alignItems: "flex-start", gap: "8px" }}>
+              <TrainFront size={16} style={{ marginTop: "3px", flexShrink: 0 }} />
+              <span>{place.transitNote}</span>
+            </div>
+          )}
           {place.openingHours && (
             <div style={{ display: "flex", alignItems: "flex-start", gap: "8px" }}>
               <Clock size={16} style={{ marginTop: "3px", flexShrink: 0 }} />
@@ -141,7 +160,7 @@ export function PlaceDetailPage({ coupleState, userRole, onStateChange }: Props)
             onClick={handleToggleFavorite}
           >
             <Bookmark size={16} fill={savedEntry ? "currentColor" : "none"} />
-            <span>{savedEntry ? `保存済み (${savedEntry.savedBy === "wife" ? "妻" : "本人"})` : "「行きたい」に保存"}</span>
+            <span>{savedEntry ? `保存済み (${formatUserRole(savedEntry.savedBy)})` : "「行きたい」に保存"}</span>
           </button>
 
           {place.officialUrl && (
@@ -196,7 +215,7 @@ export function PlaceDetailPage({ coupleState, userRole, onStateChange }: Props)
           </h2>
           {visitedEntry && (
             <span className="chip">
-              最終記録: {visitedEntry.updatedBy === "wife" ? "妻" : "本人"}
+              最終記録: {formatUserRole(visitedEntry.updatedBy)}
             </span>
           )}
         </div>

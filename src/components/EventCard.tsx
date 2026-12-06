@@ -1,6 +1,7 @@
 import { Bookmark, Calendar, CloudRain, MapPin } from "lucide-react";
 import { Link } from "react-router-dom";
 import type { AnchorId, EventItem, SavedEntry } from "../../lib/types.ts";
+import { formatUserRole } from "../../lib/privacy.ts";
 import { formatLondonDateTime } from "../../lib/time.ts";
 import { getEventVisual } from "../lib/visuals.ts";
 import { WalkTimeChip } from "./WalkTimeChip.tsx";
@@ -21,7 +22,7 @@ export function EventCard({
   onToggleSave
 }: Props) {
   const areaLabel =
-    event.area === "home" ? "自宅周辺" : event.area === "office" ? "職場周辺" : "ロンドン注目";
+    event.area === "home" ? "自宅周辺" : event.area === "office" ? "職場周辺" : "ロンドン・近郊";
   const visual = getEventVisual(event);
   const isFree = Boolean(event.ticketNote?.includes("無料"));
 
@@ -54,7 +55,7 @@ export function EventCard({
               )}
               {savedEntry && (
                 <span className="chip chip-gold">
-                  保存({savedEntry.savedBy === "wife" ? "妻" : "本人"})
+                  保存({formatUserRole(savedEntry.savedBy)})
                 </span>
               )}
             </div>

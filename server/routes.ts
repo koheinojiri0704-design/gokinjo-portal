@@ -12,8 +12,10 @@ import {
 import { GENERAL_AREA_LABELS, PUBLIC_AREA_CENTERS } from "../lib/privacy.ts";
 import {
   localizeAlert,
+  localizeDealItem,
   localizeEvent,
   localizeTflReasonJa,
+  selectFeaturedCafes,
   selectFeaturedOutings
 } from "../lib/localize.ts";
 import { runDailyPipeline } from "../jobs/run-daily.ts";
@@ -28,15 +30,16 @@ import {
 import {
   loadAlerts,
   loadArchivedEvents,
+  loadChecklist,
   loadCommute,
   loadCoupleState,
   loadCrimeStats,
+  loadDeals,
   loadEvents,
   loadHistory,
   loadOpenings,
   loadPipelineMeta,
   loadPlaces,
-  loadQuiz,
   loadRoutes,
   saveCoupleState
 } from "./store.ts";
@@ -98,7 +101,8 @@ apiRouter.get("/today", async (_req, res) => {
   const openings = loadOpenings().filter((o) => !o.isClosed);
   const places = loadPlaces();
   const routes = loadRoutes();
-  const quizList = loadQuiz();
+  const checklist = loadChecklist();
+  const deals = loadDeals().map(localizeDealItem);
   const meta = loadPipelineMeta();
 
   // 第5章: ホーム画面に出すのは緊急度「高」と「中」のみ
@@ -133,7 +137,9 @@ apiRouter.get("/today", async (_req, res) => {
     })
     .slice(0, 3);
 
-  const featuredOutings = selectFeaturedOutings(allEvents, 6);
+  const featuredOutings = selectFeaturedOutings(allEvents, 8);
+  const featuredDeals = deals.slice(0, 3);
+  const featuredCafes = selectFeaturedCafes(places, 4);
 
   // 直近30日以内の開店から最大2件
   const recentOpenings = openings
@@ -145,8 +151,8 @@ apiRouter.get("/today", async (_req, res) => {
     .slice(0, 2);
 
   const todayRoute = routes.length > 0 ? routes[getDayIndex(todayStr, routes.length)] : null;
-  const todayQuiz = quizList.length > 0 ? quizList[getDayIndex(todayStr, quizList.length)] : null;
-  const staples = places.filter((p) => p.isStaple);
+  const featuredChecklistSpot =
+    checklist.length > 0 ? checklist[getDayIndex(todayStr, checklist.length)] : null;
 
   res.json({
     londonDateStr: todayStr,
@@ -162,10 +168,12 @@ apiRouter.get("/today", async (_req, res) => {
     todayEvents: todayLocalEvents,
     weekendHighlights: weekendEvents,
     featuredOutings,
+    featuredDeals,
+    featuredCafes,
+    checklistTotal: checklist.length,
+    featuredChecklistSpot,
     recentOpenings,
     todayRoute,
-    todayQuiz,
-    staples,
     lastUpdatedAt: meta?.lastSuccessfulRunAt ?? meta?.lastRunAt ?? now.toISOString(),
     pipelineMeta: meta
   });
@@ -215,6 +223,20 @@ apiRouter.get("/events/:id", (req, res) => {
   });
 });
 
+apiRouter.get("/deals", (_req, res) => {
+  const deals = loadDeals().map(localizeDealItem);
+  res.json({
+    deals,
+    lastUpdatedAt: loadPipelineMeta()?.lastSuccessfulRunAt ?? new Date().toISOString()
+  });
+});
+
+apiRouter.get("/checklist", (_req, res) => {
+  res.json({
+    spots: loadChecklist()
+  });
+});
+
 apiRouter.get("/alerts", (_req, res) => {
   res.json({
     alerts: loadAlerts().map(localizeAlert),
@@ -238,14 +260,10 @@ apiRouter.get("/openings", (_req, res) => {
 });
 
 apiRouter.get("/walk", (_req, res) => {
-  const todayStr = getLondonDateString();
-  const quiz = loadQuiz();
-  const todayQuiz = quiz.length > 0 ? quiz[getDayIndex(todayStr, quiz.length)] : null;
   res.json({
     routes: loadRoutes(),
     history: loadHistory(),
-    quiz,
-    todayQuiz,
+    checklist: loadChecklist(),
     publicAreaCenters: PUBLIC_AREA_CENTERS
   });
 });
@@ -263,7 +281,8 @@ apiRouter.get("/sources", (_req, res) => {
   const openings = loadOpenings();
   const history = loadHistory();
   const routes = loadRoutes();
-  const quiz = loadQuiz();
+  const checklist = loadChecklist();
+  const deals = loadDeals();
   const crime = loadCrimeStats();
   const meta = loadPipelineMeta();
 
@@ -275,7 +294,7 @@ apiRouter.get("/sources", (_req, res) => {
     sourceMap.set(name, entry);
   };
 
-  for (const list of [places, events, alerts, openings, history, routes, quiz]) {
+  for (const list of [places, events, alerts, openings, history, routes, checklist, deals]) {
     for (const item of list) {
       for (const s of item.sources ?? []) addRef(s.name, s.url, s.fetchedAt);
     }
@@ -296,12 +315,14 @@ apiRouter.get("/search", (req, res) => {
   const q = (typeof req.query.q === "string" ? req.query.q : "").trim().toLowerCase();
   const now = new Date();
   if (!q) {
-    res.json({ places: [], events: [], openings: [], history: [], routes: [] });
+    res.json({ places: [], events: [], openings: [], history: [], routes: [], checklist: [], deals: [] });
     return;
   }
 
   const places = loadPlaces().filter((p) =>
-    `${p.name} ${p.nameEn ?? ""} ${p.category} ${p.description} ${p.addressNote ?? ""}`.toLowerCase().includes(q)
+    `${p.name} ${p.nameEn ?? ""} ${p.category} ${p.description} ${p.addressNote ?? ""} ${p.cafeTip ?? ""}`
+      .toLowerCase()
+      .includes(q)
   );
 
   const activeEvents = loadEvents().map((e) => ({ ...localizeEvent(e), isEnded: isEventEnded(e.endsAt, now) }));
@@ -322,8 +343,14 @@ apiRouter.get("/search", (req, res) => {
   const routes = loadRoutes().filter((r) =>
     `${r.title} ${r.summary} ${r.stops.map((s) => s.name).join(" ")}`.toLowerCase().includes(q)
   );
+  const checklist = loadChecklist().filter((c) =>
+    `${c.name} ${c.nameEn} ${c.areaTag} ${c.summary} ${c.bestSeason} ${c.bestTimeOfDay}`.toLowerCase().includes(q)
+  );
+  const deals = loadDeals()
+    .map(localizeDealItem)
+    .filter((d) => `${d.title} ${d.titleEn ?? ""} ${d.badge} ${d.summary}`.toLowerCase().includes(q));
 
-  res.json({ places, events: allEvents, openings, history, routes });
+  res.json({ places, events: allEvents, openings, history, routes, checklist, deals });
 });
 
 // 夫婦共有状態 API
@@ -396,6 +423,40 @@ apiRouter.delete("/state/visited/:placeId", (req, res) => {
   res.json({ state: saveCoupleState(state) });
 });
 
+const checklistEntrySchema = z.object({
+  status: z.enum(["conquered", "want"]),
+  visitedDate: z.string().max(20).optional(),
+  memo: z.string().max(400).optional(),
+  updatedBy: z.enum(["husband", "wife"])
+});
+
+apiRouter.put("/state/checklist/:spotId", (req, res) => {
+  const parsed = checklistEntrySchema.safeParse(req.body);
+  if (!parsed.success) {
+    res.status(400).json({ error: "攻略情報の入力値が不正です" });
+    return;
+  }
+  const state = loadCoupleState();
+  state.checklist = { ...(state.checklist ?? {}) };
+  state.checklist[req.params.spotId] = {
+    spotId: req.params.spotId,
+    status: parsed.data.status,
+    visitedDate: parsed.data.visitedDate,
+    memo: parsed.data.memo,
+    updatedBy: parsed.data.updatedBy,
+    updatedAt: new Date().toISOString()
+  };
+  res.json({ state: saveCoupleState(state) });
+});
+
+apiRouter.delete("/state/checklist/:spotId", (req, res) => {
+  const state = loadCoupleState();
+  if (state.checklist) {
+    delete state.checklist[req.params.spotId];
+  }
+  res.json({ state: saveCoupleState(state) });
+});
+
 const settingsSchema = z.object({
   defaultAnchor: z.enum(["home", "office"]).optional(),
   notifications: z
@@ -424,24 +485,6 @@ apiRouter.patch("/state/settings", (req, res) => {
   res.json({ state: saveCoupleState(state) });
 });
 
-apiRouter.post("/state/quiz", (req, res) => {
-  const quizId = typeof req.body?.quizId === "string" ? req.body.quizId : "";
-  const correct = Boolean(req.body?.correct);
-  if (!quizId) {
-    res.status(400).json({ error: "quizIdが必要です" });
-    return;
-  }
-  const state = loadCoupleState();
-  if (!state.quiz.answeredIds.includes(quizId)) {
-    state.quiz.answeredIds.push(quizId);
-  }
-  if (correct && !state.quiz.correctIds.includes(quizId)) {
-    state.quiz.correctIds.push(quizId);
-  }
-  state.quiz.lastAnsweredDate = getLondonDateString();
-  res.json({ state: saveCoupleState(state) });
-});
-
 // バックアップ JSON エクスポート（第15章: 静的データと保存リストのエクスポート、秘密座標は非含有）
 apiRouter.get("/export", (_req, res) => {
   const payload = {
@@ -451,7 +494,8 @@ apiRouter.get("/export", (_req, res) => {
     places: loadPlaces(),
     routes: loadRoutes(),
     history: loadHistory(),
-    quiz: loadQuiz()
+    checklist: loadChecklist(),
+    deals: loadDeals()
   };
   res.setHeader("Content-Disposition", 'attachment; filename="gokinjo-portal-backup.json"');
   res.json(payload);

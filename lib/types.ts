@@ -37,6 +37,8 @@ export interface Place {
   openingHours?: string;
   closedDays?: string;
   addressNote?: string;
+  transitNote?: string;
+  cafeTip?: string;
   officialUrl?: string;
   photoUrl?: string;
   lat?: number; // 店舗・施設の公開座標のみ（自宅座標は絶対に格納しない）
@@ -212,6 +214,62 @@ export interface VisitedEntry {
   updatedAt: string;
 }
 
+export type DealCategory = "rail" | "flight" | "eurostar" | "ticket" | "insider";
+
+export interface DealItem {
+  id: string;
+  category: DealCategory;
+  title: string;
+  titleEn?: string;
+  badge: string;
+  summary: string;
+  howToUse?: string;
+  validUntilLabel?: string;
+  officialUrl: string;
+  isLiveFeed?: boolean;
+  publishedAt: string;
+  sources: SourceRef[];
+}
+
+export type ChecklistRegion = "london-classic" | "london-around" | "uk-daytrip" | "uk-weekend";
+
+export type ChecklistImageKey =
+  | "london-landmark"
+  | "uk-countryside"
+  | "rail-travel"
+  | "barbican-arts"
+  | "city-garden"
+  | "leadenhall"
+  | "smithfield"
+  | "westend"
+  | "cafe";
+
+export interface ChecklistSpot {
+  id: string;
+  name: string;
+  nameEn: string;
+  region: ChecklistRegion;
+  areaTag: string;
+  accessNote: string;
+  summary: string;
+  bestSeason: string;
+  bestTimeOfDay: string;
+  durationHint: string;
+  savingTip?: string;
+  officialUrl: string;
+  imageKey: ChecklistImageKey;
+  sources: SourceRef[];
+}
+
+export interface ChecklistProgressEntry {
+  spotId: string;
+  status: "conquered" | "want";
+  visitedDate?: string;
+  memo?: string;
+  updatedBy: UserRole;
+  updatedAt: string;
+}
+
 export interface NotificationSettings {
   safetyAndTransport: boolean;
   fridayHighlight: boolean;
@@ -227,9 +285,10 @@ export interface QuizProgress {
 export interface CoupleState {
   saved: SavedEntry[];
   visited: Record<string, VisitedEntry>;
+  checklist: Record<string, ChecklistProgressEntry>;
   notifications: NotificationSettings;
   defaultAnchor: AnchorId;
-  quiz: QuizProgress;
+  quiz?: QuizProgress;
   updatedAt: string;
 }
 

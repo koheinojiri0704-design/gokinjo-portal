@@ -1,0 +1,188 @@
+[
+  {
+    "id": "deal-two-together-railcard",
+    "category": "rail",
+    "title": "Two Together Railcard — 夫婦2人の鉄道運賃が毎回 1/3 オフ",
+    "badge": "鉄道 1/3 オフ",
+    "summary": "2人一緒に乗るとき専用の年間パス（£35）。Bath・Oxford・York・Edinburgh・ケンブリッジ等への日帰り・旅行がわずか数回で元が取れます。",
+    "howToUse": "スマホアプリ（Trainline 等）でデジタル発行可。平日は 09:30 以降・土日祝は終日いつでも 1/3 割引適用。",
+    "validUntilLabel": "通年利用可（1年間有効）",
+    "officialUrl": "https://www.railcard.co.uk/two-together-railcard/",
+    "isLiveFeed": false,
+    "publishedAt": "2026-12-06T08:00:00Z",
+    "sources": [
+      {
+        "name": "National Railcard 公式",
+        "url": "https://www.railcard.co.uk/two-together-railcard/",
+        "fetchedAt": "2026-12-06T08:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "deal-daysout-2for1",
+    "category": "ticket",
+    "title": "National Rail「Days Out Guide」2FOR1（150以上の定番観光が半額相当）",
+    "badge": "2人目無料 (2FOR1)",
+    "summary": "National Rail の列車切符で出かけると、ロンドン塔・セントポール大聖堂・ハンプトンコート宮殿など150ヶ所以上の入場料が「1人分で2人入場」になります。",
+    "howToUse": "Days Out Guide サイトでバウチャーを予約し、当日の National Rail 有効乗車券（Farringdon 発着の Thameslink 切符等の規定を要確認）と一緒に提示。",
+    "validUntilLabel": "通年キャンペーン",
+    "officialUrl": "https://www.daysoutguide.co.uk/2for1-london",
+    "isLiveFeed": false,
+    "publishedAt": "2026-12-06T08:00:00Z",
+    "sources": [
+      {
+        "name": "National Rail Days Out Guide 公式",
+        "url": "https://www.daysoutguide.co.uk/2for1-london",
+        "fetchedAt": "2026-12-06T08:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "deal-eurostar-sale-snap",
+    "category": "eurostar",
+    "title": "Eurostar セール＆直前割「Eurostar Snap」（パリ・ブリュッセル・アムステルダム）",
+    "badge": "欧州列車セール",
+    "summary": "自宅近くの St Pancras International 発！2026年12月16日〜2027年3月9日乗車対象の冬〜春セールに加え、発車直前に時間帯指定で最大50%オフになる「Eurostar Snap」も狙い目です。",
+    "howToUse": "時間帯（午前/午後）を柔軟に決められる週末ならまず Eurostar Snap をチェックし、通常予約は最低運賃カレンダーで安い日程を比較。",
+    "validUntilLabel": "2026/12/16〜2027/03/09 乗車対象等",
+    "officialUrl": "https://www.eurostar.com/uk-en/deals/eurostar-sale",
+    "isLiveFeed": false,
+    "publishedAt": "2026-12-06T08:00:00Z",
+    "sources": [
+      {
+        "name": "Eurostar 公式セール",
+        "url": "https://www.eurostar.com/uk-en/deals/eurostar-sale",
+        "fetchedAt": "2026-12-06T08:00:00Z"
+      },
+      {
+        "name": "Eurostar Snap 公式",
+        "url": "https://snap.eurostar.com/uk-en",
+        "fetchedAt": "2026-12-06T08:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "deal-great-british-rail-sale",
+    "category": "rail",
+    "title": "英国鉄道全国セール（Great British Rail Sale）& 大規模運賃フリーズ",
+    "badge": "最大50%オフ注目",
+    "summary": "イングランドの主要列車運賃（Anytime / Off-Peak）は2027年3月まで値上げ凍結（Fares Freeze）が公式発表中。また毎年1月上旬に前売り最大50%オフの全国鉄道セールが実施されるため、年明けの発売チェックが鉄則です。",
+    "howToUse": "National Rail 公式プロモーションページや GWR・LNER のメルマガを年明け1月上旬前に確認し、春のおでかけ切符をまとめ買い。",
+    "validUntilLabel": "運賃凍結〜2027年3月 / 1月セール要注目",
+    "officialUrl": "https://www.nationalrail.co.uk/tickets-railcards-and-offers/ticket-types/promotions/",
+    "isLiveFeed": false,
+    "publishedAt": "2026-12-06T08:00:00Z",
+    "sources": [
+      {
+        "name": "National Rail 公式プロモーション",
+        "url": "https://www.nationalrail.co.uk/tickets-railcards-and-offers/ticket-types/promotions/",
+        "fetchedAt": "2026-12-06T08:00:00Z"
+      },
+      {
+        "name": "National Rail 運賃凍結案内",
+        "url": "https://www.nationalrail.co.uk/faresfreeze/",
+        "fetchedAt": "2026-12-06T08:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "deal-network-railcard",
+    "category": "rail",
+    "title": "Network Railcard — ロンドン＆南東イングランド日帰り鉄道 1/3 オフ",
+    "badge": "南東イングランド 1/3 オフ",
+    "summary": "ブライトン・ウィンザー・ケンブリッジ・カンタベリー・ライ・オックスフォードなど、ロンドン近郊の日帰り路線がほぼ全域 1/3 オフになります（1人利用も可、大人最大4名まで）。",
+    "howToUse": "土日祝は時間帯制限なし（平日は10:00以降・最低運賃規定 £13 あり）。1泊や日帰り旅の定番アイテムです。",
+    "validUntilLabel": "通年利用可（1年間有効）",
+    "officialUrl": "https://www.railcard.co.uk/network-railcard/",
+    "isLiveFeed": false,
+    "publishedAt": "2026-12-06T08:00:00Z",
+    "sources": [
+      {
+        "name": "Network Railcard 公式",
+        "url": "https://www.railcard.co.uk/network-railcard/",
+        "fetchedAt": "2026-12-06T08:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "deal-ba-london-offers",
+    "category": "flight",
+    "title": "British Airways ロンドン発ヨーロッパセール＆ Avios お得旅",
+    "badge": "BA 欧州片道 £40〜目安",
+    "summary": "ヒースロー・ガトウィック・ロンドン・シティ空港発の BA 公式セール（12〜1月の冬旅・年始バーゲン時期は特に大幅値下げ）。Avios マイルを使った特典航空券（Reward Flight Saver）も欧州短距離は高コスパです。",
+    "howToUse": "公式 Offers / Sale ページで最安カレンダーを検索し、週末旅行は Heathrow（FarringdonからElizabeth line 1本！）や City 発をチェック。",
+    "validUntilLabel": "随時更新（12月・1月大型セール注目）",
+    "officialUrl": "https://www.britishairways.com/content/offers",
+    "isLiveFeed": false,
+    "publishedAt": "2026-12-06T08:00:00Z",
+    "sources": [
+      {
+        "name": "British Airways 公式オファー",
+        "url": "https://www.britishairways.com/content/offers",
+        "fetchedAt": "2026-12-06T08:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "deal-lcc-london-flights",
+    "category": "flight",
+    "title": "easyJet ＆ Ryanair ロンドン発ヨーロッパ格安航空券（片道 £14〜目安）",
+    "badge": "LCC 片道 £14〜",
+    "summary": "Farringdonから Thameslink 直通で行けるガトウィック/ルートン空港、Liverpool St から直通47分のスタンステッド空港発なら、週末のヨーロッパ小旅行が驚くほど手軽に。",
+    "howToUse": "受託荷物なしの小さなリュック運賃なら最安。easyJet の『Big Orange Sale』や Ryanair の冬フラッシュセール時は要チェックです。",
+    "validUntilLabel": "12月〜2027年2月発の最安枠あり",
+    "officialUrl": "https://www.ryanair.com/gb/en/flights",
+    "isLiveFeed": false,
+    "publishedAt": "2026-12-06T08:00:00Z",
+    "sources": [
+      {
+        "name": "Ryanair UK 公式運賃一覧",
+        "url": "https://www.ryanair.com/gb/en/flights",
+        "fetchedAt": "2026-12-06T08:00:00Z"
+      },
+      {
+        "name": "easyJet 公式",
+        "url": "https://www.easyjet.com/",
+        "fetchedAt": "2026-12-06T08:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "deal-rail-advance-dates",
+    "category": "rail",
+    "title": "英国長距離列車「Advance 早割」発売日カレンダー活用術",
+    "badge": "早割 12週前発売",
+    "summary": "エディンバラ・ヨーク・バース・湖水地方などの長距離列車は、乗車約12週間前の平日発売開始時が最も安く、当日買いの半額以下になることも珍しくありません。",
+    "howToUse": "National Rail 公式の Advance Booking Dates 一覧で各社（LNER / GWR / Avanti）の開放状況を確認し、Two Together Railcard と併用して購入。",
+    "validUntilLabel": "通年ノウハウ",
+    "officialUrl": "https://www.nationalrail.co.uk/travel-information/advance-booking-dates/",
+    "isLiveFeed": false,
+    "publishedAt": "2026-12-06T08:00:00Z",
+    "sources": [
+      {
+        "name": "National Rail 早割発売日一覧",
+        "url": "https://www.nationalrail.co.uk/travel-information/advance-booking-dates/",
+        "fetchedAt": "2026-12-06T08:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "deal-museum-friday-lates",
+    "category": "ticket",
+    "title": "【ロンドン無料活用】大英博物館・V&A・ナショナルギャラリー金曜夜間開館",
+    "badge": "金曜夜 無料",
+    "summary": "平日の仕事終わりや金曜夜に2人で楽しめる、ロンドン主要美術館・博物館の金曜延長オープン。昼間の観光ラッシュを避けて静かに名画を鑑賞できます。",
+    "howToUse": "大英博物館（〜20:30）、ナショナル・ギャラリー（〜21:00）、Tate Modern（金土〜21:00）、V&A（〜22:00）を目安に事前無料枠を確認。",
+    "validUntilLabel": "毎週金・土曜中心",
+    "officialUrl": "https://www.nationalgallery.org.uk/events/friday-lates",
+    "isLiveFeed": false,
+    "publishedAt": "2026-12-06T08:00:00Z",
+    "sources": [
+      {
+        "name": "The National Gallery 公式",
+        "url": "https://www.nationalgallery.org.uk/events/friday-lates",
+        "fetchedAt": "2026-12-06T08:00:00Z"
+      }
+    ]
+  }
+]

@@ -134,10 +134,10 @@ export function SettingsPage({ coupleState, userRole, onUserRoleChange, onStateC
           <div className="small-caps" style={{ marginBottom: "6px" }}>この端末の利用者</div>
           <div className="chip-row">
             <button type="button" className={`filter-btn ${userRole === "husband" ? "active" : ""}`} onClick={() => onUserRoleChange("husband")}>
-              本人
+              自分
             </button>
             <button type="button" className={`filter-btn ${userRole === "wife" ? "active" : ""}`} onClick={() => onUserRoleChange("wife")}>
-              妻
+              香織
             </button>
           </div>
         </div>
@@ -197,7 +197,7 @@ export function SettingsPage({ coupleState, userRole, onUserRoleChange, onStateC
         </div>
         <div className="card card-stack" style={{ gap: "10px" }}>
           <p style={{ fontSize: "13px", color: "var(--ink-muted)" }}>
-            同じ URL をパートナーのスマホでも開くと、いつでも最新の運行状況・天気・ご近所情報を確認できます。iPhone は Safari の「共有ボタン → ホーム画面に追加」、Android は Chrome の「メニュー → ホーム画面に追加」から 1 タップで起動できます。
+            同じ URL を香織さんのスマホでも開くと、いつでも最新の運行状況・おでかけ情報・セール速報を確認できます。iPhone は Safari の「共有ボタン → ホーム画面に追加」、Android は Chrome の「メニュー → ホーム画面に追加」から 1 タップで起動できます。
           </p>
           <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
             <button
@@ -207,13 +207,13 @@ export function SettingsPage({ coupleState, userRole, onUserRoleChange, onStateC
                 shareUrlWithFallback(
                   buildAppShareUrl(),
                   "ご近所ポータル",
-                  "ロンドンご近所情報アプリ「ご近所ポータル」（ホーム画面に追加して使えます）",
+                  "ロンドンおでかけ・イギリス攻略アプリ「ご近所ポータル」（ホーム画面に追加して使えます）",
                   "アプリURL"
                 )
               }
             >
               <Share2 size={16} />
-              <span>アプリURLをパートナーへ送る</span>
+              <span>アプリURLを香織へ送る</span>
             </button>
             {coupleState && (
               <button
@@ -223,13 +223,13 @@ export function SettingsPage({ coupleState, userRole, onUserRoleChange, onStateC
                   shareUrlWithFallback(
                     buildPartnerSyncUrl(coupleState),
                     "ご近所ポータル 同期リンク",
-                    "このリンクを開くと、保存リスト・行った記録・クイズ進捗をあなたのスマホへ取り込めます。",
-                    "保存リスト同期リンク"
+                    "このリンクを開くと、保存リスト・行った記録・イギリス攻略進捗をあなたのスマホへ取り込めます。",
+                    "保存・攻略同期リンク"
                   )
                 }
               >
                 <Link2 size={16} />
-                <span>保存リストを同期リンクで送る</span>
+                <span>保存・攻略リストを同期リンクで送る</span>
               </button>
             )}
           </div>

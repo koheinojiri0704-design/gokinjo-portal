@@ -47,8 +47,10 @@ describe("Empty data resilience (alerts=0, events=0, openings=0)", () => {
     weekendHighlights: [],
     recentOpenings: [],
     todayRoute: null,
-    todayQuiz: null,
-    staples: [],
+    featuredDeals: [],
+    featuredCafes: [],
+    checklistTotal: 0,
+    featuredChecklistSpot: null,
     lastUpdatedAt: "2026-12-06T08:00:00Z",
     pipelineMeta: null
   };
@@ -66,6 +68,8 @@ describe("Empty data resilience (alerts=0, events=0, openings=0)", () => {
     expect(screen.queryByLabelText("今日と今夜のイベント")).toBeNull();
     expect(screen.queryByLabelText("今週末の目玉")).toBeNull();
     expect(screen.queryByLabelText("新店ピックアップ")).toBeNull();
+    expect(screen.queryByText(/ご近所クイズ/)).toBeNull();
+    expect(screen.queryByText(/定番スポット/)).toBeNull();
   });
 
   it("shows calm empty state when an entire week has zero events", () => {

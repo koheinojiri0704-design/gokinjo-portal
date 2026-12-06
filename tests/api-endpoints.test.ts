@@ -30,7 +30,7 @@ describe("Express API endpoints & privacy runtime guarantees", () => {
     await new Promise<void>((resolve) => server.close(() => resolve()));
   });
 
-  it("returns 9-block /api/today payload without leaking anchor coords or personal addresses", async () => {
+  it("returns /api/today payload without leaking anchor coords or personal addresses", async () => {
     const res = await fetch(`${baseUrl}/api/today`);
     expect(res.status).toBe(200);
     const text = await res.text();
@@ -38,8 +38,9 @@ describe("Express API endpoints & privacy runtime guarantees", () => {
 
     expect(json.areaLabels.home).toBe("Aldersgate St, EC1A 一帯");
     expect(json.areaLabels.office).toBe("Leadenhall Building 一帯");
-    expect(Array.isArray(json.staples)).toBe(true);
-    expect(json.staples.length).toBe(4);
+    expect(Array.isArray(json.featuredDeals)).toBe(true);
+    expect(Array.isArray(json.featuredCafes)).toBe(true);
+    expect(typeof json.checklistTotal).toBe("number");
     expect(containsForbiddenPersonalInfo(text)).toBe(false);
 
     const secretLat = process.env.HOME_ANCHOR_LAT;
@@ -48,13 +49,18 @@ describe("Express API endpoints & privacy runtime guarantees", () => {
     if (secretLng) expect(text).not.toContain(secretLng);
   });
 
-  it("supports /api/places, /api/events, /api/walk, /api/search, and /api/export", async () => {
-    for (const ep of ["/api/places", "/api/events", "/api/walk", "/api/crime-stats", "/api/openings", "/api/sources"]) {
+  it("supports /api/places, /api/events, /api/deals, /api/checklist, /api/walk, /api/search, and /api/export", async () => {
+    for (const ep of ["/api/places", "/api/events", "/api/deals", "/api/checklist", "/api/walk", "/api/crime-stats", "/api/openings", "/api/sources"]) {
       const r = await fetch(`${baseUrl}${ep}`);
       expect(r.status).toBe(200);
       const body = await r.text();
       expect(containsForbiddenPersonalInfo(body)).toBe(false);
     }
+
+    const walkRes = await fetch(`${baseUrl}/api/walk`);
+    const walkJson = await walkRes.json();
+    expect(Array.isArray(walkJson.checklist)).toBe(true);
+    expect("quiz" in walkJson).toBe(false);
 
     const searchRes = await fetch(`${baseUrl}/api/search?q=Barbican`);
     expect(searchRes.status).toBe(200);
@@ -64,6 +70,8 @@ describe("Express API endpoints & privacy runtime guarantees", () => {
     const exportRes = await fetch(`${baseUrl}/api/export`);
     expect(exportRes.status).toBe(200);
     const exportText = await exportRes.text();
+    const exportJson = JSON.parse(exportText);
+    expect("quiz" in exportJson).toBe(false);
     expect(containsForbiddenPersonalInfo(exportText)).toBe(false);
   });
 });

@@ -19,18 +19,18 @@
       {
         "name": "TfL 公式ストライキ・運行予告",
         "url": "https://tfl.gov.uk/tube-dlr-overground/status",
-        "fetchedAt": "2026-12-06T14:47:33.385Z"
+        "fetchedAt": "2026-12-06T18:09:09.219Z"
       }
     ],
-    "updatedAt": "2026-12-06T14:47:33.385Z"
+    "updatedAt": "2026-12-06T18:09:09.219Z"
   },
   {
     "id": "tfl-live-central-2026-12-06",
     "kind": "transport",
-    "severity": "medium",
-    "title": "Central: 一部遅延",
-    "body": "列車本数の調整等により、Centralの一部でやや遅れが出ています。",
-    "validFrom": "2026-12-06T14:08:22Z",
+    "severity": "high",
+    "title": "Central: 大幅遅延",
+    "body": "White City〜Leytonstone and SEVERE DELAYS on the rest of the line while emergency services deal with a casualty on the track 間で一部区間運休があります（他区間や代替バスの案内が出ています）。",
+    "validFrom": "2026-12-06T18:07:09Z",
     "validUntil": "2026-12-07T01:29:00Z",
     "affectedLines": [
       "Central"
@@ -39,10 +39,10 @@
       {
         "name": "TfL 公式運行状況 API",
         "url": "https://tfl.gov.uk/tube-dlr-overground/status",
-        "fetchedAt": "2026-12-06T14:47:33.385Z"
+        "fetchedAt": "2026-12-06T18:09:09.219Z"
       }
     ],
-    "updatedAt": "2026-12-06T14:47:33.385Z"
+    "updatedAt": "2026-12-06T18:09:09.219Z"
   },
   {
     "id": "tfl-live-district-2026-12-06",
@@ -59,10 +59,10 @@
       {
         "name": "TfL 公式運行状況 API",
         "url": "https://tfl.gov.uk/tube-dlr-overground/status",
-        "fetchedAt": "2026-12-06T14:47:33.385Z"
+        "fetchedAt": "2026-12-06T18:09:09.219Z"
       }
     ],
-    "updatedAt": "2026-12-06T14:47:33.385Z"
+    "updatedAt": "2026-12-06T18:09:09.219Z"
   },
   {
     "id": "tfl-road-TIMS-236361",
@@ -76,10 +76,10 @@
       {
         "name": "TfL Road Status",
         "url": "https://tfl.gov.uk/traffic/status/",
-        "fetchedAt": "2026-12-06T14:47:33.385Z"
+        "fetchedAt": "2026-12-06T18:09:09.219Z"
       }
     ],
-    "updatedAt": "2026-12-06T14:47:33.385Z"
+    "updatedAt": "2026-12-06T18:09:09.219Z"
   },
   {
     "id": "tfl-road-TIMS-200007",
@@ -93,10 +93,10 @@
       {
         "name": "TfL Road Status",
         "url": "https://tfl.gov.uk/traffic/status/",
-        "fetchedAt": "2026-12-06T14:47:33.385Z"
+        "fetchedAt": "2026-12-06T18:09:09.219Z"
       }
     ],
-    "updatedAt": "2026-12-06T14:47:33.385Z"
+    "updatedAt": "2026-12-06T18:09:09.219Z"
   },
   {
     "id": "tfl-road-TIMS-225605",
@@ -110,6 +110,26 @@
       {
         "name": "TfL Road Status",
         "url": "https://tfl.gov.uk/traffic/status/",
+        "fetchedAt": "2026-12-06T18:09:09.219Z"
+      }
+    ],
+    "updatedAt": "2026-12-06T18:09:09.219Z"
+  },
+  {
+    "id": "tfl-live-central-2026-12-06",
+    "kind": "transport",
+    "severity": "medium",
+    "title": "Central: 一部遅延",
+    "body": "列車本数の調整等により、Centralの一部でやや遅れが出ています。",
+    "validFrom": "2026-12-06T14:08:22Z",
+    "validUntil": "2026-12-07T01:29:00Z",
+    "affectedLines": [
+      "Central"
+    ],
+    "sources": [
+      {
+        "name": "TfL 公式運行状況 API",
+        "url": "https://tfl.gov.uk/tube-dlr-overground/status",
         "fetchedAt": "2026-12-06T14:47:33.385Z"
       }
     ],
@@ -164,10 +184,10 @@
       {
         "name": "TfL 公式運行状況 API",
         "url": "https://tfl.gov.uk/tube-dlr-overground/status",
-        "fetchedAt": "2026-12-06T14:47:33.385Z"
+        "fetchedAt": "2026-12-06T18:09:09.219Z"
       }
     ],
-    "updatedAt": "2026-12-06T14:47:33.385Z"
+    "updatedAt": "2026-12-06T18:09:09.219Z"
   },
   {
     "id": "tfl-planned-central-2026-12-13",
@@ -184,9 +204,9 @@
       {
         "name": "TfL 計画運休・工事情報",
         "url": "https://tfl.gov.uk/status-updates/major-works-and-events",
-        "fetchedAt": "2026-12-06T14:47:33.385Z"
+        "fetchedAt": "2026-12-06T18:09:09.219Z"
       }
     ],
-    "updatedAt": "2026-12-06T14:47:33.385Z"
+    "updatedAt": "2026-12-06T18:09:09.219Z"
   }
 ]

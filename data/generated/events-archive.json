@@ -1,1 +1,37 @@
-[]
+[
+  {
+    "id": "barbican-sir-george-martin-centenary-concert",
+    "title": "サー・ジョージ・マーティン生誕100周年記念コンサート",
+    "titleEn": "Sir George Martin Centenary Concert",
+    "venue": "Barbican Centre",
+    "area": "home",
+    "category": "公演",
+    "description": "「5人目のビートルズ」とも称された伝説的プロデューサーの生誕100周年を祝う、バービカン・ホールでの華やかなオーケストラ公演。",
+    "startsAt": "2026-12-06T16:00:00.000Z",
+    "endsAt": "2026-12-06T18:00:00.000Z",
+    "ticketNote": "要チケット（公式サイトで確認）",
+    "walkTimes": [
+      {
+        "anchor": "home",
+        "minutes": 5,
+        "distanceBand": "under500m"
+      },
+      {
+        "anchor": "office",
+        "minutes": 16,
+        "distanceBand": "under2km"
+      }
+    ],
+    "officialUrl": "https://www.barbican.org.uk/whats-on/2026/event/sir-george-martin-centenary-concert",
+    "lat": 51.52,
+    "lng": -0.0938,
+    "sources": [
+      {
+        "name": "Barbican Centre 公式イベントページ",
+        "url": "https://www.barbican.org.uk/whats-on/2026/event/sir-george-martin-centenary-concert",
+        "fetchedAt": "2026-12-06T14:47:33.385Z"
+      }
+    ],
+    "updatedAt": "2026-12-06T14:47:33.385Z"
+  }
+]

@@ -1,4 +1,4 @@
-import type { EventItem, OpeningItem, Place, WalkRoute } from "../../lib/types.ts";
+import type { ChecklistSpot, DealItem, EventItem, OpeningItem, Place, WalkRoute } from "../../lib/types.ts";
 
 export interface VisualAsset {
   src: string;
@@ -33,6 +33,27 @@ export function getEventVisual(event: EventItem): VisualAsset {
       accentTag
     };
   }
+  if (text.includes("kew") || text.includes("columbia")) {
+    return {
+      src: imgPath("city-garden-walk.jpg"),
+      alt: `${event.title} — 豊かな植物と光に包まれた王立庭園の風景`,
+      accentTag
+    };
+  }
+  if (text.includes("bath") || text.includes("brighton") || text.includes("hampton")) {
+    return {
+      src: imgPath("uk-countryside-trip.jpg"),
+      alt: `${event.title} — イギリス郊外の美しい街並み・宮殿旅`,
+      accentTag
+    };
+  }
+  if (text.includes("greenwich") || text.includes("southbank") || text.includes("tate")) {
+    return {
+      src: imgPath("london-landmark-thames.jpg"),
+      alt: `${event.title} — テームズ川とロンドンの象徴的な景観`,
+      accentTag
+    };
+  }
   if (
     text.includes("conservatory") ||
     text.includes("植物園") ||
@@ -57,7 +78,7 @@ export function getEventVisual(event: EventItem): VisualAsset {
     return {
       src: imgPath("westend-theatre.jpg"),
       alt: "夜の光が輝くロンドン中心部の劇場街",
-      accentTag: event.area === "london" ? "ロンドン注目" : accentTag
+      accentTag: event.area === "london" ? "ロンドン・近郊" : accentTag
     };
   }
   if (text.includes("barbican") || text.includes("gallery") || text.includes("exhibition")) {
@@ -80,13 +101,23 @@ export function getPlaceVisual(place: Place): VisualAsset {
   if (place.category === "カフェ" || place.category === "レストラン" || place.category === "美容") {
     return {
       src: imgPath("london-cafe-dining.jpg"),
-      alt: `${place.name} — ロンドンご近所のカフェ・ダイニング風景`
+      alt: `${place.name} — ロンドンのスペシャルティカフェ・ダイニング風景`
     };
   }
-  if (place.category === "公園・水辺" && !text.includes("barbican") && !text.includes("sky garden")) {
+  if (
+    text.includes("columbia") ||
+    text.includes("hampstead") ||
+    (place.category === "公園・水辺" && !text.includes("barbican") && !text.includes("sky garden"))
+  ) {
     return {
       src: imgPath("city-garden-walk.jpg"),
-      alt: `${place.name} — 緑に包まれたシティーの静かな庭園`
+      alt: `${place.name} — 緑と花に包まれたロンドンの名所`
+    };
+  }
+  if (text.includes("greenwich") || text.includes("borough-market") || text.includes("st-pauls") || text.includes("monument")) {
+    return {
+      src: imgPath("london-landmark-thames.jpg"),
+      alt: `${place.name} — テームズ川・歴史あるロンドンの風景`
     };
   }
   if (
@@ -110,7 +141,6 @@ export function getPlaceVisual(place: Place): VisualAsset {
   if (
     text.includes("smithfield") ||
     text.includes("charterhouse") ||
-    text.includes("st-pauls") ||
     text.includes("guildhall") ||
     text.includes("barts") ||
     text.includes("boots") ||
@@ -119,7 +149,7 @@ export function getPlaceVisual(place: Place): VisualAsset {
   ) {
     return {
       src: imgPath("smithfield-museum.jpg"),
-      alt: `${place.name} — スミスフィールド・シティ周辺の街並み`
+      alt: `${place.name} — スミスフィールド・シティー周辺の街並み`
     };
   }
   return {
@@ -172,4 +202,41 @@ export function getRouteVisual(route: WalkRoute): VisualAsset {
     src: imgPath("city-garden-walk.jpg"),
     alt: route.title
   };
+}
+
+export function getChecklistVisual(spot: ChecklistSpot): VisualAsset {
+  switch (spot.imageKey) {
+    case "london-landmark":
+      return { src: imgPath("london-landmark-thames.jpg"), alt: `${spot.name} — ロンドンを代表する名所風景` };
+    case "uk-countryside":
+      return { src: imgPath("uk-countryside-trip.jpg"), alt: `${spot.name} — イギリス日帰り・週末旅の景色` };
+    case "rail-travel":
+      return { src: imgPath("rail-flight-travel.jpg"), alt: `${spot.name} — 鉄道で巡る英国旅` };
+    case "barbican-arts":
+      return { src: imgPath("barbican-arts.jpg"), alt: `${spot.name} — 美術館・建築空間` };
+    case "city-garden":
+      return { src: imgPath("city-garden-walk.jpg"), alt: `${spot.name} — 緑と花に包まれた庭園・公園` };
+    case "leadenhall":
+      return { src: imgPath("leadenhall-winter.jpg"), alt: `${spot.name} — 歴史あるアーケード` };
+    case "smithfield":
+      return { src: imgPath("smithfield-museum.jpg"), alt: `${spot.name} — 博物館・歴史建築` };
+    case "westend":
+      return { src: imgPath("westend-theatre.jpg"), alt: `${spot.name} — ロンドン中心部の文化スポット` };
+    case "cafe":
+      return { src: imgPath("london-cafe-dining.jpg"), alt: `${spot.name} — マーケット＆グルメ散歩` };
+  }
+}
+
+export function getDealVisual(deal: DealItem): VisualAsset {
+  switch (deal.category) {
+    case "rail":
+    case "eurostar":
+      return { src: imgPath("rail-flight-travel.jpg"), alt: `${deal.title} — 鉄道＆ユーロスターのお得情報` };
+    case "flight":
+      return { src: imgPath("uk-countryside-trip.jpg"), alt: `${deal.title} — イギリス発ヨーロッパ旅行セール` };
+    case "ticket":
+      return { src: imgPath("westend-theatre.jpg"), alt: `${deal.title} — 観光・ミュージカル割引情報` };
+    case "insider":
+      return { src: imgPath("london-landmark-thames.jpg"), alt: `${deal.title} — ロンドン最新の耳より情報` };
+  }
 }

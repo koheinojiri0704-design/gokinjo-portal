@@ -27,22 +27,24 @@ describe("Walk time and distance band accuracy", () => {
     expect(toLeadenhall.distanceBand).toBe("under500m");
   });
 
-  it("verifies places.json includes >= 30 places with both home and office walkTimes and all 4 staples", () => {
+  it("verifies places.json includes >= 45 places with both home and office walkTimes and >= 8 specialty cafes", () => {
     const places = JSON.parse(
       fs.readFileSync(path.resolve(process.cwd(), "data/places.json"), "utf-8")
     ) as Place[];
 
-    expect(places.length).toBeGreaterThanOrEqual(30);
+    expect(places.length).toBeGreaterThanOrEqual(45);
     for (const p of places) {
       expect(p.walkTimes.some((w) => w.anchor === "home")).toBe(true);
       expect(p.walkTimes.some((w) => w.anchor === "office")).toBe(true);
     }
 
-    const stapleIds = new Set(places.filter((p) => p.isStaple).map((p) => p.id));
-    expect(stapleIds.has("waitrose-barbican")).toBe(true);
-    expect(stapleIds.has("baroque-hair-nails")).toBe(true);
-    expect(stapleIds.has("barbican-centre")).toBe(true);
-    expect(stapleIds.has("london-museum-smithfield")).toBe(true);
+    const cafes = places.filter((p) => p.category === "カフェ");
+    expect(cafes.length).toBeGreaterThanOrEqual(8);
+    const cafeIds = new Set(cafes.map((p) => p.id));
+    expect(cafeIds.has("prufrock-coffee")).toBe(true);
+    expect(cafeIds.has("sofu-coffee")).toBe(true);
+    expect(cafeIds.has("rosslyn-coffee-royal-exchange")).toBe(true);
+    expect(cafeIds.has("monmouth-coffee-borough")).toBe(true);
 
     const waitrose = places.find((p) => p.id === "waitrose-barbican")!;
     const waitroseHome = waitrose.walkTimes.find((w) => w.anchor === "home")!;

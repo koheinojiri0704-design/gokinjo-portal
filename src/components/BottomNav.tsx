@@ -1,12 +1,12 @@
-import { Bookmark, CalendarDays, Compass, Home, MapPin } from "lucide-react";
+import { Bookmark, CalendarDays, Home, MapPin, Trophy } from "lucide-react";
 import { NavLink } from "react-router-dom";
 
 export function BottomNav() {
   const tabs = [
     { to: "/", label: "今日", icon: Home, end: true },
-    { to: "/places", label: "近所", icon: MapPin },
+    { to: "/places", label: "おでかけ", icon: MapPin },
     { to: "/events", label: "イベント", icon: CalendarDays },
-    { to: "/walk", label: "散歩", icon: Compass },
+    { to: "/walk", label: "攻略", icon: Trophy },
     { to: "/saved", label: "保存", icon: Bookmark }
   ];
 

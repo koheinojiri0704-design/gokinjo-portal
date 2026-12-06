@@ -25,7 +25,16 @@ describe("Partner Sync Encoding & Conflict-Free Merge", () => {
     },
     notifications: { safetyAndTransport: true, fridayHighlight: true, newOpenings: false },
     defaultAnchor: "home",
-    quiz: { answeredIds: ["quiz-01"], correctIds: ["quiz-01"] },
+    checklist: {
+      "uk-tower-of-london": {
+        spotId: "uk-tower-of-london",
+        status: "conquered",
+        visitedDate: "2026-12-06",
+        memo: "朝一番でクラウン・ジュエルから回った",
+        updatedBy: "wife",
+        updatedAt: "2026-12-06T10:00:00Z"
+      }
+    },
     updatedAt: "2026-12-06T10:00:00Z"
   };
 
@@ -42,7 +51,13 @@ describe("Partner Sync Encoding & Conflict-Free Merge", () => {
       plannedDate: "2026-12-12"
     });
     expect(decoded?.visited?.["waitrose-barbican"]?.memo).toBe("焼き立てパンとお寿司が便利");
-    expect(decoded?.quiz?.correctIds).toEqual(["quiz-01"]);
+    expect(decoded?.checklist?.["uk-tower-of-london"]).toMatchObject({
+      spotId: "uk-tower-of-london",
+      status: "conquered",
+      visitedDate: "2026-12-06",
+      memo: "朝一番でクラウン・ジュエルから回った",
+      updatedBy: "wife"
+    });
   });
 
   it("rejects malformed tokens safely", () => {
@@ -71,18 +86,46 @@ describe("Partner Sync Encoding & Conflict-Free Merge", () => {
           updatedAt: "2026-12-01T10:00:00Z"
         }
       },
-      quiz: { answeredIds: ["quiz-02"], correctIds: [] }
+      checklist: {
+        "uk-bath-roman-baths": {
+          spotId: "uk-bath-roman-baths",
+          status: "want",
+          memo: "冬に行きたい",
+          updatedBy: "husband",
+          updatedAt: "2026-12-05T12:00:00Z"
+        }
+      }
     };
 
     const incoming = decodeSyncPayload(encodeSyncPayload(sampleState))!;
-    const { merged, addedSaved, addedVisited, addedQuiz } = mergeCoupleState(localState, incoming);
+    const { merged, addedSaved, addedVisited, addedChecklist } = mergeCoupleState(localState, incoming);
     expect(addedSaved).toBe(1);
     expect(addedVisited).toBe(0);
-    expect(addedQuiz).toBe(1);
+    expect(addedChecklist).toBe(1);
     expect(merged.saved).toHaveLength(2);
     expect(merged.visited["waitrose-barbican"].memo).toBe("焼き立てパンとお寿司が便利");
     expect(merged.visited["waitrose-barbican"].rating).toBe(5);
-    expect(merged.quiz.answeredIds).toEqual(["quiz-02", "quiz-01"]);
-    expect(merged.quiz.correctIds).toEqual(["quiz-01"]);
+    expect(merged.checklist["uk-tower-of-london"]?.status).toBe("conquered");
+    expect(merged.checklist["uk-tower-of-london"]?.visitedDate).toBe("2026-12-06");
+    expect(merged.checklist["uk-bath-roman-baths"]?.status).toBe("want");
+  });
+
+  it("decodes legacy v1 tokens with qa/qc fields safely without ck", () => {
+    const legacyJson = JSON.stringify({
+      v: 1,
+      s: [],
+      qa: ["quiz-01"],
+      qc: ["quiz-01"],
+      u: "2026-12-05T08:00:00Z"
+    });
+    const token = Buffer.from(legacyJson, "utf-8")
+      .toString("base64")
+      .replace(/\+/g, "-")
+      .replace(/\//g, "_")
+      .replace(/=+$/, "");
+    const decoded = decodeSyncPayload(token);
+    expect(decoded).not.toBeNull();
+    expect(decoded?.checklist).toEqual({});
+    expect(decoded?.saved).toEqual([]);
   });
 });

@@ -1,4 +1,4 @@
-import type { AlertItem, EventCategory, EventItem } from "./types.ts";
+import type { AlertItem, DealItem, EventCategory, EventItem, Place } from "./types.ts";
 
 const NAMED_ENTITIES: Record<string, string> = {
   amp: "&",
@@ -353,7 +353,7 @@ export function localizeAlert(alert: AlertItem): AlertItem {
   };
 }
 
-export function selectFeaturedOutings(activeEvents: EventItem[], maxTotal = 6): EventItem[] {
+export function selectFeaturedOutings(activeEvents: EventItem[], maxTotal = 8): EventItem[] {
   const byArea = {
     home: activeEvents.filter((e) => e.area === "home"),
     office: activeEvents.filter((e) => e.area === "office"),
@@ -366,19 +366,32 @@ export function selectFeaturedOutings(activeEvents: EventItem[], maxTotal = 6): 
     if (e.ticketNote?.includes("無料")) s += 2;
     if (e.id.includes("yuko-mohri") || e.id.includes("conservatory") || e.id.includes("smithfield-general")) s += 4;
     if (e.id.includes("christmas-at-leadenhall") || e.id.includes("choir")) s += 3;
-    if (e.id.includes("somerset-skate") || e.id.includes("totoro") || e.id.includes("paddington")) s += 3;
+    if (
+      e.id.includes("kew-christmas") ||
+      e.id.includes("bath-christmas") ||
+      e.id.includes("hampton-court") ||
+      e.id.includes("southbank-winter") ||
+      e.id.includes("brighton-burning") ||
+      e.id.includes("tate-modern") ||
+      e.id.includes("greenwich") ||
+      e.id.includes("somerset-skate") ||
+      e.id.includes("totoro") ||
+      e.id.includes("paddington")
+    ) {
+      s += 4;
+    }
     return s;
   };
 
   const picks: EventItem[] = [];
   const used = new Set<string>();
   const buckets = [
+    [...byArea.london].sort((a, b) => scoreEvent(b) - scoreEvent(a)),
     [...byArea.home].sort((a, b) => scoreEvent(b) - scoreEvent(a)),
-    [...byArea.office].sort((a, b) => scoreEvent(b) - scoreEvent(a)),
-    [...byArea.london].sort((a, b) => scoreEvent(b) - scoreEvent(a))
+    [...byArea.office].sort((a, b) => scoreEvent(b) - scoreEvent(a))
   ];
 
-  // Round-robin across Home, Office, and London so carousel feels balanced and varied
+  // Round-robin starting with Greater London/Day-trips, Home, and Office for exciting variety
   let added = true;
   while (picks.length < maxTotal && added) {
     added = false;
@@ -393,4 +406,194 @@ export function selectFeaturedOutings(activeEvents: EventItem[], maxTotal = 6): 
     }
   }
   return picks;
+}
+
+function summarizeEnglishDealFeed(
+  titleEn: string,
+  category: DealItem["category"],
+  sourceName: string
+): { titleJa: string; summaryJa: string; badgeJa?: string; howToUseJa?: string } {
+  const lower = titleEn.toLowerCase();
+
+  if (lower.includes("hampton court") && lower.includes("half-price")) {
+    return {
+      titleJa: "【半額チケット速報】ハンプトン・コート宮殿の特別割引が発表",
+      summaryJa: "Waterloo駅から電車約35分の歴史スポット「ハンプトン・コート宮殿」で50%オフの半額チケット案内が出ています。冬〜年始のお出かけ候補に最適です。",
+      badgeJa: "チケット50%オフ",
+      howToUseJa: "元記事のリンク先で対象日程と事前予約条件を確認のうえ予約してください。"
+    };
+  }
+  if (lower.includes("avios") && (lower.includes("west end") || lower.includes("todaytix"))) {
+    return {
+      titleJa: "【新特典】ウェストエンド観劇（TodayTix）で Avios ポイント利用が拡大",
+      summaryJa: "British Airways の Avios ポイントを TodayTix 経由のウェストエンド・ミュージカルや舞台チケットの割引・交換に使えるキャンペーン情報です。",
+      badgeJa: "Avios × 観劇",
+      howToUseJa: "British Airways Club / TodayTix アカウント連携と交換レートを元記事で確認できます。"
+    };
+  }
+  if (lower.includes("weekly railway news")) {
+    return {
+      titleJa: "【ロンドン週刊鉄道ニュース】新車両・運行アップデートまとめ",
+      summaryJa: "ロンドン近郊の鉄道や地下鉄、駅前開発・新ダイヤに関する週刊まとめ。週末の電車お出かけ前の路線チェックに役立ちます。",
+      badgeJa: "鉄道耳より"
+    };
+  }
+  if (lower.includes("postal museum") || lower.includes("mail rail")) {
+    return {
+      titleJa: "【自宅近く】Postal Museum（郵便博物館）地下鉄道 Mail Rail 新展示",
+      summaryJa: "自宅徒歩圏の Clerkenwell にある人気スポット「Postal Museum」で、地下郵便鉄道 Mail Rail の100周年を記念した新展示ニュースです。",
+      badgeJa: "ご近所新展示"
+    };
+  }
+  if (lower.includes("british library")) {
+    return {
+      titleJa: "【新展示速報】大英図書館（British Library）歴史コレクション公開",
+      summaryJa: "St Pancras / King's Cross 隣の大英図書館で注目の新展示トピック。休日の文化散歩や Eurostar・列車利用の前後に立ち寄れます。",
+      badgeJa: "特別展示"
+    };
+  }
+  if (lower.includes("greenwich")) {
+    return {
+      titleJa: "【ロンドン街歩き】グリニッジ中心部の歩行者天国化・街づくり計画",
+      summaryJa: "船や DLR で行ける世界遺産グリニッジの最新の街歩きアップデート。マーケット散策と合わせてチェックしたいニュースです。",
+      badgeJa: "ロンドン街ネタ"
+    };
+  }
+  if (lower.includes("gatwick express") && lower.includes("ba")) {
+    return {
+      titleJa: "【空港アクセス×マイル】British Airways と Gatwick Express 提携キャンペーン",
+      summaryJa: "ガトウィック空港利用時に使いやすい鉄道提携＆ポイント関連ニュース。LCC や BA 便と組み合わせたヨーロッパ週末旅行の参考に。",
+      badgeJa: "空港鉄道・マイル"
+    };
+  }
+  if (lower.includes("eurostar")) {
+    return {
+      titleJa: "【Eurostar 特集】St Pancras 発ヨーロッパ高速鉄道の最新お得・運行ニュース",
+      summaryJa: "パリ・ブリュッセル・アムステルダム行きのユーロスターに関する最新キャンペーンや運用トピックです。",
+      badgeJa: "Eurostar 注目"
+    };
+  }
+  if (lower.includes("hotel") && (lower.includes("promo") || lower.includes("reward") || lower.includes("bonus") || lower.includes("ihg") || lower.includes("hilton"))) {
+    return {
+      titleJa: "【週末ステイ＆海外ホテル割】12月〜冬旅のホテル割引・ポイント増量まとめ",
+      summaryJa: "イギリス国内の週末ステイや欧州旅行で使える主要ホテル（Hilton / IHG / Marriott）の宿泊ポイント割引・ボーナスキャンペーン情報です。",
+      badgeJa: "ホテル割"
+    };
+  }
+  if (lower.includes("cashback") || lower.includes("amex offers")) {
+    return {
+      titleJa: "【Amex＆キャッシュバック】ロンドン人気ホテル・ダイニング還元オファー延長",
+      summaryJa: "アメリカン・エキスプレス等と連動したロンドン高級ホテル・ダイニングのキャッシュバック延長情報。記念日やご褒美ランチにも活用できます。",
+      badgeJa: "還元オファー"
+    };
+  }
+  if (lower.includes("club europe") || lower.includes("london city airport")) {
+    return {
+      titleJa: "【London City 空港発】欧州ショートトリップでのマイル効率的な使い方",
+      summaryJa: "職場エリアから DLR 1本ですぐの London City Airport 発便について、特典航空券（Avios）のお得な使い分け解説です。",
+      badgeJa: "空港アクセス"
+    };
+  }
+  if (lower.includes("black friday") || lower.includes("four") || lower.includes("savings") || lower.includes("sixt") || lower.includes("air france") || lower.includes("klm")) {
+    return {
+      titleJa: "【欧州トラベルセール】航空・レンタカー・ポイント最新お得まとめ",
+      summaryJa: "ロンドン発の欧州フライトやレンタカー提携、ブラックフライデー延長セールなど週末旅に活かせる公式プロモーション速報です。",
+      badgeJa: "旅セール速報"
+    };
+  }
+  if (lower.includes("rail") || lower.includes("train") || lower.includes("railway")) {
+    return {
+      titleJa: "【英国鉄道耳より】ロンドン・イギリス国内の列車キャンペーン＆路線ニュース",
+      summaryJa: "週末の小旅行や鉄道利用に役立つ最新の運賃プロモーション・路線アップデートです（出典: " + sourceName + "）。",
+      badgeJa: "鉄道耳より"
+    };
+  }
+  if (
+    lower.includes("avios") ||
+    lower.includes("flight") ||
+    lower.includes("british airways") ||
+    lower.includes("virgin") ||
+    lower.includes("amex") ||
+    lower.includes("hotel") ||
+    lower.includes("nectar") ||
+    category === "flight"
+  ) {
+    return {
+      titleJa: "【航空＆マイルアップデート】British Airways・Avios 関連の最新情報",
+      summaryJa: "ロンドン発のフライト予約や Avios マイルの価値・購入単価に関する最新トピックです（原文見出しは英語表記欄を参照）。",
+      badgeJa: "旅・マイル速報"
+    };
+  }
+  if (
+    lower.includes("exhibition") ||
+    lower.includes("museum") ||
+    lower.includes("library") ||
+    lower.includes("postal museum") ||
+    lower.includes("free")
+  ) {
+    return {
+      titleJa: "【ロンドン街ネタ】人気美術館・特別展・街歩きの最新オープン情報",
+      summaryJa: "バスや地下鉄で足を伸ばせるロンドン各地の展示公開・イベント・街づくり速報です（出典: " + sourceName + "）。",
+      badgeJa: "ロンドン街ネタ"
+    };
+  }
+  return {
+    titleJa: category === "insider" ? "【ロンドン耳より速報】週末おでかけ＆お得情報" : "【旅のお得情報】英国交通・旅行キャンペーン速報",
+    summaryJa: `${sourceName} が報じた最新のイギリスおでかけ・トラベル情報です。詳細条件はリンク先の公式・元記事ページで確認できます。`,
+    badgeJa: "最新速報"
+  };
+}
+
+export function localizeDealItem(raw: DealItem): DealItem {
+  const cleanTitle = cleanRawText(raw.title);
+  const cleanSummary = cleanRawText(raw.summary);
+  const cleanHow = raw.howToUse ? cleanRawText(raw.howToUse) : undefined;
+  const sourceName = raw.sources[0]?.name || "公式情報";
+
+  if (!isMostlyEnglish(cleanTitle) && !isMostlyEnglish(cleanSummary)) {
+    return {
+      ...raw,
+      title: cleanTitle || raw.title,
+      titleEn: raw.titleEn ? cleanRawText(raw.titleEn) : undefined,
+      summary: cleanSummary || raw.summary,
+      howToUse: cleanHow
+    };
+  }
+
+  const mapped = summarizeEnglishDealFeed(cleanTitle || raw.titleEn || "", raw.category, sourceName);
+  return {
+    ...raw,
+    title: isMostlyEnglish(cleanTitle) ? mapped.titleJa : cleanTitle,
+    titleEn: raw.titleEn ? cleanRawText(raw.titleEn) : cleanTitle,
+    badge: isMostlyEnglish(raw.badge) || !raw.badge ? (mapped.badgeJa ?? "最新情報") : raw.badge,
+    summary: !cleanSummary || isMostlyEnglish(cleanSummary) ? mapped.summaryJa : cleanSummary,
+    howToUse: cleanHow && !isMostlyEnglish(cleanHow) ? cleanHow : mapped.howToUseJa ?? cleanHow
+  };
+}
+
+export function selectFeaturedCafes(places: Place[], maxTotal = 4): Place[] {
+  const cafes = places.filter((p) => p.category === "カフェ" && !p.isClosed);
+  const priorityIds = [
+    "prufrock-coffee",
+    "sofu-coffee",
+    "rosslyn-coffee-royal-exchange",
+    "monmouth-coffee-borough"
+  ];
+  const picks: Place[] = [];
+  const used = new Set<string>();
+  for (const pid of priorityIds) {
+    const found = cafes.find((c) => c.id === pid);
+    if (found) {
+      picks.push(found);
+      used.add(found.id);
+    }
+  }
+  for (const item of cafes) {
+    if (picks.length >= maxTotal) break;
+    if (!used.has(item.id)) {
+      used.add(item.id);
+      picks.push(item);
+    }
+  }
+  return picks.slice(0, maxTotal);
 }

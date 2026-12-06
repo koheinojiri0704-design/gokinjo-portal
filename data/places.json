@@ -23,7 +23,7 @@
     "officialUrl": "https://www.waitrose.com/find-a-store/barbican",
     "lat": 51.5223,
     "lng": -0.0937,
-    "isStaple": true,
+    "isStaple": false,
     "sources": [
       {
         "name": "Waitrose & Partners 公式店舗ページ",
@@ -58,7 +58,7 @@
     "officialUrl": "https://www.baroque-hn.com/salons/baroque-hairandnails-london-mayfair/",
     "lat": 51.5125,
     "lng": -0.1419,
-    "isStaple": true,
+    "isStaple": false,
     "sources": [
       {
         "name": "BAROQUE Hair & Nails 公式サイト",
@@ -92,7 +92,7 @@
     "officialUrl": "https://www.barbican.org.uk/",
     "lat": 51.52,
     "lng": -0.0938,
-    "isStaple": true,
+    "isStaple": false,
     "sources": [
       {
         "name": "Barbican Centre 公式サイト",
@@ -126,7 +126,7 @@
     "officialUrl": "https://www.londonmuseum.org.uk/smithfield/",
     "lat": 51.5186,
     "lng": -0.1021,
-    "isStaple": true,
+    "isStaple": false,
     "sources": [
       {
         "name": "London Museum 公式サイト",
@@ -179,12 +179,12 @@
     "walkTimes": [
       {
         "anchor": "home",
-        "minutes": 2,
+        "minutes": 3,
         "distanceBand": "under500m"
       },
       {
         "anchor": "office",
-        "minutes": 24,
+        "minutes": 22,
         "distanceBand": "under2km"
       }
     ],
@@ -313,12 +313,12 @@
     "walkTimes": [
       {
         "anchor": "home",
-        "minutes": 5,
+        "minutes": 6,
         "distanceBand": "under500m"
       },
       {
         "anchor": "office",
-        "minutes": 19,
+        "minutes": 15,
         "distanceBand": "under2km"
       }
     ],
@@ -346,13 +346,13 @@
     "walkTimes": [
       {
         "anchor": "home",
-        "minutes": 4,
+        "minutes": 5,
         "distanceBand": "under500m"
       },
       {
         "anchor": "office",
-        "minutes": 25,
-        "distanceBand": "over2km"
+        "minutes": 23,
+        "distanceBand": "under2km"
       }
     ],
     "openingHours": "月〜土 12:00-15:00, 18:00-22:30 / 日 12:00-16:00（バー）",
@@ -448,12 +448,12 @@
     "walkTimes": [
       {
         "anchor": "home",
-        "minutes": 12,
-        "distanceBand": "under1km"
+        "minutes": 13,
+        "distanceBand": "under2km"
       },
       {
         "anchor": "office",
-        "minutes": 34,
+        "minutes": 33,
         "distanceBand": "over2km"
       }
     ],
@@ -481,12 +481,12 @@
     "walkTimes": [
       {
         "anchor": "home",
-        "minutes": 5,
-        "distanceBand": "under500m"
+        "minutes": 6,
+        "distanceBand": "under1km"
       },
       {
         "anchor": "office",
-        "minutes": 29,
+        "minutes": 26,
         "distanceBand": "over2km"
       }
     ],
@@ -536,7 +536,8 @@
         "fetchedAt": "2026-12-06T09:30:00Z"
       }
     ],
-    "updatedAt": "2026-12-06T09:30:00Z"
+    "updatedAt": "2026-12-06T09:30:00Z",
+    "cafeTip": "世界のゲストロースター（La CabraやTim Wendelboe等）が替わるフィルターコーヒーと丁寧な朝食が名物。"
   },
   {
     "id": "watchhouse-fetter-lane",
@@ -570,7 +571,8 @@
         "fetchedAt": "2026-12-06T09:30:00Z"
       }
     ],
-    "updatedAt": "2026-12-06T09:30:00Z"
+    "updatedAt": "2026-12-06T09:30:00Z",
+    "cafeTip": "朝7:30から開く洗練された店内。出勤前のショートブレックファストや豆購入にも便利。"
   },
   {
     "id": "whitecross-street-market",
@@ -809,7 +811,8 @@
         "fetchedAt": "2026-12-06T09:30:00Z"
       }
     ],
-    "updatedAt": "2026-12-06T09:30:00Z"
+    "updatedAt": "2026-12-06T09:30:00Z",
+    "cafeTip": "Royal Exchange横とLime St隣の2店舗。朝8:30前後は混むもののオペレーションが極上でサッと買えます。"
   },
   {
     "id": "cloth-cornhill",
@@ -1367,5 +1370,460 @@
       }
     ],
     "updatedAt": "2026-12-06T09:30:00Z"
+  },
+  {
+    "id": "sofu-coffee",
+    "name": "Sofu Coffee（和の空気感×コーヒーバー）",
+    "nameEn": "Sofu Coffee",
+    "category": "カフェ",
+    "area": "home",
+    "description": "クラーケンウェルの人気コーヒースタンド。陶器のカップで味わうエスプレッソや、BAO出身パティシエ手がける抹茶カヌレ等の焼き菓子が絶品です。",
+    "walkTimes": [
+      {
+        "anchor": "home",
+        "minutes": 6,
+        "distanceBand": "under1km"
+      },
+      {
+        "anchor": "office",
+        "minutes": 26,
+        "distanceBand": "over2km"
+      }
+    ],
+    "openingHours": "月〜金 8:30-16:30 / 土 9:00-17:00 / 日 10:00-17:00",
+    "addressNote": "68 Compton St, Clerkenwell, London EC1V 0BN",
+    "cafeTip": "週末散歩の朝コーヒーに最適。抹茶カヌレや季節のペストリーは午前中が狙い目。",
+    "officialUrl": "https://propercoffee.app/london/sofu-coffee",
+    "lat": 51.5245,
+    "lng": -0.0998,
+    "sources": [
+      {
+        "name": "Proper Coffee London Clerkenwell ガイド",
+        "url": "https://propercoffee.app/london/sofu-coffee",
+        "fetchedAt": "2026-12-06T12:00:00Z"
+      }
+    ],
+    "updatedAt": "2026-12-06T12:00:00Z"
+  },
+  {
+    "id": "colonna-smalls-leather-lane",
+    "name": "Colonna & Small's London",
+    "nameEn": "Colonna & Small's London",
+    "category": "カフェ",
+    "area": "home",
+    "description": "UKバリスタ王者・Maxwell Colonna-Dashwoodらが手掛ける名店。産地と水質にまでこだわったシングルオリジンやRare Coffeesが楽しめます。",
+    "walkTimes": [
+      {
+        "anchor": "home",
+        "minutes": 13,
+        "distanceBand": "under2km"
+      },
+      {
+        "anchor": "office",
+        "minutes": 33,
+        "distanceBand": "over2km"
+      }
+    ],
+    "openingHours": "火〜木 7:30-16:00 / 月・金・土 9:00-16:00 / 日 10:00-15:00",
+    "addressNote": "96A Leather Ln, Clerkenwell, London EC1N 7TX",
+    "cafeTip": "希少豆の飲み比べやエスプレッソの相談もしやすく、日曜も15時まで開いています。",
+    "officialUrl": "https://colonnacoffee.com/pages/colonna-smalls-london",
+    "lat": 51.5222,
+    "lng": -0.1098,
+    "sources": [
+      {
+        "name": "Colonna Coffee 公式",
+        "url": "https://colonnacoffee.com/pages/colonna-smalls-london",
+        "fetchedAt": "2026-12-06T12:00:00Z"
+      }
+    ],
+    "updatedAt": "2026-12-06T12:00:00Z"
+  },
+  {
+    "id": "attendant-leather-lane",
+    "name": "Attendant Coffee Roasters (Leather Lane)",
+    "nameEn": "Attendant Coffee Roasters",
+    "category": "カフェ",
+    "area": "home",
+    "description": "自家焙煎のテイスティングルームも兼ねるレザー・レーンの人気カフェ。東アフリカ産シングルオリジンのドリップやエスプレッソが充実。",
+    "walkTimes": [
+      {
+        "anchor": "home",
+        "minutes": 13,
+        "distanceBand": "under2km"
+      },
+      {
+        "anchor": "office",
+        "minutes": 32,
+        "distanceBand": "over2km"
+      }
+    ],
+    "openingHours": "月〜金 7:30-16:30 / 土 8:30-16:30 / 日 9:00-16:00",
+    "addressNote": "74 Leather Ln, London EC1N 7TR",
+    "cafeTip": "自宅用コーヒー豆の購入やPrufrockとの飲み比べ散歩コースにおすすめ。",
+    "officialUrl": "https://propercoffee.app/london/clerkenwell",
+    "lat": 51.5218,
+    "lng": -0.1095,
+    "sources": [
+      {
+        "name": "Proper Coffee London Clerkenwell ガイド",
+        "url": "https://propercoffee.app/london/clerkenwell",
+        "fetchedAt": "2026-12-06T12:00:00Z"
+      }
+    ],
+    "updatedAt": "2026-12-06T12:00:00Z"
+  },
+  {
+    "id": "ozone-coffee-aldgate",
+    "name": "Ozone Coffee（Creechurch Lane / Aldgate）",
+    "nameEn": "Ozone Coffee Creechurch Lane",
+    "category": "カフェ",
+    "area": "office",
+    "description": "職場エリアすぐ東側にある平日限定のエスプレッソバー。Shoreditchの本店で焙煎された新鮮なシングルオリジンと熱々トースティが人気です。",
+    "walkTimes": [
+      {
+        "anchor": "home",
+        "minutes": 24,
+        "distanceBand": "under2km"
+      },
+      {
+        "anchor": "office",
+        "minutes": 4,
+        "distanceBand": "under500m"
+      }
+    ],
+    "openingHours": "月〜金 7:00-16:00",
+    "closedDays": "土・日休",
+    "addressNote": "28 Creechurch Ln, London EC3A 5AY（職場近く）",
+    "cafeTip": "平日のモーニングコーヒーや手軽なトースティランチに使いやすいシティー穴場。",
+    "crowdTip": "朝〜昼前後はテイクアウト中心で回転良好",
+    "takeaway": true,
+    "officialUrl": "https://ozonecoffee.co.uk/pages/locations-aldgate",
+    "lat": 51.5137,
+    "lng": -0.0785,
+    "sources": [
+      {
+        "name": "Ozone Coffee 公式店舗案内",
+        "url": "https://ozonecoffee.co.uk/pages/locations-aldgate",
+        "fetchedAt": "2026-12-06T12:00:00Z"
+      }
+    ],
+    "updatedAt": "2026-12-06T12:00:00Z"
+  },
+  {
+    "id": "redemption-roasters-broadgate",
+    "name": "Redemption Roasters (Broadgate)",
+    "nameEn": "Redemption Roasters Broadgate",
+    "category": "カフェ",
+    "area": "office",
+    "description": "英国初の刑務所内焙煎プロジェクトから生まれた実力派スペシャルティコーヒー店。リバプールストリート駅そばの開放的なパビリオン空間。",
+    "walkTimes": [
+      {
+        "anchor": "home",
+        "minutes": 16,
+        "distanceBand": "under2km"
+      },
+      {
+        "anchor": "office",
+        "minutes": 8,
+        "distanceBand": "under1km"
+      }
+    ],
+    "openingHours": "月・金 7:30-15:00 / 火〜木 7:30-16:00 / 土 9:00-16:00 / 日 9:00-14:00",
+    "addressNote": "The Pavilion, 3 Broadgate, London EC2M 2QS",
+    "cafeTip": "フラットホワイトとペストリーが安定の美味しさ。週末も開いているのが嬉しいポイント。",
+    "crowdTip": "火〜木は10時頃が落ち着いています",
+    "takeaway": true,
+    "officialUrl": "https://redemptionroasters.com/pages/locations",
+    "lat": 51.5186,
+    "lng": -0.0835,
+    "sources": [
+      {
+        "name": "Redemption Roasters 公式",
+        "url": "https://redemptionroasters.com/pages/locations",
+        "fetchedAt": "2026-12-06T12:00:00Z"
+      }
+    ],
+    "updatedAt": "2026-12-06T12:00:00Z"
+  },
+  {
+    "id": "cosy-coffee-corner-bank",
+    "name": "The Cosy Coffee Corner（セント・メアリー教会入口）",
+    "nameEn": "The Cosy Coffee Corner",
+    "category": "カフェ",
+    "area": "office",
+    "description": "Bank駅すぐ、歴史ある St Mary Woolnoth 教会の石造りポルティコ入口に佇むユニークな個人経営コーヒースタンド。",
+    "walkTimes": [
+      {
+        "anchor": "home",
+        "minutes": 17,
+        "distanceBand": "under2km"
+      },
+      {
+        "anchor": "office",
+        "minutes": 7,
+        "distanceBand": "under1km"
+      }
+    ],
+    "openingHours": "月〜金 7:30-15:30",
+    "closedDays": "土・日休",
+    "addressNote": "10 Lombard St (St Mary Woolnoth Entrance), London EC3V 9AE",
+    "cafeTip": "歴史建築の軒下で淹れてもらうクラシックな一杯。午後の仕事前の気分転換に。",
+    "takeaway": true,
+    "officialUrl": "https://onecitylondon.com/directory/the-cosy-coffee-corner/",
+    "lat": 51.5128,
+    "lng": -0.0887,
+    "sources": [
+      {
+        "name": "OneCity London ガイド",
+        "url": "https://onecitylondon.com/directory/the-cosy-coffee-corner/",
+        "fetchedAt": "2026-12-06T12:00:00Z"
+      }
+    ],
+    "updatedAt": "2026-12-06T12:00:00Z"
+  },
+  {
+    "id": "monmouth-coffee-borough",
+    "name": "Monmouth Coffee Company (Borough Market)",
+    "nameEn": "Monmouth Coffee Company",
+    "category": "カフェ",
+    "area": "london",
+    "description": "1978年創業、ロンドン・サードウェーブの象徴。1杯ずつ丁寧にペーパードリップするシングルオリジンは足を伸ばしてでも飲みたい格別の味です。",
+    "walkTimes": [
+      {
+        "anchor": "home",
+        "minutes": 28,
+        "distanceBand": "over2km"
+      },
+      {
+        "anchor": "office",
+        "minutes": 17,
+        "distanceBand": "under2km"
+      }
+    ],
+    "openingHours": "月〜土 7:30-18:00",
+    "closedDays": "日曜定休",
+    "addressNote": "2 Park St, Borough Market, London SE1 9AB",
+    "transitNote": "地下鉄 Bank駅→London Bridge駅約5分（または徒歩約22分）",
+    "cafeTip": "朝8:30〜10:30なら大行列を避けてイートインの木の長椅子に座りやすいです。",
+    "officialUrl": "https://boroughmarket.org.uk/traders/monmouth-coffee-company/",
+    "lat": 51.5056,
+    "lng": -0.0912,
+    "sources": [
+      {
+        "name": "Borough Market 公式トレーダー",
+        "url": "https://boroughmarket.org.uk/traders/monmouth-coffee-company/",
+        "fetchedAt": "2026-12-06T12:00:00Z"
+      }
+    ],
+    "updatedAt": "2026-12-06T12:00:00Z"
+  },
+  {
+    "id": "ozone-coffee-shoreditch",
+    "name": "Ozone Coffee Roasters (Shoreditch / Leonard St)",
+    "nameEn": "Ozone Coffee Shoreditch",
+    "category": "カフェ",
+    "area": "london",
+    "description": "オールドストリート近くの広々とした焙煎所兼カフェレストラン。自家焙煎フィルターコーヒーとボリューム満点のブランチが週末に大人気です。",
+    "walkTimes": [
+      {
+        "anchor": "home",
+        "minutes": 14,
+        "distanceBand": "under2km"
+      },
+      {
+        "anchor": "office",
+        "minutes": 21,
+        "distanceBand": "under2km"
+      }
+    ],
+    "openingHours": "月〜金 7:30-16:00 / 土・日 8:30-16:00",
+    "addressNote": "11 Leonard St, Shoreditch, London EC2A 4AQ",
+    "transitNote": "自宅周辺からバス243/55系統または徒歩約18分（Old Street駅すぐ）",
+    "cafeTip": "週末ブランチは公式サイト事前予約が安心。コーヒー豆の品ぞろえも豊富です。",
+    "officialUrl": "https://ozonecoffee.co.uk/pages/locations-shoreditch",
+    "lat": 51.5256,
+    "lng": -0.0868,
+    "sources": [
+      {
+        "name": "Ozone Coffee 公式",
+        "url": "https://ozonecoffee.co.uk/pages/locations-shoreditch",
+        "fetchedAt": "2026-12-06T12:00:00Z"
+      }
+    ],
+    "updatedAt": "2026-12-06T12:00:00Z"
+  },
+  {
+    "id": "columbia-road-flower-market",
+    "name": "コロンビア・ロード・フラワーマーケット",
+    "nameEn": "Columbia Road Flower Market",
+    "category": "食料品・日用品",
+    "area": "london",
+    "description": "毎週日曜のみ開かれる華やかな花市場。個人経営の雑貨屋・ベーカリー・カフェが軒を連ね、日曜の朝散歩にぴったりです。",
+    "walkTimes": [
+      {
+        "anchor": "home",
+        "minutes": 31,
+        "distanceBand": "over2km"
+      },
+      {
+        "anchor": "office",
+        "minutes": 29,
+        "distanceBand": "over2km"
+      }
+    ],
+    "openingHours": "日曜 8:00-15:00（花市場）",
+    "closedDays": "月〜土",
+    "addressNote": "Columbia Rd, Bethnal Green, London E2 7RG",
+    "transitNote": "バス55系統で約15分 / Overground Hoxton駅 徒歩10分",
+    "officialUrl": "https://columbiaroad.info/",
+    "lat": 51.529,
+    "lng": -0.0715,
+    "sources": [
+      {
+        "name": "Columbia Road Flower Market 公式",
+        "url": "https://columbiaroad.info/",
+        "fetchedAt": "2026-12-06T12:00:00Z"
+      }
+    ],
+    "updatedAt": "2026-12-06T12:00:00Z"
+  },
+  {
+    "id": "borough-market-london",
+    "name": "バラ・マーケット（Borough Market）",
+    "nameEn": "Borough Market",
+    "category": "食料品・日用品",
+    "area": "london",
+    "description": "1000年以上の歴史を誇るロンドン最大の食の殿堂。ラクレット、パエリア、生牡蠣、チーズ、職人ベーカリーの食べ歩きが楽しめます。",
+    "walkTimes": [
+      {
+        "anchor": "home",
+        "minutes": 28,
+        "distanceBand": "over2km"
+      },
+      {
+        "anchor": "office",
+        "minutes": 17,
+        "distanceBand": "under2km"
+      }
+    ],
+    "openingHours": "火〜金 10:00-17:00 / 土 9:00-17:00 / 日 10:00-16:00",
+    "closedDays": "月曜（一部常設店のみ営業）",
+    "addressNote": "8 Southwark St, London SE1 1TL",
+    "transitNote": "地下鉄 Bank→London Bridge約5分（またはシティーから徒歩約20分）",
+    "officialUrl": "https://boroughmarket.org.uk/visit-us/",
+    "lat": 51.5055,
+    "lng": -0.091,
+    "sources": [
+      {
+        "name": "Borough Market 公式",
+        "url": "https://boroughmarket.org.uk/visit-us/",
+        "fetchedAt": "2026-12-06T12:00:00Z"
+      }
+    ],
+    "updatedAt": "2026-12-06T12:00:00Z"
+  },
+  {
+    "id": "maltby-street-market",
+    "name": "モルトビー・ストリート・マーケット",
+    "nameEn": "Maltby Street Market",
+    "category": "レストラン",
+    "area": "london",
+    "description": "レンガの高架アーチ下に週末だけ出現する隠れ家グルメ通り。バラ・マーケットよりローカル感があり、ワインバーや名物サンドが人気です。",
+    "walkTimes": [
+      {
+        "anchor": "home",
+        "minutes": 44,
+        "distanceBand": "over2km"
+      },
+      {
+        "anchor": "office",
+        "minutes": 26,
+        "distanceBand": "over2km"
+      }
+    ],
+    "openingHours": "土 10:30-17:00 / 日 11:00-16:00",
+    "closedDays": "月〜木休（一部金曜夕方）",
+    "addressNote": "Ropewalk, Maltby St, Bermondsey, London SE1 3PA",
+    "transitNote": "London Bridge駅からTower Bridge通り方面へ徒歩約12分（バス47/381）",
+    "officialUrl": "https://www.visitlondon.com/things-to-do/place/25657166-maltby-street-market",
+    "lat": 51.4996,
+    "lng": -0.0757,
+    "sources": [
+      {
+        "name": "Southwark Council マーケット公式案内",
+        "url": "https://www.southwark.gov.uk/business-and-licences/markets-and-street-trading/private-and-community-run-markets/maltby-street",
+        "fetchedAt": "2026-12-06T12:00:00Z"
+      }
+    ],
+    "updatedAt": "2026-12-06T12:00:00Z"
+  },
+  {
+    "id": "hampstead-heath-village",
+    "name": "ハムステッド・ヒース ＆ ケンウッド・ハウス",
+    "nameEn": "Hampstead Heath & Kenwood House",
+    "category": "公園・水辺",
+    "area": "london",
+    "description": "Northern線1本で到着する北ロンドンの森と丘。展望台パーラメント・ヒルからシティーを一望したあと、無料の貴族邸宅で絵画鑑賞とティータイムを。",
+    "walkTimes": [
+      {
+        "anchor": "home",
+        "minutes": 103,
+        "distanceBand": "over2km"
+      },
+      {
+        "anchor": "office",
+        "minutes": 124,
+        "distanceBand": "over2km"
+      }
+    ],
+    "openingHours": "公園 終日開放 / Kenwood House 10:00-17:00（季節変動）",
+    "addressNote": "Hampstead Lane, London NW3 7JR",
+    "transitNote": "Bank / MoorgateからNorthern線でHampstead駅約20分",
+    "officialUrl": "https://www.cityoflondon.gov.uk/things-to-do/green-spaces/hampstead-heath",
+    "lat": 51.5637,
+    "lng": -0.1656,
+    "sources": [
+      {
+        "name": "City of London 公式案内",
+        "url": "https://www.cityoflondon.gov.uk/things-to-do/green-spaces/hampstead-heath",
+        "fetchedAt": "2026-12-06T12:00:00Z"
+      }
+    ],
+    "updatedAt": "2026-12-06T12:00:00Z"
+  },
+  {
+    "id": "greenwich-market-park",
+    "name": "グリニッジ・マーケット ＆ 天文台の丘",
+    "nameEn": "Greenwich Market & Greenwich Park",
+    "category": "文化施設",
+    "area": "london",
+    "description": "屋根付きマーケットのクラフト雑貨や屋台グルメから、王立公園の丘・本初子午線の眺望まで1日楽しめる世界遺産の街です。",
+    "walkTimes": [
+      {
+        "anchor": "home",
+        "minutes": 117,
+        "distanceBand": "over2km"
+      },
+      {
+        "anchor": "office",
+        "minutes": 96,
+        "distanceBand": "over2km"
+      }
+    ],
+    "openingHours": "マーケット 毎日 10:00-17:30",
+    "addressNote": "5B Greenwich Market, London SE10 9HZ",
+    "transitNote": "Bank駅からDLRでCutty Sark駅直通約22分（またはUber Boat）",
+    "officialUrl": "https://greenwichmarket.london/",
+    "lat": 51.4816,
+    "lng": -0.0089,
+    "sources": [
+      {
+        "name": "Greenwich Market 公式",
+        "url": "https://greenwichmarket.london/",
+        "fetchedAt": "2026-12-06T12:00:00Z"
+      }
+    ],
+    "updatedAt": "2026-12-06T12:00:00Z"
   }
 ]

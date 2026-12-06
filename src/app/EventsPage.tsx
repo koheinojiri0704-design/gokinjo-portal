@@ -1,10 +1,12 @@
 import { useEffect, useMemo, useState } from "react";
-import { CalendarDays, Music } from "lucide-react";
+import { CalendarDays, ExternalLink, Music, Plane, Tag, Ticket, TrainFront } from "lucide-react";
 import { useSearchParams } from "react-router-dom";
-import type { AreaId, CoupleState, EventCategory, EventItem, UserRole } from "../../lib/types.ts";
+import type { AreaId, CoupleState, DealCategory, DealItem, EventCategory, EventItem, UserRole } from "../../lib/types.ts";
 import { api } from "../lib/api.ts";
-import { getEventHorizon } from "../../lib/time.ts";
+import { formatLondonDateTime, getEventHorizon } from "../../lib/time.ts";
+import { getDealVisual } from "../lib/visuals.ts";
 import { EventCard } from "../components/EventCard.tsx";
+import { SourceBadge } from "../components/SourceBadge.tsx";
 
 const EVENT_CATS: Array<"すべて" | EventCategory> = [
   "すべて",
@@ -17,18 +19,43 @@ const EVENT_CATS: Array<"すべて" | EventCategory> = [
   "その他"
 ];
 
+const DEAL_CATS: Array<{ id: "all" | DealCategory; label: string }> = [
+  { id: "all", label: "すべて" },
+  { id: "rail", label: "鉄道・電車" },
+  { id: "flight", label: "飛行機" },
+  { id: "eurostar", label: "ユーロスター" },
+  { id: "ticket", label: "割引・2FOR1" },
+  { id: "insider", label: "耳より速報" }
+];
+
 interface ContentProps {
   events: EventItem[];
+  deals?: DealItem[];
   coupleState?: CoupleState | null;
   onToggleSave?: (eventId: string) => void;
   now?: Date;
 }
 
-export function EventsContent({ events, coupleState, onToggleSave, now }: ContentProps) {
-  const [searchParams] = useSearchParams();
+export function EventsContent({ events, deals = [], coupleState, onToggleSave, now }: ContentProps) {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const initialTab = searchParams.get("tab") === "deals" ? "deals" : "events";
   const initialArea = (searchParams.get("area") as "all" | AreaId) || "all";
+
+  const [mainTab, setMainTab] = useState<"events" | "deals">(initialTab);
   const [areaFilter, setAreaFilter] = useState<"all" | AreaId>(initialArea);
   const [catFilter, setCatFilter] = useState<"すべて" | EventCategory>("すべて");
+  const [dealCatFilter, setDealCatFilter] = useState<"all" | DealCategory>("all");
+
+  useEffect(() => {
+    const t = searchParams.get("tab");
+    if (t === "deals") setMainTab("deals");
+    else if (t === "events") setMainTab("events");
+  }, [searchParams]);
+
+  const switchMainTab = (next: "events" | "deals") => {
+    setMainTab(next);
+    setSearchParams(next === "events" ? {} : { tab: "deals" });
+  };
 
   const savedMap = useMemo(
     () => new Map((coupleState?.saved ?? []).map((s) => [`${s.targetType}:${s.targetId}`, s])),
@@ -42,6 +69,10 @@ export function EventsContent({ events, coupleState, onToggleSave, now }: Conten
       return true;
     });
   }, [events, areaFilter, catFilter]);
+
+  const filteredDeals = useMemo(() => {
+    return deals.filter((d) => dealCatFilter === "all" || d.category === dealCatFilter);
+  }, [deals, dealCatFilter]);
 
   const sections = useMemo(() => {
     const refNow = now ?? new Date();
@@ -68,72 +99,174 @@ export function EventsContent({ events, coupleState, onToggleSave, now }: Conten
   return (
     <main className="app-shell" style={{ paddingTop: "14px", paddingBottom: "24px" }}>
       <h1 className="serif" style={{ fontSize: "1.45rem", marginBottom: "10px" }}>
-        イベント・公演・ミュージカル
+        イベント・耳より・旅セール
       </h1>
 
-      <div className="seg-tabs" role="tablist" aria-label="エリア切替">
-        {[
-          { id: "all", label: "すべて" },
-          { id: "home", label: "自宅周辺" },
-          { id: "office", label: "職場周辺" },
-          { id: "london", label: "ロンドン注目" }
-        ].map((t) => (
-          <button
-            key={t.id}
-            type="button"
-            role="tab"
-            aria-selected={areaFilter === t.id}
-            className={`seg-tab ${areaFilter === t.id ? "active" : ""}`}
-            onClick={() => setAreaFilter(t.id as "all" | AreaId)}
-          >
-            {t.label}
-          </button>
-        ))}
+      <div className="seg-tabs" role="tablist" aria-label="表示モード" style={{ marginBottom: "12px" }}>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={mainTab === "events"}
+          className={`seg-tab ${mainTab === "events" ? "active" : ""}`}
+          onClick={() => switchMainTab("events")}
+        >
+          <CalendarDays size={15} />
+          <span>イベント・耳より</span>
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={mainTab === "deals"}
+          className={`seg-tab ${mainTab === "deals" ? "active" : ""}`}
+          onClick={() => switchMainTab("deals")}
+        >
+          <Tag size={15} />
+          <span>電車・飛行機セール ({deals.length})</span>
+        </button>
       </div>
 
-      <div className="filter-scroll" style={{ marginTop: "10px" }} aria-label="イベントカテゴリ">
-        {EVENT_CATS.map((cat) => (
-          <button
-            key={cat}
-            type="button"
-            className={`filter-btn ${catFilter === cat ? "active" : ""}`}
-            onClick={() => setCatFilter(cat)}
-          >
-            {cat === "ミュージカル" && <Music size={14} aria-hidden="true" />}
-            <span>{cat}</span>
-          </button>
-        ))}
-      </div>
-
-      {sections.length === 0 ? (
-        <div className="card" style={{ marginTop: "14px" }}>
-          <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "6px" }}>
-            <CalendarDays size={18} color="var(--ink-muted)" />
-            <span className="serif" style={{ fontSize: "1.08rem" }}>該当する今後のイベントはありません</span>
+      {mainTab === "events" && (
+        <>
+          <div className="seg-tabs" role="tablist" aria-label="エリア切替">
+            {[
+              { id: "all", label: "すべて" },
+              { id: "home", label: "自宅周辺" },
+              { id: "office", label: "職場周辺" },
+              { id: "london", label: "ロンドン・近郊" }
+            ].map((t) => (
+              <button
+                key={t.id}
+                type="button"
+                role="tab"
+                aria-selected={areaFilter === t.id}
+                className={`seg-tab ${areaFilter === t.id ? "active" : ""}`}
+                onClick={() => setAreaFilter(t.id as "all" | AreaId)}
+              >
+                {t.label}
+              </button>
+            ))}
           </div>
-          <p style={{ fontSize: "14px", color: "var(--ink-muted)" }}>
-            終了したイベントは自動で一覧から外れます。条件を変えてご確認ください。
+
+          <div className="filter-scroll" style={{ marginTop: "10px" }} aria-label="イベントカテゴリ">
+            {EVENT_CATS.map((cat) => (
+              <button
+                key={cat}
+                type="button"
+                className={`filter-btn ${catFilter === cat ? "active" : ""}`}
+                onClick={() => setCatFilter(cat)}
+              >
+                {cat === "ミュージカル" && <Music size={14} aria-hidden="true" />}
+                <span>{cat}</span>
+              </button>
+            ))}
+          </div>
+
+          {sections.length === 0 ? (
+            <div className="card" style={{ marginTop: "14px" }}>
+              <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "6px" }}>
+                <CalendarDays size={18} color="var(--ink-muted)" />
+                <span className="serif" style={{ fontSize: "1.08rem" }}>該当する今後のイベントはありません</span>
+              </div>
+              <p style={{ fontSize: "14px", color: "var(--ink-muted)" }}>
+                終了したイベントは自動で一覧から外れます。条件を変えてご確認ください。
+              </p>
+            </div>
+          ) : (
+            sections.map((sec) => (
+              <section key={sec.key} className="section-block">
+                <div className="section-head">
+                  <h2 className="section-title">{sec.label} ({sec.items.length}件)</h2>
+                </div>
+                <div className="outing-grid">
+                  {sec.items.map((ev) => (
+                    <EventCard
+                      key={ev.id}
+                      event={ev}
+                      preferredAnchor={ev.area === "office" ? "office" : (coupleState?.defaultAnchor ?? "home")}
+                      savedEntry={savedMap.get(`event:${ev.id}`)}
+                      onToggleSave={onToggleSave}
+                    />
+                  ))}
+                </div>
+              </section>
+            ))
+          )}
+        </>
+      )}
+
+      {mainTab === "deals" && (
+        <section aria-label="電車・飛行機・割引キャンペーン">
+          <p style={{ fontSize: "13px", color: "var(--ink-muted)", marginBottom: "10px" }}>
+            イギリス国内の鉄道パス・2FOR1半額観光、Eurostar、ロンドン発の格安フライト＆最新耳より速報を毎日自動で追っています。
           </p>
-        </div>
-      ) : (
-        sections.map((sec) => (
-          <section key={sec.key} className="section-block">
-            <div className="section-head">
-              <h2 className="section-title">{sec.label} ({sec.items.length}件)</h2>
-            </div>
-            <div className="outing-grid">
-              {sec.items.map((ev) => (
-                <EventCard
-                  key={ev.id}
-                  event={ev}
-                  preferredAnchor={ev.area === "office" ? "office" : (coupleState?.defaultAnchor ?? "home")}
-                  savedEntry={savedMap.get(`event:${ev.id}`)}
-                  onToggleSave={onToggleSave}
-                />
-              ))}
-            </div>
-          </section>
-        ))
+
+          <div className="filter-scroll" aria-label="セールカテゴリ" style={{ marginBottom: "10px" }}>
+            {DEAL_CATS.map((cat) => (
+              <button
+                key={cat.id}
+                type="button"
+                className={`filter-btn ${dealCatFilter === cat.id ? "active" : ""}`}
+                onClick={() => setDealCatFilter(cat.id)}
+              >
+                {cat.id === "rail" && <TrainFront size={14} aria-hidden="true" />}
+                {cat.id === "flight" && <Plane size={14} aria-hidden="true" />}
+                {cat.id === "ticket" && <Ticket size={14} aria-hidden="true" />}
+                <span>{cat.label}</span>
+              </button>
+            ))}
+          </div>
+
+          <div className="outing-grid">
+            {filteredDeals.map((deal) => {
+              const vis = getDealVisual(deal);
+              return (
+                <article key={deal.id} className="card visual-card">
+                  <div className="visual-thumb-wrap">
+                    <img src={vis.src} alt={vis.alt} className="visual-thumb" loading="lazy" />
+                    <div className="visual-thumb-badges">
+                      <span className="deal-badge">{deal.badge}</span>
+                      {deal.isLiveFeed && <span className="thumb-pill">最新RSS速報</span>}
+                    </div>
+                  </div>
+                  <div className="visual-card-body">
+                    <h2 className="serif" style={{ fontSize: "1.12rem", lineHeight: 1.35 }}>
+                      {deal.title}
+                    </h2>
+                    {deal.titleEn && deal.titleEn !== deal.title && (
+                      <div style={{ fontSize: "11.5px", color: "var(--ink-muted)", marginTop: "3px" }}>
+                        {deal.titleEn}
+                      </div>
+                    )}
+                    <p style={{ fontSize: "13.5px", color: "var(--ink-muted)", marginTop: "7px" }}>
+                      {deal.summary}
+                    </p>
+                    {deal.howToUse && (
+                      <div className="crowd-tip-box" style={{ marginTop: "8px" }}>
+                        <strong>活用ポイント:</strong> {deal.howToUse}
+                      </div>
+                    )}
+                    <div style={{ marginTop: "auto", paddingTop: "10px", display: "flex", flexDirection: "column", gap: "6px" }}>
+                      <div style={{ fontSize: "12px", color: "var(--ink-muted)" }}>
+                        {deal.validUntilLabel ?? `取得: ${formatLondonDateTime(deal.publishedAt)}`}
+                      </div>
+                      <SourceBadge sources={deal.sources} />
+                      <a
+                        href={deal.officialUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn"
+                        style={{ marginTop: "2px", minHeight: "40px" }}
+                      >
+                        <ExternalLink size={15} aria-hidden="true" />
+                        <span>公式・詳細ページを開く</span>
+                      </a>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </section>
       )}
     </main>
   );
@@ -147,12 +280,14 @@ interface PageProps {
 
 export function EventsPage({ coupleState, userRole, onStateChange }: PageProps) {
   const [events, setEvents] = useState<EventItem[]>([]);
+  const [deals, setDeals] = useState<DealItem[]>([]);
   const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
-    api.getEvents()
-      .then((res) => {
-        setEvents(res.events);
+    Promise.all([api.getEvents(), api.getDeals()])
+      .then(([evRes, dlRes]) => {
+        setEvents(evRes.events);
+        setDeals(dlRes.deals);
         setLoaded(true);
       })
       .catch(() => setLoaded(true));
@@ -169,10 +304,10 @@ export function EventsPage({ coupleState, userRole, onStateChange }: PageProps) 
   if (!loaded) {
     return (
       <main className="app-shell" style={{ paddingTop: "20px" }}>
-        <div className="card">イベントを読み込み中...</div>
+        <div className="card">イベント・セール情報を読み込み中...</div>
       </main>
     );
   }
 
-  return <EventsContent events={events} coupleState={coupleState} onToggleSave={handleToggleSave} />;
+  return <EventsContent events={events} deals={deals} coupleState={coupleState} onToggleSave={handleToggleSave} />;
 }

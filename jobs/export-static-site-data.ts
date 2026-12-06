@@ -2,16 +2,18 @@ import fs from "node:fs";
 import path from "node:path";
 import dotenv from "dotenv";
 import { containsForbiddenPersonalInfo } from "../lib/privacy.ts";
+import { localizeDealItem } from "../lib/localize.ts";
 import type {
   AlertItem,
+  ChecklistSpot,
   CommuteLineStatus,
   CrimeAreaStats,
+  DealItem,
   EventItem,
   HistoryItem,
   OpeningItem,
   PipelineMeta,
   Place,
-  QuizItem,
   WalkRoute
 } from "../lib/types.ts";
 
@@ -30,7 +32,12 @@ function main() {
   const places = readJson<Place[]>(path.join(DATA_DIR, "places.json"), []).filter((p) => !p.isClosed);
   const routes = readJson<WalkRoute[]>(path.join(DATA_DIR, "routes.json"), []);
   const history = readJson<HistoryItem[]>(path.join(DATA_DIR, "history.json"), []);
-  const quiz = readJson<QuizItem[]>(path.join(DATA_DIR, "quiz.json"), []);
+  const checklist = readJson<ChecklistSpot[]>(path.join(DATA_DIR, "checklist.json"), []);
+  const generatedDealsPath = path.join(GEN_DIR, "deals.json");
+  const rawDeals = fs.existsSync(generatedDealsPath)
+    ? readJson<DealItem[]>(generatedDealsPath, [])
+    : readJson<DealItem[]>(path.join(DATA_DIR, "deals-curated.json"), []);
+  const deals = rawDeals.map(localizeDealItem);
   const alerts = readJson<AlertItem[]>(path.join(GEN_DIR, "alerts.json"), []);
   const commute = readJson<CommuteLineStatus[]>(path.join(GEN_DIR, "commute.json"), []);
   const crimeStats = readJson<CrimeAreaStats[]>(path.join(GEN_DIR, "crime-stats.json"), []);
@@ -44,7 +51,8 @@ function main() {
     places,
     routes,
     history,
-    quiz,
+    checklist,
+    deals,
     alerts,
     commute,
     crimeStats,
@@ -81,7 +89,7 @@ function main() {
   fs.writeFileSync(path.join(OUT_DIR, "bundle.json"), jsonStr + "\n", "utf-8");
   fs.writeFileSync(path.join(PUBLIC_DIR, ".nojekyll"), "", "utf-8");
   console.log(
-    `Exported static bundle (${places.length} places, ${events.length} events, ${alerts.length} alerts, ${(Buffer.byteLength(jsonStr) / 1024).toFixed(1)} KiB)`
+    `Exported static bundle (${places.length} places, ${events.length} events, ${deals.length} deals, ${checklist.length} checklist, ${alerts.length} alerts, ${(Buffer.byteLength(jsonStr) / 1024).toFixed(1)} KiB)`
   );
 }
 

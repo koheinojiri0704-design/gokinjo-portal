@@ -1,9 +1,12 @@
 import type {
   AlertItem,
   AnchorId,
+  ChecklistProgressEntry,
+  ChecklistSpot,
   CommuteLineStatus,
   CoupleState,
   CrimeAreaStats,
+  DealItem,
   EventItem,
   HistoryItem,
   NotificationSettings,
@@ -11,7 +14,6 @@ import type {
   PipelineMeta,
   Place,
   PriorityLevel,
-  QuizItem,
   UserRole,
   WalkRoute,
   WeatherData,
@@ -20,8 +22,10 @@ import type {
 import { GENERAL_AREA_LABELS, PUBLIC_AREA_CENTERS } from "../../lib/privacy.ts";
 import {
   localizeAlert,
+  localizeDealItem,
   localizeEvent,
   localizeTflReasonJa,
+  selectFeaturedCafes,
   selectFeaturedOutings
 } from "../../lib/localize.ts";
 import {
@@ -43,7 +47,8 @@ interface StaticBundle {
   places: Place[];
   routes: WalkRoute[];
   history: HistoryItem[];
-  quiz: QuizItem[];
+  checklist: ChecklistSpot[];
+  deals: DealItem[];
   alerts: AlertItem[];
   commute: CommuteLineStatus[];
   crimeStats: CrimeAreaStats[];
@@ -61,16 +66,13 @@ const TFL_CACHE_KEY = "liveTfl";
 const DEFAULT_COUPLE_STATE: CoupleState = {
   saved: [],
   visited: {},
+  checklist: {},
   notifications: {
     safetyAndTransport: true,
     fridayHighlight: true,
     newOpenings: false
   },
   defaultAnchor: "home",
-  quiz: {
-    answeredIds: [],
-    correctIds: []
-  },
   updatedAt: new Date(0).toISOString()
 };
 
@@ -82,17 +84,13 @@ function readLocalCoupleState(): CoupleState {
     return {
       saved: Array.isArray(parsed.saved) ? parsed.saved : [],
       visited: parsed.visited && typeof parsed.visited === "object" ? parsed.visited : {},
+      checklist: parsed.checklist && typeof parsed.checklist === "object" ? parsed.checklist : {},
       notifications: {
         safetyAndTransport: parsed.notifications?.safetyAndTransport ?? true,
         fridayHighlight: parsed.notifications?.fridayHighlight ?? true,
         newOpenings: parsed.notifications?.newOpenings ?? false
       },
       defaultAnchor: parsed.defaultAnchor === "office" ? "office" : "home",
-      quiz: {
-        answeredIds: Array.isArray(parsed.quiz?.answeredIds) ? parsed.quiz.answeredIds : [],
-        correctIds: Array.isArray(parsed.quiz?.correctIds) ? parsed.quiz.correctIds : [],
-        lastAnsweredDate: parsed.quiz?.lastAnsweredDate
-      },
       updatedAt: parsed.updatedAt || new Date().toISOString()
     };
   } catch {
@@ -506,7 +504,11 @@ export const staticApi = {
       })
       .slice(0, 3);
 
-    const featuredOutings = selectFeaturedOutings(activeEvents, 6);
+    const featuredOutings = selectFeaturedOutings(activeEvents, 8);
+    const deals = (bundle.deals ?? []).map(localizeDealItem);
+    const featuredDeals = deals.slice(0, 3);
+    const featuredCafes = selectFeaturedCafes(bundle.places, 4);
+    const checklist = bundle.checklist ?? [];
 
     const recentOpenings = openings
       .filter((o) => {
@@ -517,8 +519,8 @@ export const staticApi = {
       .slice(0, 2);
 
     const todayRoute = bundle.routes.length > 0 ? bundle.routes[getDayIndex(todayStr, bundle.routes.length)] : null;
-    const todayQuiz = bundle.quiz.length > 0 ? bundle.quiz[getDayIndex(todayStr, bundle.quiz.length)] : null;
-    const staples = bundle.places.filter((p) => p.isStaple);
+    const featuredChecklistSpot =
+      checklist.length > 0 ? checklist[getDayIndex(todayStr, checklist.length)] : null;
 
     return {
       londonDateStr: todayStr,
@@ -534,10 +536,12 @@ export const staticApi = {
       todayEvents: todayLocalEvents,
       weekendHighlights,
       featuredOutings,
+      featuredDeals,
+      featuredCafes,
+      checklistTotal: checklist.length,
+      featuredChecklistSpot,
       recentOpenings,
       todayRoute,
-      todayQuiz,
-      staples,
       lastUpdatedAt:
         bundle.pipelineMeta?.lastSuccessfulRunAt ?? bundle.pipelineMeta?.lastRunAt ?? bundle.exportedAt,
       pipelineMeta: bundle.pipelineMeta
@@ -582,6 +586,21 @@ export const staticApi = {
     };
   },
 
+  getDeals: async () => {
+    const bundle = await loadBundle();
+    return {
+      deals: (bundle.deals ?? []).map(localizeDealItem),
+      lastUpdatedAt: bundle.pipelineMeta?.lastSuccessfulRunAt ?? bundle.exportedAt
+    };
+  },
+
+  getChecklist: async () => {
+    const bundle = await loadBundle();
+    return {
+      spots: bundle.checklist ?? []
+    };
+  },
+
   getAlerts: async () => {
     const bundle = await loadBundle();
     const tfl = await fetchLiveTfl(bundle.commute, bundle.alerts, false);
@@ -607,13 +626,10 @@ export const staticApi = {
 
   getWalk: async () => {
     const bundle = await loadBundle();
-    const todayStr = getLondonDateString();
-    const todayQuiz = bundle.quiz.length > 0 ? bundle.quiz[getDayIndex(todayStr, bundle.quiz.length)] : null;
     return {
       routes: bundle.routes,
       history: bundle.history,
-      quiz: bundle.quiz,
-      todayQuiz,
+      checklist: bundle.checklist ?? [],
       publicAreaCenters: getPublicAreaCenters()
     };
   },
@@ -634,7 +650,8 @@ export const staticApi = {
       bundle.openings,
       bundle.history,
       bundle.routes,
-      bundle.quiz
+      bundle.checklist ?? [],
+      bundle.deals ?? []
     ]) {
       for (const item of list) {
         for (const s of item.sources ?? []) addRef(s.name, s.url, s.fetchedAt);
@@ -657,11 +674,13 @@ export const staticApi = {
     const q = rawQ.trim().toLowerCase();
     const now = new Date();
     if (!q) {
-      return { places: [], events: [], openings: [], history: [], routes: [] };
+      return { places: [], events: [], openings: [], history: [], routes: [], checklist: [], deals: [] };
     }
 
     const places = bundle.places.filter((p) =>
-      `${p.name} ${p.nameEn ?? ""} ${p.category} ${p.description} ${p.addressNote ?? ""}`.toLowerCase().includes(q)
+      `${p.name} ${p.nameEn ?? ""} ${p.category} ${p.description} ${p.addressNote ?? ""} ${p.cafeTip ?? ""}`
+        .toLowerCase()
+        .includes(q)
     );
     const seen = new Set<string>();
     const events = [
@@ -681,8 +700,14 @@ export const staticApi = {
     const routes = bundle.routes.filter((r) =>
       `${r.title} ${r.summary} ${r.stops.map((s) => s.name).join(" ")}`.toLowerCase().includes(q)
     );
+    const checklist = (bundle.checklist ?? []).filter((c) =>
+      `${c.name} ${c.nameEn} ${c.areaTag} ${c.summary} ${c.bestSeason} ${c.bestTimeOfDay}`.toLowerCase().includes(q)
+    );
+    const deals = (bundle.deals ?? [])
+      .map(localizeDealItem)
+      .filter((d) => `${d.title} ${d.titleEn ?? ""} ${d.badge} ${d.summary}`.toLowerCase().includes(q));
 
-    return { places, events, openings, history, routes };
+    return { places, events, openings, history, routes, checklist, deals };
   },
 
   getState: async () => ({ state: readLocalCoupleState() }),
@@ -740,6 +765,37 @@ export const staticApi = {
     });
   },
 
+  updateChecklist: async (
+    spotId: string,
+    payload: Omit<ChecklistProgressEntry, "spotId" | "updatedAt">
+  ): Promise<CoupleState> => {
+    const cur = readLocalCoupleState();
+    return writeLocalCoupleState({
+      ...cur,
+      checklist: {
+        ...(cur.checklist ?? {}),
+        [spotId]: {
+          spotId,
+          status: payload.status,
+          visitedDate: payload.visitedDate,
+          memo: payload.memo,
+          updatedBy: payload.updatedBy,
+          updatedAt: new Date().toISOString()
+        }
+      }
+    });
+  },
+
+  removeChecklist: async (spotId: string): Promise<CoupleState> => {
+    const cur = readLocalCoupleState();
+    const nextChecklist = { ...(cur.checklist ?? {}) };
+    delete nextChecklist[spotId];
+    return writeLocalCoupleState({
+      ...cur,
+      checklist: nextChecklist
+    });
+  },
+
   updateSettings: async (payload: {
     defaultAnchor?: AnchorId;
     notifications?: Partial<NotificationSettings>;
@@ -752,26 +808,9 @@ export const staticApi = {
     });
   },
 
-  recordQuizAnswer: async (quizId: string, correct: boolean): Promise<CoupleState> => {
-    const cur = readLocalCoupleState();
-    const answeredIds = cur.quiz.answeredIds.includes(quizId)
-      ? cur.quiz.answeredIds
-      : [...cur.quiz.answeredIds, quizId];
-    const correctIds =
-      correct && !cur.quiz.correctIds.includes(quizId) ? [...cur.quiz.correctIds, quizId] : cur.quiz.correctIds;
-    return writeLocalCoupleState({
-      ...cur,
-      quiz: {
-        answeredIds,
-        correctIds,
-        lastAnsweredDate: getLondonDateString()
-      }
-    });
-  },
-
   mergePartnerSync: async (
     token: string
-  ): Promise<{ state: CoupleState; addedSaved: number; addedVisited: number; addedQuiz: number } | null> => {
+  ): Promise<{ state: CoupleState; addedSaved: number; addedVisited: number; addedChecklist: number } | null> => {
     const incoming = decodeSyncPayload(token);
     if (!incoming) return null;
     const cur = readLocalCoupleState();
@@ -781,7 +820,7 @@ export const staticApi = {
       state: saved,
       addedSaved: result.addedSaved,
       addedVisited: result.addedVisited,
-      addedQuiz: result.addedQuiz
+      addedChecklist: result.addedChecklist
     };
   },
 
@@ -803,7 +842,8 @@ export const staticApi = {
       places: bundle.places,
       routes: bundle.routes,
       history: bundle.history,
-      quiz: bundle.quiz
+      checklist: bundle.checklist ?? [],
+      deals: bundle.deals ?? []
     };
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
     const url = URL.createObjectURL(blob);

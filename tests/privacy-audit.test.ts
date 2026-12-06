@@ -28,9 +28,14 @@ describe("Chapter 3.3 Privacy Audit & Source Completeness", () => {
       path.join(root, "data/places.json"),
       path.join(root, "data/history.json"),
       path.join(root, "data/routes.json"),
-      path.join(root, "data/quiz.json"),
+      path.join(root, "data/checklist.json"),
+      path.join(root, "data/deals-curated.json"),
       path.join(root, "data/official-curated.json")
     ];
+    const generatedDeals = path.join(root, "data/generated/deals.json");
+    if (fs.existsSync(generatedDeals)) {
+      filesToScan.push(generatedDeals);
+    }
 
     const genDir = path.join(root, "data/generated");
     if (fs.existsSync(genDir)) {
@@ -65,14 +70,16 @@ describe("Chapter 3.3 Privacy Audit & Source Completeness", () => {
     }
   });
 
-  it("ensures history >= 20, routes >= 4 (3 home + 1 office), quiz >= 60, and no 2026-11 expired events remain", () => {
+  it("ensures history >= 20, routes >= 4 (3 home + 1 office), checklist >= 25, dealsCurated >= 8, and no 2026-11 expired events remain", () => {
     const history = JSON.parse(fs.readFileSync(path.join(root, "data/history.json"), "utf-8"));
     const routes = JSON.parse(fs.readFileSync(path.join(root, "data/routes.json"), "utf-8"));
-    const quiz = JSON.parse(fs.readFileSync(path.join(root, "data/quiz.json"), "utf-8"));
+    const checklist = JSON.parse(fs.readFileSync(path.join(root, "data/checklist.json"), "utf-8"));
+    const dealsCurated = JSON.parse(fs.readFileSync(path.join(root, "data/deals-curated.json"), "utf-8"));
 
     expect(history.length).toBeGreaterThanOrEqual(20);
     expect(routes.filter((r: { startAnchor: string }) => r.startAnchor === "home").length).toBeGreaterThanOrEqual(3);
     expect(routes.filter((r: { startAnchor: string }) => r.startAnchor === "office").length).toBeGreaterThanOrEqual(1);
-    expect(quiz.length).toBeGreaterThanOrEqual(60);
+    expect(checklist.length).toBeGreaterThanOrEqual(25);
+    expect(dealsCurated.length).toBeGreaterThanOrEqual(8);
   });
 });

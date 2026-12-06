@@ -1,9 +1,12 @@
 import type {
   AlertItem,
   AnchorId,
+  ChecklistProgressEntry,
+  ChecklistSpot,
   CommuteLineStatus,
   CoupleState,
   CrimeAreaStats,
+  DealItem,
   EventItem,
   HistoryItem,
   NotificationSettings,
@@ -11,7 +14,6 @@ import type {
   PipelineMeta,
   Place,
   PriorityLevel,
-  QuizItem,
   UserRole,
   WalkRoute,
   WeatherData
@@ -41,10 +43,12 @@ export interface TodayPayload {
   todayEvents: EventItem[];
   weekendHighlights: EventItem[];
   featuredOutings?: EventItem[];
+  featuredDeals?: DealItem[];
+  featuredCafes?: Place[];
+  checklistTotal?: number;
+  featuredChecklistSpot?: ChecklistSpot | null;
   recentOpenings: OpeningItem[];
   todayRoute: WalkRoute | null;
-  todayQuiz: QuizItem | null;
-  staples: Place[];
   lastUpdatedAt: string;
   pipelineMeta: PipelineMeta | null;
 }
@@ -105,6 +109,10 @@ const serverApi = {
       `event.${id}`
     ),
 
+  getDeals: () => fetchWithCache<{ deals: DealItem[]; lastUpdatedAt: string }>("/api/deals", "deals"),
+
+  getChecklist: () => fetchWithCache<{ spots: ChecklistSpot[] }>("/api/checklist", "checklist"),
+
   getAlerts: () =>
     fetchWithCache<{ alerts: AlertItem[]; commuteLines: CommuteLineStatus[]; lastUpdatedAt: string }>(
       "/api/alerts",
@@ -120,8 +128,7 @@ const serverApi = {
     fetchWithCache<{
       routes: WalkRoute[];
       history: HistoryItem[];
-      quiz: QuizItem[];
-      todayQuiz: QuizItem | null;
+      checklist: ChecklistSpot[];
       publicAreaCenters: PublicAreaCenters;
     }>("/api/walk", "walk"),
 
@@ -138,6 +145,8 @@ const serverApi = {
       openings: OpeningItem[];
       history: HistoryItem[];
       routes: WalkRoute[];
+      checklist?: ChecklistSpot[];
+      deals?: DealItem[];
     }>(`/api/search?q=${encodeURIComponent(q)}`),
 
   getState: () => fetchWithCache<{ state: CoupleState }>("/api/state", "state"),
@@ -188,6 +197,33 @@ const serverApi = {
     return data.state;
   },
 
+  updateChecklist: async (
+    spotId: string,
+    payload: Omit<ChecklistProgressEntry, "spotId" | "updatedAt">
+  ) => {
+    const res = await fetch(`/api/state/checklist/${encodeURIComponent(spotId)}`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      credentials: "include",
+      body: JSON.stringify(payload)
+    });
+    if (!res.ok) throw new Error("攻略チェックの保存に失敗しました");
+    const data = (await res.json()) as { state: CoupleState };
+    writeCache("state", data);
+    return data.state;
+  },
+
+  removeChecklist: async (spotId: string) => {
+    const res = await fetch(`/api/state/checklist/${encodeURIComponent(spotId)}`, {
+      method: "DELETE",
+      credentials: "include"
+    });
+    if (!res.ok) throw new Error("攻略チェックの解除に失敗しました");
+    const data = (await res.json()) as { state: CoupleState };
+    writeCache("state", data);
+    return data.state;
+  },
+
   updateSettings: async (payload: { defaultAnchor?: AnchorId; notifications?: Partial<NotificationSettings> }) => {
     const res = await fetch("/api/state/settings", {
       method: "PATCH",
@@ -201,24 +237,11 @@ const serverApi = {
     return data.state;
   },
 
-  recordQuizAnswer: async (quizId: string, correct: boolean) => {
-    const res = await fetch("/api/state/quiz", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      credentials: "include",
-      body: JSON.stringify({ quizId, correct })
-    });
-    if (!res.ok) throw new Error("記録に失敗しました");
-    const data = (await res.json()) as { state: CoupleState };
-    writeCache("state", data);
-    return data.state;
-  },
-
   mergePartnerSync: async (token: string) => {
     const incoming = decodeSyncPayload(token);
     if (!incoming) return null;
     const { state: current } = await serverApi.getState();
-    const { merged, addedSaved, addedVisited, addedQuiz } = mergeCoupleState(current, incoming);
+    const { merged, addedSaved, addedVisited, addedChecklist } = mergeCoupleState(current, incoming);
     let latest = current;
     for (const s of merged.saved) {
       latest = await serverApi.saveFavorite({
@@ -236,7 +259,15 @@ const serverApi = {
         updatedBy: v.updatedBy
       });
     }
-    return { state: latest, addedSaved, addedVisited, addedQuiz };
+    for (const c of Object.values(merged.checklist ?? {})) {
+      latest = await serverApi.updateChecklist(c.spotId, {
+        status: c.status,
+        visitedDate: c.visitedDate,
+        memo: c.memo,
+        updatedBy: c.updatedBy
+      });
+    }
+    return { state: latest, addedSaved, addedVisited, addedChecklist };
   },
 
   manualRefresh: async () => {

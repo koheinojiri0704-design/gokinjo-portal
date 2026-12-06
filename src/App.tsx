@@ -145,8 +145,10 @@ export function App() {
         />
         <Route
           path="/walk"
-          element={<WalkPage coupleState={coupleState} onStateChange={setCoupleState} />}
+          element={<WalkPage coupleState={coupleState} userRole={userRole} onStateChange={setCoupleState} />}
         />
+        <Route path="/deals" element={<Navigate to="/events?tab=deals" replace />} />
+        <Route path="/checklist" element={<Navigate to="/walk?tab=checklist" replace />} />
         <Route path="/route/:id" element={<RouteDetailPage />} />
         <Route path="/safety" element={<SafetyDetailPage />} />
         <Route

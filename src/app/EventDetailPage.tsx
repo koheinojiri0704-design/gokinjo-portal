@@ -3,6 +3,7 @@ import { ArrowLeft, Bookmark, Calendar, ExternalLink, MapPin, Share2, Ticket } f
 import { useNavigate, useParams } from "react-router-dom";
 import type { CoupleState, EventItem, UserRole } from "../../lib/types.ts";
 import { api, type PublicAreaCenters } from "../lib/api.ts";
+import { formatUserRole } from "../../lib/privacy.ts";
 import { formatLondonDateTime } from "../../lib/time.ts";
 import { ShareTextModal } from "../components/ShareTextModal.tsx";
 import { SourceBadge } from "../components/SourceBadge.tsx";
@@ -113,7 +114,7 @@ export function EventDetailPage({ coupleState, userRole, onStateChange }: Props)
             onClick={handleToggleFavorite}
           >
             <Bookmark size={16} fill={savedEntry ? "currentColor" : "none"} />
-            <span>{savedEntry ? `保存済み (${savedEntry.savedBy === "wife" ? "妻" : "本人"})` : "「行きたい」に保存"}</span>
+            <span>{savedEntry ? `保存済み (${formatUserRole(savedEntry.savedBy)})` : "「行きたい」に保存"}</span>
           </button>
 
           {event.officialUrl && (

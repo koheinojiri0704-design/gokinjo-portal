@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Search, X } from "lucide-react";
 import { Link } from "react-router-dom";
-import type { EventItem, HistoryItem, OpeningItem, Place, WalkRoute } from "../../lib/types.ts";
+import type { ChecklistSpot, DealItem, EventItem, HistoryItem, OpeningItem, Place, WalkRoute } from "../../lib/types.ts";
 import { api } from "../lib/api.ts";
 import { formatLondonDateTime } from "../../lib/time.ts";
 import { WalkTimeChip } from "./WalkTimeChip.tsx";
@@ -20,6 +20,8 @@ export function SearchModal({ open, onClose }: Props) {
     openings: OpeningItem[];
     history: HistoryItem[];
     routes: WalkRoute[];
+    checklist?: ChecklistSpot[];
+    deals?: DealItem[];
   } | null>(null);
 
   useEffect(() => {
@@ -47,6 +49,8 @@ export function SearchModal({ open, onClose }: Props) {
 
   const activeEvents = results?.events.filter((e) => !e.isEnded) ?? [];
   const endedEvents = results?.events.filter((e) => e.isEnded) ?? [];
+  const checklistHits = results?.checklist ?? [];
+  const dealHits = results?.deals ?? [];
 
   return (
     <div className="modal-backdrop" role="dialog" aria-modal="true" aria-label="横断検索">
@@ -68,7 +72,7 @@ export function SearchModal({ open, onClose }: Props) {
             type="search"
             className="input-field"
             style={{ paddingLeft: "38px" }}
-            placeholder="スポット名・イベント・駅・カテゴリ・地名で検索..."
+            placeholder="スポット・カフェ・観光地・セール・イベント名で検索..."
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             autoFocus
@@ -79,15 +83,59 @@ export function SearchModal({ open, onClose }: Props) {
 
         {!query.trim() && (
           <p style={{ fontSize: "13px", color: "var(--ink-muted)" }}>
-            例: Waitrose、Barbican、Leadenhall、ミュージカル、ランチ、Smithfield
+            例: Prufrock、Eurostar、バース、大英博物館、Kew、Leadenhall、コッツウォルズ
           </p>
         )}
 
         {results && (
           <div className="card-stack" style={{ gap: "14px" }}>
+            {dealHits.length > 0 && (
+              <div>
+                <div className="small-caps" style={{ marginBottom: "6px" }}>電車・飛行機セール＆耳より ({dealHits.length})</div>
+                <div className="card-stack" style={{ gap: "6px" }}>
+                  {dealHits.map((d) => (
+                    <Link
+                      key={d.id}
+                      to="/events?tab=deals"
+                      onClick={onClose}
+                      className="card"
+                      style={{ display: "block", textDecoration: "none", color: "var(--ink)", padding: "10px 12px" }}
+                    >
+                      <div className="chip-row" style={{ marginBottom: "4px" }}>
+                        <span className="deal-badge">{d.badge}</span>
+                      </div>
+                      <div style={{ fontWeight: 600 }}>{d.title}</div>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {checklistHits.length > 0 && (
+              <div>
+                <div className="small-caps" style={{ marginBottom: "6px" }}>イギリス攻略リスト ({checklistHits.length})</div>
+                <div className="card-stack" style={{ gap: "6px" }}>
+                  {checklistHits.map((c) => (
+                    <Link
+                      key={c.id}
+                      to="/walk?tab=checklist"
+                      onClick={onClose}
+                      className="card"
+                      style={{ display: "block", textDecoration: "none", color: "var(--ink)", padding: "10px 12px" }}
+                    >
+                      <div style={{ fontWeight: 600 }}>{c.name} ({c.nameEn})</div>
+                      <div style={{ fontSize: "12px", color: "var(--ink-muted)", marginTop: "2px" }}>
+                        ねらい目: {c.bestTimeOfDay}
+                      </div>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            )}
+
             {results.places.length > 0 && (
               <div>
-                <div className="small-caps" style={{ marginBottom: "6px" }}>スポット ({results.places.length})</div>
+                <div className="small-caps" style={{ marginBottom: "6px" }}>カフェ・スポット ({results.places.length})</div>
                 <div className="card-stack" style={{ gap: "6px" }}>
                   {results.places.map((p) => (
                     <Link
@@ -100,7 +148,11 @@ export function SearchModal({ open, onClose }: Props) {
                       <div style={{ fontWeight: 600 }}>{p.name}</div>
                       <div className="chip-row" style={{ marginTop: "4px" }}>
                         <span className="chip">{p.category}</span>
-                        <WalkTimeChip walkTimes={p.walkTimes} compact />
+                        {p.area === "london" && p.transitNote ? (
+                          <span className="chip">{p.transitNote}</span>
+                        ) : (
+                          <WalkTimeChip walkTimes={p.walkTimes} compact />
+                        )}
                       </div>
                     </Link>
                   ))}
@@ -126,7 +178,7 @@ export function SearchModal({ open, onClose }: Props) {
                       </div>
                       <div className="chip-row" style={{ marginTop: "4px" }}>
                         <span className="chip">{ev.category}</span>
-                        <WalkTimeChip walkTimes={ev.walkTimes} compact />
+                        {ev.area !== "london" && <WalkTimeChip walkTimes={ev.walkTimes} compact />}
                       </div>
                     </Link>
                   ))}
@@ -228,7 +280,9 @@ export function SearchModal({ open, onClose }: Props) {
               results.events.length === 0 &&
               results.openings.length === 0 &&
               results.routes.length === 0 &&
-              results.history.length === 0 && (
+              results.history.length === 0 &&
+              checklistHits.length === 0 &&
+              dealHits.length === 0 && (
                 <p style={{ fontSize: "14px", color: "var(--ink-muted)" }}>該当する情報が見つかりませんでした。</p>
               )}
           </div>

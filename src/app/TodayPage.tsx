@@ -4,23 +4,30 @@ import {
   CalendarDays,
   Cloud,
   CloudRain,
+  Coffee,
   Compass,
-  HelpCircle,
   ShieldAlert,
   Sparkles,
   Store,
   Sun,
-  TrainFront
+  Tag,
+  TrainFront,
+  Trophy
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import type { AreaId, CoupleState, UserRole } from "../../lib/types.ts";
 import { api, type TodayPayload } from "../lib/api.ts";
 import { formatLondonDateTime } from "../../lib/time.ts";
-import { getOpeningVisual, getPlaceVisual, getRouteVisual, getEventVisual } from "../lib/visuals.ts";
+import {
+  getChecklistVisual,
+  getEventVisual,
+  getOpeningVisual,
+  getRouteVisual
+} from "../lib/visuals.ts";
 import { AlertBanner } from "../components/AlertBanner.tsx";
 import { CommuteChips } from "../components/CommuteChips.tsx";
 import { EventCard } from "../components/EventCard.tsx";
-import { QuizCard } from "../components/QuizCard.tsx";
+import { PlaceCard } from "../components/PlaceCard.tsx";
 import { SourceBadge } from "../components/SourceBadge.tsx";
 import { WalkTimeChip } from "../components/WalkTimeChip.tsx";
 import { WeatherCard } from "../components/WeatherCard.tsx";
@@ -30,14 +37,14 @@ interface ContentProps {
   coupleState?: CoupleState | null;
   userRole?: UserRole;
   onToggleSaveEvent?: (eventId: string) => void;
-  onAnswerQuiz?: (quizId: string, correct: boolean) => void;
+  onToggleSavePlace?: (placeId: string) => void;
 }
 
 export function TodayContent({
   data,
   coupleState,
   onToggleSaveEvent,
-  onAnswerQuiz
+  onToggleSavePlace
 }: ContentProps) {
   const [pickupArea, setPickupArea] = useState<"all" | AreaId>("all");
 
@@ -52,6 +59,11 @@ export function TodayContent({
     if (pickupArea === "all") return raw;
     return raw.filter((ev) => ev.area === pickupArea);
   }, [data.featuredOutings, pickupArea]);
+
+  const checklistProgressMap = coupleState?.checklist ?? {};
+  const conqueredCount = Object.values(checklistProgressMap).filter((c) => c.status === "conquered").length;
+  const checklistTotal = data.checklistTotal ?? 0;
+  const checklistPct = checklistTotal > 0 ? Math.round((conqueredCount / checklistTotal) * 100) : 0;
 
   const disruptedHomeLines = data.commuteLines.filter((l) => l.anchorGroup === "home" && l.isDisrupted).length;
   const WeatherSmallIcon = data.weather.todayCode >= 51 ? CloudRain : data.weather.todayCode <= 1 ? Sun : Cloud;
@@ -120,7 +132,7 @@ export function TodayContent({
         </Link>
       </section>
 
-      {/* 3. 今すぐ行きたい！おでかけピックアップ（カルーセル） */}
+      {/* 3. 今行きたいピックアップ（ご近所〜ロンドン近郊・日帰り） */}
       {(data.featuredOutings?.length ?? 0) > 0 && (
         <section className="section-block" aria-label="おでかけピックアップ">
           <div className="section-head">
@@ -136,7 +148,7 @@ export function TodayContent({
               { id: "all", label: "すべて" },
               { id: "home", label: "自宅周辺" },
               { id: "office", label: "職場周辺" },
-              { id: "london", label: "ロンドン注目" }
+              { id: "london", label: "ロンドン・近郊" }
             ].map((tab) => (
               <button
                 key={tab.id}
@@ -155,7 +167,7 @@ export function TodayContent({
             {featuredList.map((ev) => {
               const vis = getEventVisual(ev);
               const saved = savedMap.get(`event:${ev.id}`);
-              const areaBadge = ev.area === "home" ? "自宅周辺" : ev.area === "office" ? "職場周辺" : "ロンドン注目";
+              const areaBadge = ev.area === "home" ? "自宅周辺" : ev.area === "office" ? "職場周辺" : "ロンドン・近郊";
               return (
                 <article key={ev.id} className="card card-interactive visual-card carousel-card">
                   <Link to={`/event/${ev.id}`} className="visual-thumb-wrap" aria-hidden="true" tabIndex={-1}>
@@ -213,7 +225,38 @@ export function TodayContent({
         </section>
       )}
 
-      {/* 4. 今日と今夜の近所イベント（空なら非表示） */}
+      {/* 4. 電車・飛行機のお得＆耳よりセール */}
+      {(data.featuredDeals?.length ?? 0) > 0 && (
+        <section className="section-block" aria-label="お得・旅セール">
+          <div className="section-head">
+            <h2 className="section-title">
+              <Tag size={18} color="var(--accent)" aria-hidden="true" />
+              <span>電車・飛行機のお得＆耳より</span>
+            </h2>
+            <Link to="/events?tab=deals" className="section-link">すべて見る →</Link>
+          </div>
+          <div className="outing-grid">
+            {data.featuredDeals!.map((deal) => (
+              <article key={deal.id} className="card" style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+                <div className="chip-row">
+                  <span className="deal-badge">{deal.badge}</span>
+                  {deal.isLiveFeed && <span className="chip chip-gold">最新速報</span>}
+                </div>
+                <h3 className="serif" style={{ fontSize: "1.05rem", lineHeight: 1.35 }}>{deal.title}</h3>
+                <p className="line-clamp-2" style={{ fontSize: "13px", color: "var(--ink-muted)" }}>{deal.summary}</p>
+                <div style={{ marginTop: "auto", display: "flex", justifyContent: "space-between", alignItems: "center", gap: "8px", paddingTop: "4px" }}>
+                  <span style={{ fontSize: "11.5px", color: "var(--ink-muted)" }}>{deal.validUntilLabel ?? ""}</span>
+                  <a href={deal.officialUrl} target="_blank" rel="noopener noreferrer" style={{ fontSize: "12.5px", fontWeight: 600 }}>
+                    詳細を見る ↗
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* 5. 今日と今夜の近所イベント（空なら非表示） */}
       {data.todayEvents.length > 0 && (
         <section className="section-block" aria-label="今日と今夜のイベント">
           <div className="section-head">
@@ -238,7 +281,7 @@ export function TodayContent({
         </section>
       )}
 
-      {/* 5. 今週末の目玉（空なら非表示） */}
+      {/* 6. 今週末の目玉（空なら非表示） */}
       {data.weekendHighlights.length > 0 && (
         <section className="section-block" aria-label="今週末の目玉">
           <div className="section-head">
@@ -288,7 +331,32 @@ export function TodayContent({
         </section>
       )}
 
-      {/* 6. 最近オープンした話題の新店（空なら非表示） */}
+      {/* 7. 近く＆寄り道スペシャルティカフェ特集 */}
+      {(data.featuredCafes?.length ?? 0) > 0 && (
+        <section className="section-block" aria-label="おすすめカフェ">
+          <div className="section-head">
+            <h2 className="section-title">
+              <Coffee size={18} color="var(--accent)" aria-hidden="true" />
+              <span>近く＆寄り道カフェ特集</span>
+            </h2>
+            <Link to="/places?view=cafes" className="section-link">カフェ一覧 →</Link>
+          </div>
+          <div className="outing-grid">
+            {data.featuredCafes!.map((cafe) => (
+              <PlaceCard
+                key={cafe.id}
+                place={cafe}
+                preferredAnchor={cafe.area === "office" ? "office" : (coupleState?.defaultAnchor ?? "home")}
+                savedEntry={savedMap.get(`place:${cafe.id}`)}
+                visitedEntry={coupleState?.visited[cafe.id]}
+                onToggleSave={onToggleSavePlace}
+              />
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* 8. 最近オープンした話題の新店（空なら非表示） */}
       {data.recentOpenings.length > 0 && (
         <section className="section-block" aria-label="新店ピックアップ">
           <div className="section-head">
@@ -330,98 +398,99 @@ export function TodayContent({
         </section>
       )}
 
-      {/* 7. 今日の散歩とクイズ */}
-      {(data.todayRoute || data.todayQuiz) && (
-        <section className="section-block" aria-label="今日の散歩とクイズ">
+      {/* 9. 香織とのイギリス・ロンドン攻略＆お散歩 */}
+      {(checklistTotal > 0 || data.todayRoute) && (
+        <section className="section-block" aria-label="イギリス・ロンドン攻略">
           <div className="section-head">
             <h2 className="section-title">
-              <Compass size={18} color="var(--accent)" aria-hidden="true" />
-              <span>歴史・文化さんぽ ＆ ご近所クイズ</span>
+              <Trophy size={18} color="var(--accent)" aria-hidden="true" />
+              <span>香織と埋める 英国攻略＆お散歩</span>
             </h2>
-            <Link to="/walk" className="section-link">散歩・歴史へ →</Link>
+            <Link to="/walk" className="section-link">攻略リストへ →</Link>
           </div>
           <div className="card-stack">
+            {checklistTotal > 0 && (
+              <article className="card visual-card">
+                {data.featuredChecklistSpot && (() => {
+                  const spot = data.featuredChecklistSpot;
+                  const vis = getChecklistVisual(spot);
+                  return (
+                    <Link to="/walk?tab=checklist" className="visual-thumb-wrap" aria-hidden="true" tabIndex={-1}>
+                      <img src={vis.src} alt={vis.alt} className="visual-thumb" loading="lazy" />
+                      <div className="visual-thumb-badges">
+                        <span className="thumb-pill thumb-pill-gold">今日の攻略スポット</span>
+                        <span className="thumb-pill">{spot.areaTag}</span>
+                      </div>
+                    </Link>
+                  );
+                })()}
+                <div className="visual-card-body">
+                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "8px", marginBottom: "6px" }}>
+                    <span className="small-caps">2人の攻略進捗</span>
+                    <span style={{ fontWeight: 700, fontSize: "14px", color: "var(--accent)" }}>
+                      {conqueredCount} / {checklistTotal} 攻略済 ({checklistPct}%)
+                    </span>
+                  </div>
+                  <div className="progress-bar-track" style={{ marginBottom: "10px" }}>
+                    <div className="progress-bar-fill" style={{ width: `${checklistPct}%` }} />
+                  </div>
+
+                  {data.featuredChecklistSpot && (
+                    <>
+                      <h3 className="serif" style={{ fontSize: "1.12rem" }}>
+                        {data.featuredChecklistSpot.name}
+                        <span style={{ fontSize: "12.5px", color: "var(--ink-muted)", fontWeight: 400, marginLeft: "6px" }}>
+                          ({data.featuredChecklistSpot.nameEn})
+                        </span>
+                      </h3>
+                      <div className="crowd-tip-box" style={{ marginTop: "8px" }}>
+                        <div><strong>おすすめ時期:</strong> {data.featuredChecklistSpot.bestSeason}</div>
+                        <div><strong>穴場の時間帯:</strong> {data.featuredChecklistSpot.bestTimeOfDay}</div>
+                      </div>
+                    </>
+                  )}
+                  <div style={{ marginTop: "10px" }}>
+                    <Link to="/walk?tab=checklist" className="btn btn-primary" style={{ width: "100%" }}>
+                      <Trophy size={16} aria-hidden="true" />
+                      <span>30スポットの攻略チェックリストを開く</span>
+                    </Link>
+                  </div>
+                </div>
+              </article>
+            )}
+
             {data.todayRoute && (() => {
               const routeVis = getRouteVisual(data.todayRoute);
               return (
                 <article className="card card-interactive visual-card">
-                  <Link to={`/route/${data.todayRoute.id}`} className="visual-thumb-wrap" aria-hidden="true" tabIndex={-1}>
+                  <Link to={`/route/${data.todayRoute.id}`} className="visual-thumb-wrap" aria-hidden="true" tabIndex={-1} style={{ maxHeight: "150px" }}>
                     <img src={routeVis.src} alt={routeVis.alt} className="visual-thumb" loading="lazy" />
                     <div className="visual-thumb-badges">
-                      <span className="thumb-pill thumb-pill-gold">本日の散歩コース</span>
+                      <span className="thumb-pill thumb-pill-gold">本日の歴史さんぽ</span>
                       <span className="thumb-pill">
                         {data.todayRoute.startAnchor === "home" ? "自宅発" : "職場発"} · 約{data.todayRoute.durationMinutes}分 ({data.todayRoute.distanceKm}km)
                       </span>
                     </div>
                   </Link>
                   <div className="visual-card-body">
-                    <h3 className="serif" style={{ fontSize: "1.12rem" }}>
+                    <h3 className="serif" style={{ fontSize: "1.08rem", display: "flex", alignItems: "center", gap: "6px" }}>
+                      <Compass size={16} color="var(--accent)" aria-hidden="true" />
                       <Link to={`/route/${data.todayRoute.id}`} style={{ color: "var(--ink)" }}>
                         {data.todayRoute.title}
                       </Link>
                     </h3>
-                    <p style={{ fontSize: "13.5px", color: "var(--ink-muted)", marginTop: "6px" }}>
+                    <p style={{ fontSize: "13px", color: "var(--ink-muted)", marginTop: "4px" }}>
                       {data.todayRoute.summary}
                     </p>
                   </div>
                 </article>
               );
             })()}
-
-            {data.todayQuiz && (
-              <div>
-                <div style={{ display: "flex", alignItems: "center", gap: "6px", marginBottom: "6px", fontSize: "13px", color: "var(--ink-muted)" }}>
-                  <HelpCircle size={14} aria-hidden="true" />
-                  <span>1日1問 ご近所トリビアクイズ</span>
-                </div>
-                <QuizCard
-                  quiz={data.todayQuiz}
-                  alreadyCorrect={coupleState?.quiz.correctIds.includes(data.todayQuiz.id)}
-                  onAnswered={onAnswerQuiz}
-                />
-              </div>
-            )}
           </div>
         </section>
       )}
 
-      {/* 8. 暮らしの定番スポット */}
-      {data.staples.length > 0 && (
-        <section className="section-block" aria-label="暮らしの定番">
-          <div className="section-head">
-            <h2 className="section-title">いつものお気に入り・定番スポット</h2>
-            <Link to="/places" className="section-link">地図・全スポット →</Link>
-          </div>
-          <div className="outing-grid">
-            {data.staples.map((p) => {
-              const vis = getPlaceVisual(p);
-              return (
-                <Link
-                  key={p.id}
-                  to={`/place/${p.id}`}
-                  className="card card-interactive visual-card"
-                  style={{ textDecoration: "none", color: "var(--ink)" }}
-                >
-                  <div className="visual-thumb-wrap" style={{ maxHeight: "130px" }}>
-                    <img src={vis.src} alt={vis.alt} className="visual-thumb" loading="lazy" />
-                    <div className="visual-thumb-badges">
-                      <span className="thumb-pill">{p.category}</span>
-                    </div>
-                  </div>
-                  <div className="visual-card-body" style={{ padding: "11px 14px" }}>
-                    <div style={{ fontWeight: 700, fontSize: "14px" }}>{p.name}</div>
-                    <div className="chip-row" style={{ marginTop: "6px" }}>
-                      <WalkTimeChip walkTimes={p.walkTimes} preferredAnchor="home" compact />
-                    </div>
-                  </div>
-                </Link>
-              );
-            })}
-          </div>
-        </section>
-      )}
-
-      {/* 9. おでかけ前の天気・路線・お知らせまとめ */}
+      {/* 10. おでかけ前の天気・路線・お知らせまとめ */}
       <div id="weather-commute-section">
         <WeatherCard weather={data.weather} />
       </div>
@@ -474,8 +543,11 @@ export function TodayPage({ coupleState, userRole, onStateChange, onBadgeCount }
     onStateChange(next);
   };
 
-  const handleAnswerQuiz = async (quizId: string, correct: boolean) => {
-    const next = await api.recordQuizAnswer(quizId, correct);
+  const handleToggleSavePlace = async (placeId: string) => {
+    const existing = coupleState?.saved.find((s) => s.targetType === "place" && s.targetId === placeId);
+    const next = existing
+      ? await api.removeFavorite("place", placeId)
+      : await api.saveFavorite({ targetId: placeId, targetType: "place", savedBy: userRole, priority: "medium" });
     onStateChange(next);
   };
 
@@ -508,7 +580,7 @@ export function TodayPage({ coupleState, userRole, onStateChange, onBadgeCount }
       coupleState={coupleState}
       userRole={userRole}
       onToggleSaveEvent={handleToggleSaveEvent}
-      onAnswerQuiz={handleAnswerQuiz}
+      onToggleSavePlace={handleToggleSavePlace}
     />
   );
 }
