@@ -1,0 +1,98 @@
+[
+  {
+    "id": "open-london-museum-smithfield",
+    "placeName": "London Museum Smithfield カフェ＆ダイニング",
+    "placeNameEn": "London Museum Smithfield Restaurants & Cafés",
+    "category": "カフェ・レストラン",
+    "area": "home",
+    "description": "スミスフィールド新館のオープンと同時に2026年11月28日開業。展示見学の前後に気軽に立ち寄れるカフェ・飲食スペースを備えています。",
+    "addressNote": "West Smithfield, London EC1A 9AG",
+    "openedOn": "2026-11-28",
+    "isUpcoming": false,
+    "officialUrl": "https://www.londonmuseum.org.uk/smithfield/",
+    "sources": [
+      {
+        "name": "London Museum 公式サイト",
+        "url": "https://www.londonmuseum.org.uk/smithfield/",
+        "fetchedAt": "2026-12-06T09:30:00Z"
+      }
+    ],
+    "updatedAt": "2026-12-06T09:30:00Z",
+    "walkTimes": [
+      {
+        "anchor": "home",
+        "minutes": 6,
+        "distanceBand": "under1km"
+      },
+      {
+        "anchor": "office",
+        "minutes": 23,
+        "distanceBand": "under2km"
+      }
+    ]
+  },
+  {
+    "id": "open-pam-farringdon",
+    "placeName": "PAM (People Around Me)",
+    "placeNameEn": "PAM Farringdon",
+    "category": "レストラン（タイ・薪火料理）",
+    "area": "home",
+    "description": "元KilnヘッドシェフのKarla Knowlesによる独立店。2026年10月22日にファリンドンのCharterhouse Streetへオープンしました。",
+    "addressNote": "61 Charterhouse St, Farringdon, London EC1M 6HA",
+    "openedOn": "2026-10-22",
+    "isUpcoming": false,
+    "officialUrl": "https://www.pamrestaurant.com/",
+    "sources": [
+      {
+        "name": "PAM 公式サイト",
+        "url": "https://www.pamrestaurant.com/",
+        "fetchedAt": "2026-12-06T09:30:00Z"
+      }
+    ],
+    "updatedAt": "2026-12-06T09:30:00Z",
+    "walkTimes": [
+      {
+        "anchor": "home",
+        "minutes": 7,
+        "distanceBand": "under1km"
+      },
+      {
+        "anchor": "office",
+        "minutes": 26,
+        "distanceBand": "over2km"
+      }
+    ]
+  },
+  {
+    "id": "open-cloth-cornhill",
+    "placeName": "Cloth Cornhill",
+    "placeNameEn": "Cloth Cornhill",
+    "category": "レストラン・パブ",
+    "area": "office",
+    "description": "Smithfieldの人気店Clothの2号店が、老舗Simpson's Tavern跡地に2026年10月上旬オープン。1階パブと2階ダイニングの2層構成です。",
+    "addressNote": "38½ Cornhill, London EC3V 9DR",
+    "openedOn": "2026-10-07",
+    "isUpcoming": false,
+    "officialUrl": "https://www.clothrestaurants.com/cloth-restaurants-cloth-cornhill-london-reservations",
+    "sources": [
+      {
+        "name": "Cloth Restaurants 公式サイト",
+        "url": "https://www.clothrestaurants.com/cloth-restaurants-cloth-cornhill-london-reservations",
+        "fetchedAt": "2026-12-06T09:30:00Z"
+      }
+    ],
+    "updatedAt": "2026-12-06T09:30:00Z",
+    "walkTimes": [
+      {
+        "anchor": "home",
+        "minutes": 19,
+        "distanceBand": "under2km"
+      },
+      {
+        "anchor": "office",
+        "minutes": 4,
+        "distanceBand": "under500m"
+      }
+    ]
+  }
+]

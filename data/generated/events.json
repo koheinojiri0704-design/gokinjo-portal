@@ -1,0 +1,1309 @@
+[
+  {
+    "id": "barbican-yuko-mohri-in-concert",
+    "title": "Yuko Mohri: In Concert",
+    "titleEn": "Yuko Mohri: In Concert",
+    "venue": "Barbican Centre",
+    "area": "home",
+    "category": "展示",
+    "description": "Japanese artist Yuko Mohri transforms The Curve with a new site-responsive commission exploring states of flux and acts of repair via light,",
+    "startsAt": "2026-09-30T23:00:00.000Z",
+    "endsAt": "2027-01-24T00:00:00.000Z",
+    "ticketNote": "要チケット（公式サイトで確認）",
+    "walkTimes": [
+      {
+        "anchor": "home",
+        "minutes": 5,
+        "distanceBand": "under500m"
+      },
+      {
+        "anchor": "office",
+        "minutes": 16,
+        "distanceBand": "under2km"
+      }
+    ],
+    "officialUrl": "https://www.barbican.org.uk/whats-on/2026/event/yuko-mohri-in-concert",
+    "lat": 51.52,
+    "lng": -0.0938,
+    "sources": [
+      {
+        "name": "Barbican Centre 公式イベントページ",
+        "url": "https://www.barbican.org.uk/whats-on/2026/event/yuko-mohri-in-concert",
+        "fetchedAt": "2026-12-06T09:57:41.436Z"
+      }
+    ],
+    "updatedAt": "2026-12-06T09:57:41.436Z"
+  },
+  {
+    "id": "barbican-robert-ryman-the-real-thing",
+    "title": "Robert Ryman",
+    "titleEn": "Robert Ryman",
+    "venue": "Barbican Centre",
+    "area": "home",
+    "category": "公演",
+    "description": "Presenting over 60 works made from the mid-1950s to the early 2010s, this major new retrospective of the extraordinary American artist invit",
+    "startsAt": "2026-10-08T09:00:00.000Z",
+    "endsAt": "2027-02-28T17:00:00.000Z",
+    "ticketNote": "要チケット（公式サイトで確認）",
+    "walkTimes": [
+      {
+        "anchor": "home",
+        "minutes": 5,
+        "distanceBand": "under500m"
+      },
+      {
+        "anchor": "office",
+        "minutes": 16,
+        "distanceBand": "under2km"
+      }
+    ],
+    "officialUrl": "https://www.barbican.org.uk/whats-on/2026/event/robert-ryman-the-real-thing",
+    "lat": 51.52,
+    "lng": -0.0938,
+    "sources": [
+      {
+        "name": "Barbican Centre 公式イベントページ",
+        "url": "https://www.barbican.org.uk/whats-on/2026/event/robert-ryman-the-real-thing",
+        "fetchedAt": "2026-12-06T09:57:41.436Z"
+      }
+    ],
+    "updatedAt": "2026-12-06T09:57:41.436Z"
+  },
+  {
+    "id": "leadenhall-christmas-choir-performances",
+    "title": "Christmas Choir Performances",
+    "titleEn": "Christmas Choir Performances",
+    "venue": "Leadenhall Market",
+    "area": "office",
+    "category": "季節",
+    "description": "Get into the festive spirit with live Christmas choir performances beneath Leadenhall Market's magnificent Victorian roof! As part of The Le",
+    "startsAt": "2026-10-16T13:35:23.000Z",
+    "endsAt": "2027-01-05T19:00:00.000Z",
+    "ticketNote": "無料・入場自由",
+    "walkTimes": [
+      {
+        "anchor": "home",
+        "minutes": 21,
+        "distanceBand": "under2km"
+      },
+      {
+        "anchor": "office",
+        "minutes": 2,
+        "distanceBand": "under500m"
+      }
+    ],
+    "officialUrl": "https://leadenhallmarket.co.uk/christmas-choir-performances/",
+    "lat": 51.5128,
+    "lng": -0.0835,
+    "sources": [
+      {
+        "name": "Leadenhall Market 公式サイト",
+        "url": "https://leadenhallmarket.co.uk/christmas-choir-performances/",
+        "fetchedAt": "2026-12-06T09:57:41.436Z"
+      }
+    ],
+    "updatedAt": "2026-12-06T09:57:41.436Z"
+  },
+  {
+    "id": "barbican-la-bola-negra",
+    "title": "La Bola Negra (15)",
+    "titleEn": "La Bola Negra (15)",
+    "venue": "Barbican Centre",
+    "area": "home",
+    "category": "公演",
+    "description": "A genre-defying queer epic spanning generations, inspired by the legacy of beloved Spanish poet and playwright Federico García Lorca.",
+    "startsAt": "2026-11-06T15:15:00.000Z",
+    "endsAt": "2026-12-09T20:10:00.000Z",
+    "ticketNote": "要チケット（公式サイトで確認）",
+    "walkTimes": [
+      {
+        "anchor": "home",
+        "minutes": 5,
+        "distanceBand": "under500m"
+      },
+      {
+        "anchor": "office",
+        "minutes": 16,
+        "distanceBand": "under2km"
+      }
+    ],
+    "officialUrl": "https://www.barbican.org.uk/whats-on/2026/event/la-bola-negra",
+    "lat": 51.52,
+    "lng": -0.0938,
+    "sources": [
+      {
+        "name": "Barbican Centre 公式イベントページ",
+        "url": "https://www.barbican.org.uk/whats-on/2026/event/la-bola-negra",
+        "fetchedAt": "2026-12-06T09:57:41.436Z"
+      }
+    ],
+    "updatedAt": "2026-12-06T09:57:41.436Z"
+  },
+  {
+    "id": "leadenhall-christmas-at-leadenhall-market-2026",
+    "title": "Christmas at Leadenhall Market",
+    "titleEn": "Christmas at Leadenhall Market",
+    "venue": "Leadenhall Market",
+    "area": "office",
+    "category": "季節",
+    "description": "Get ready for a little Christmas magic in the heart of the City with The Leadenhall Festive Edit 19 November 2026 – January 2027 This festiv",
+    "startsAt": "2026-11-19T10:00:00.000Z",
+    "endsAt": "2027-01-05T19:00:00.000Z",
+    "ticketNote": "無料・入場自由",
+    "walkTimes": [
+      {
+        "anchor": "home",
+        "minutes": 21,
+        "distanceBand": "under2km"
+      },
+      {
+        "anchor": "office",
+        "minutes": 2,
+        "distanceBand": "under500m"
+      }
+    ],
+    "officialUrl": "https://leadenhallmarket.co.uk/christmas-at-leadenhall-market-2026/",
+    "lat": 51.5128,
+    "lng": -0.0835,
+    "sources": [
+      {
+        "name": "Leadenhall Market 公式サイト",
+        "url": "https://leadenhallmarket.co.uk/christmas-at-leadenhall-market-2026/",
+        "fetchedAt": "2026-12-06T09:57:41.436Z"
+      }
+    ],
+    "updatedAt": "2026-12-06T09:57:41.436Z"
+  },
+  {
+    "id": "barbican-you-can-see-everything",
+    "title": "You Can See Everything (15)",
+    "titleEn": "You Can See Everything (15)",
+    "venue": "Barbican Centre",
+    "area": "home",
+    "category": "公演",
+    "description": "34 days before she’s sent to prison, notorious Silicon Valley founder Elizabeth Holmes invites a skeptical film crew led by Nathan Fielder t",
+    "startsAt": "2026-11-20T14:30:00.000Z",
+    "endsAt": "2026-12-10T19:55:00.000Z",
+    "ticketNote": "要チケット（公式サイトで確認）",
+    "walkTimes": [
+      {
+        "anchor": "home",
+        "minutes": 5,
+        "distanceBand": "under500m"
+      },
+      {
+        "anchor": "office",
+        "minutes": 16,
+        "distanceBand": "under2km"
+      }
+    ],
+    "officialUrl": "https://www.barbican.org.uk/whats-on/2026/event/you-can-see-everything",
+    "lat": 51.52,
+    "lng": -0.0938,
+    "sources": [
+      {
+        "name": "Barbican Centre 公式イベントページ",
+        "url": "https://www.barbican.org.uk/whats-on/2026/event/you-can-see-everything",
+        "fetchedAt": "2026-12-06T09:57:41.436Z"
+      }
+    ],
+    "updatedAt": "2026-12-06T09:57:41.436Z"
+  },
+  {
+    "id": "leadenhall-leadenhall-wunderkammer",
+    "title": "Wunderkammer: The Ebenezer Christmas Takeover",
+    "titleEn": "Wunderkammer: The Ebenezer Christmas Takeover",
+    "venue": "Leadenhall Market",
+    "area": "office",
+    "category": "季節",
+    "description": "Discover one of Leadenhall Market’s smallest and most curious attractions! Nestled within the Market’s historic Victorian walkways between R",
+    "startsAt": "2026-11-22T10:00:00.000Z",
+    "endsAt": "2027-01-05T19:00:00.000Z",
+    "ticketNote": "詳細は公式サイトを確認",
+    "walkTimes": [
+      {
+        "anchor": "home",
+        "minutes": 21,
+        "distanceBand": "under2km"
+      },
+      {
+        "anchor": "office",
+        "minutes": 2,
+        "distanceBand": "under500m"
+      }
+    ],
+    "officialUrl": "https://leadenhallmarket.co.uk/leadenhall-wunderkammer/",
+    "lat": 51.5128,
+    "lng": -0.0835,
+    "sources": [
+      {
+        "name": "Leadenhall Market 公式サイト",
+        "url": "https://leadenhallmarket.co.uk/leadenhall-wunderkammer/",
+        "fetchedAt": "2026-12-06T09:57:41.436Z"
+      }
+    ],
+    "updatedAt": "2026-12-06T09:57:41.436Z"
+  },
+  {
+    "id": "leadenhall-la-vina-wunderkammer-takeover",
+    "title": "La Viña Mulled Sangria at Wunderkammer",
+    "titleEn": "La Viña Mulled Sangria at Wunderkammer",
+    "venue": "Leadenhall Market",
+    "area": "office",
+    "category": "季節",
+    "description": "[et_pb_section fb_built=&#8221;1&#8243; admin_label=&#8221;section&#8221; _builder_version=&#8221;4.27.4&#8243; custom_margin_tablet=&#8221;",
+    "startsAt": "2026-11-22T17:00:39.000Z",
+    "endsAt": "2026-12-31T21:00:00.000Z",
+    "ticketNote": "無料・入場自由",
+    "walkTimes": [
+      {
+        "anchor": "home",
+        "minutes": 21,
+        "distanceBand": "under2km"
+      },
+      {
+        "anchor": "office",
+        "minutes": 2,
+        "distanceBand": "under500m"
+      }
+    ],
+    "officialUrl": "https://leadenhallmarket.co.uk/la-vina-wunderkammer-takeover/",
+    "lat": 51.5128,
+    "lng": -0.0835,
+    "sources": [
+      {
+        "name": "Leadenhall Market 公式サイト",
+        "url": "https://leadenhallmarket.co.uk/la-vina-wunderkammer-takeover/",
+        "fetchedAt": "2026-12-06T09:57:41.436Z"
+      }
+    ],
+    "updatedAt": "2026-12-06T09:57:41.436Z"
+  },
+  {
+    "id": "barbican-architecture-tours",
+    "title": "Architecture Tours",
+    "titleEn": "Architecture Tours",
+    "venue": "Barbican Centre",
+    "area": "home",
+    "category": "公演",
+    "description": "Step into the heart of London’s Brutalist legacy.",
+    "startsAt": "2026-11-29T10:00:00.000Z",
+    "endsAt": "2026-12-31T14:00:00.000Z",
+    "ticketNote": "要チケット（公式サイトで確認）",
+    "walkTimes": [
+      {
+        "anchor": "home",
+        "minutes": 5,
+        "distanceBand": "under500m"
+      },
+      {
+        "anchor": "office",
+        "minutes": 16,
+        "distanceBand": "under2km"
+      }
+    ],
+    "officialUrl": "https://www.barbican.org.uk/whats-on/2026/event/architecture-tours",
+    "lat": 51.52,
+    "lng": -0.0938,
+    "sources": [
+      {
+        "name": "Barbican Centre 公式イベントページ",
+        "url": "https://www.barbican.org.uk/whats-on/2026/event/architecture-tours",
+        "fetchedAt": "2026-12-06T09:57:41.436Z"
+      }
+    ],
+    "updatedAt": "2026-12-06T09:57:41.436Z"
+  },
+  {
+    "id": "barbican-engruna-teatre-univers",
+    "title": "Univers",
+    "titleEn": "Univers",
+    "venue": "Barbican Centre",
+    "area": "home",
+    "category": "公演",
+    "description": "Jam-packed with movement, live music and visual poetry, this captivating sensory experience for 0-2-year-olds returns.",
+    "startsAt": "2026-12-02T10:00:00.000Z",
+    "endsAt": "2026-12-12T15:00:00.000Z",
+    "ticketNote": "要チケット（公式サイトで確認）",
+    "walkTimes": [
+      {
+        "anchor": "home",
+        "minutes": 5,
+        "distanceBand": "under500m"
+      },
+      {
+        "anchor": "office",
+        "minutes": 16,
+        "distanceBand": "under2km"
+      }
+    ],
+    "officialUrl": "https://www.barbican.org.uk/whats-on/2026/event/engruna-teatre-univers",
+    "lat": 51.52,
+    "lng": -0.0938,
+    "sources": [
+      {
+        "name": "Barbican Centre 公式イベントページ",
+        "url": "https://www.barbican.org.uk/whats-on/2026/event/engruna-teatre-univers",
+        "fetchedAt": "2026-12-06T09:57:41.436Z"
+      }
+    ],
+    "updatedAt": "2026-12-06T09:57:41.436Z"
+  },
+  {
+    "id": "barbican-behemoth",
+    "title": "Behemoth! (15)",
+    "titleEn": "Behemoth! (15)",
+    "venue": "Barbican Centre",
+    "area": "home",
+    "category": "公演",
+    "description": "Pedro Pascal is a cellist recomposing his fractured life in this witty, graceful American drama, that marks Tony Gilroy's (Michael Clayton) ",
+    "startsAt": "2026-12-04T15:00:00.000Z",
+    "endsAt": "2026-12-10T20:15:00.000Z",
+    "ticketNote": "要チケット（公式サイトで確認）",
+    "walkTimes": [
+      {
+        "anchor": "home",
+        "minutes": 5,
+        "distanceBand": "under500m"
+      },
+      {
+        "anchor": "office",
+        "minutes": 16,
+        "distanceBand": "under2km"
+      }
+    ],
+    "officialUrl": "https://www.barbican.org.uk/whats-on/2026/event/behemoth",
+    "lat": 51.52,
+    "lng": -0.0938,
+    "sources": [
+      {
+        "name": "Barbican Centre 公式イベントページ",
+        "url": "https://www.barbican.org.uk/whats-on/2026/event/behemoth",
+        "fetchedAt": "2026-12-06T09:57:41.436Z"
+      }
+    ],
+    "updatedAt": "2026-12-06T09:57:41.436Z"
+  },
+  {
+    "id": "barbican-i-see-buildings-fall-like-lightning",
+    "title": "I See Buildings Fall Like Lightning (15)",
+    "titleEn": "I See Buildings Fall Like Lightning (15)",
+    "venue": "Barbican Centre",
+    "area": "home",
+    "category": "公演",
+    "description": "Five childhood friends from Birmingham find their bonds tested as adulthood brings fractured relationships, unfulfilled dreams and long-buri",
+    "startsAt": "2026-12-04T15:20:00.000Z",
+    "endsAt": "2026-12-10T17:35:00.000Z",
+    "ticketNote": "要チケット（公式サイトで確認）",
+    "walkTimes": [
+      {
+        "anchor": "home",
+        "minutes": 5,
+        "distanceBand": "under500m"
+      },
+      {
+        "anchor": "office",
+        "minutes": 16,
+        "distanceBand": "under2km"
+      }
+    ],
+    "officialUrl": "https://www.barbican.org.uk/whats-on/2026/event/i-see-buildings-fall-like-lightning",
+    "lat": 51.52,
+    "lng": -0.0938,
+    "sources": [
+      {
+        "name": "Barbican Centre 公式イベントページ",
+        "url": "https://www.barbican.org.uk/whats-on/2026/event/i-see-buildings-fall-like-lightning",
+        "fetchedAt": "2026-12-06T09:57:41.436Z"
+      }
+    ],
+    "updatedAt": "2026-12-06T09:57:41.436Z"
+  },
+  {
+    "id": "lm-smithfield-general-admission",
+    "title": "General admission – London Museum",
+    "titleEn": "General admission – London Museum",
+    "venue": "London Museum (Smithfield)",
+    "area": "home",
+    "category": "展示",
+    "description": "London Museum (Smithfield) 公式プログラム。歴史や地域の見どころを掘り下げる催しです。",
+    "startsAt": "2026-12-06T10:00:00.000Z",
+    "endsAt": "2027-01-16T17:00:00.000Z",
+    "ticketNote": "要チケット（公式サイトで確認）",
+    "walkTimes": [
+      {
+        "anchor": "home",
+        "minutes": 6,
+        "distanceBand": "under1km"
+      },
+      {
+        "anchor": "office",
+        "minutes": 23,
+        "distanceBand": "under2km"
+      }
+    ],
+    "officialUrl": "https://www.londonmuseum.org.uk/whats-on/smithfield-general-admission/",
+    "lat": 51.5186,
+    "lng": -0.1021,
+    "sources": [
+      {
+        "name": "London Museum 公式イベントページ",
+        "url": "https://www.londonmuseum.org.uk/whats-on/smithfield-general-admission/",
+        "fetchedAt": "2026-12-06T09:57:41.436Z"
+      }
+    ],
+    "updatedAt": "2026-12-06T09:57:41.436Z"
+  },
+  {
+    "id": "lm-family-show-great-fire-of-london",
+    "title": "Family show: Great Fire of London",
+    "titleEn": "Family show: Great Fire of London",
+    "venue": "London Museum (Smithfield)",
+    "area": "home",
+    "category": "展示",
+    "description": "London Museum (Smithfield) 公式プログラム。歴史や地域の見どころを掘り下げる催しです。",
+    "startsAt": "2026-12-06T10:00:00.000Z",
+    "endsAt": "2027-01-31T17:00:00.000Z",
+    "ticketNote": "無料（公式サイトから事前確認推奨）",
+    "walkTimes": [
+      {
+        "anchor": "home",
+        "minutes": 6,
+        "distanceBand": "under1km"
+      },
+      {
+        "anchor": "office",
+        "minutes": 23,
+        "distanceBand": "under2km"
+      }
+    ],
+    "officialUrl": "https://www.londonmuseum.org.uk/whats-on/family-show-great-fire-of-london/",
+    "lat": 51.5186,
+    "lng": -0.1021,
+    "sources": [
+      {
+        "name": "London Museum 公式イベントページ",
+        "url": "https://www.londonmuseum.org.uk/whats-on/family-show-great-fire-of-london/",
+        "fetchedAt": "2026-12-06T09:57:41.436Z"
+      }
+    ],
+    "updatedAt": "2026-12-06T09:57:41.436Z"
+  },
+  {
+    "id": "c-season-somerset-skate",
+    "title": "Skate at Somerset House（冬のアイススケート）",
+    "titleEn": "Skate at Somerset House",
+    "venue": "Somerset House (Edmond J. Safra Fountain Court)",
+    "area": "london",
+    "category": "季節",
+    "description": "歴史あるサマセット・ハウス中庭に巨大なクリスマスツリーとリンクが登場。夜はDJが入るSkate Latesも開催されます。",
+    "startsAt": "2026-12-06T10:00:00Z",
+    "endsAt": "2027-01-10T22:00:00Z",
+    "ticketNote": "滑走要チケット（大人 £13〜£28.50、中庭見学は無料）",
+    "stationNote": "Temple / Covent Garden / Charing Cross駅 徒歩約6分",
+    "officialUrl": "https://www.somersethouse.org.uk/whats-on/skate-somerset-house",
+    "lat": 51.511,
+    "lng": -0.1171,
+    "sources": [
+      {
+        "name": "Somerset House 公式サイト",
+        "url": "https://www.somersethouse.org.uk/whats-on/skate-somerset-house",
+        "fetchedAt": "2026-12-06T09:30:00Z"
+      }
+    ],
+    "updatedAt": "2026-12-06T09:30:00Z",
+    "walkTimes": [
+      {
+        "anchor": "home",
+        "minutes": 27,
+        "distanceBand": "over2km"
+      },
+      {
+        "anchor": "office",
+        "minutes": 38,
+        "distanceBand": "over2km"
+      }
+    ]
+  },
+  {
+    "id": "barbican-members-screening-minotaur",
+    "title": "Minotaur (15)",
+    "titleEn": "Minotaur (15)",
+    "venue": "Barbican Centre",
+    "area": "home",
+    "category": "公演",
+    "description": "After a nine-year absence having fled his native Russia and gone into exile, Andrey Zvyagintsev makes his long-awaited return; a modern reim",
+    "startsAt": "2026-12-06T11:00:00.000Z",
+    "endsAt": "2026-12-06T13:00:00.000Z",
+    "ticketNote": "要チケット（公式サイトで確認）",
+    "walkTimes": [
+      {
+        "anchor": "home",
+        "minutes": 5,
+        "distanceBand": "under500m"
+      },
+      {
+        "anchor": "office",
+        "minutes": 16,
+        "distanceBand": "under2km"
+      }
+    ],
+    "officialUrl": "https://www.barbican.org.uk/whats-on/2026/event/members-screening-minotaur",
+    "lat": 51.52,
+    "lng": -0.0938,
+    "sources": [
+      {
+        "name": "Barbican Centre 公式イベントページ",
+        "url": "https://www.barbican.org.uk/whats-on/2026/event/members-screening-minotaur",
+        "fetchedAt": "2026-12-06T09:57:41.436Z"
+      }
+    ],
+    "updatedAt": "2026-12-06T09:57:41.436Z"
+  },
+  {
+    "id": "barbican-visit-the-conservatory",
+    "title": "Visit the Conservatory",
+    "titleEn": "Visit the Conservatory",
+    "venue": "Barbican Centre",
+    "area": "home",
+    "category": "季節",
+    "description": "Visit the second biggest Conservatory in London and explore our hidden tropical oasis.",
+    "startsAt": "2026-12-06T12:00:00.000Z",
+    "endsAt": "2027-01-03T17:00:00.000Z",
+    "ticketNote": "要チケット（公式サイトで確認）",
+    "walkTimes": [
+      {
+        "anchor": "home",
+        "minutes": 5,
+        "distanceBand": "under500m"
+      },
+      {
+        "anchor": "office",
+        "minutes": 16,
+        "distanceBand": "under2km"
+      }
+    ],
+    "officialUrl": "https://www.barbican.org.uk/whats-on/2026/event/visit-the-conservatory",
+    "lat": 51.52,
+    "lng": -0.0938,
+    "sources": [
+      {
+        "name": "Barbican Centre 公式イベントページ",
+        "url": "https://www.barbican.org.uk/whats-on/2026/event/visit-the-conservatory",
+        "fetchedAt": "2026-12-06T09:57:41.436Z"
+      }
+    ],
+    "updatedAt": "2026-12-06T09:57:41.436Z"
+  },
+  {
+    "id": "barbican-relaxed-screening-godzilla-minus-zero",
+    "title": "Godzilla Minus Zero (15)",
+    "titleEn": "Godzilla Minus Zero (15)",
+    "venue": "Barbican Centre",
+    "area": "home",
+    "category": "公演",
+    "description": "Takashi Yamazaki follows up his Oscar-winning Godzilla Minus One with a sequel that delivers on character-driven storytelling with action-pa",
+    "startsAt": "2026-12-06T12:00:00.000Z",
+    "endsAt": "2026-12-06T14:00:00.000Z",
+    "ticketNote": "要チケット（公式サイトで確認）",
+    "walkTimes": [
+      {
+        "anchor": "home",
+        "minutes": 5,
+        "distanceBand": "under500m"
+      },
+      {
+        "anchor": "office",
+        "minutes": 16,
+        "distanceBand": "under2km"
+      }
+    ],
+    "officialUrl": "https://www.barbican.org.uk/whats-on/2026/event/relaxed-screening-godzilla-minus-zero",
+    "lat": 51.52,
+    "lng": -0.0938,
+    "sources": [
+      {
+        "name": "Barbican Centre 公式イベントページ",
+        "url": "https://www.barbican.org.uk/whats-on/2026/event/relaxed-screening-godzilla-minus-zero",
+        "fetchedAt": "2026-12-06T09:57:41.436Z"
+      }
+    ],
+    "updatedAt": "2026-12-06T09:57:41.436Z"
+  },
+  {
+    "id": "c-musical-totoro",
+    "title": "舞台『となりのトトロ』（My Neighbour Totoro）千秋楽月間",
+    "titleEn": "My Neighbour Totoro",
+    "venue": "Gillian Lynne Theatre",
+    "area": "london",
+    "category": "ミュージカル",
+    "description": "RSCと久石譲によるオリヴィエ賞6部門受賞作のロンドン最終月（2027年1月3日まで上演予定）。",
+    "startsAt": "2026-12-06T14:00:00Z",
+    "endsAt": "2027-01-03T21:30:00Z",
+    "ticketNote": "要チケット（残席・公演日程は公式サイトで確認）",
+    "stationNote": "Holborn駅 徒歩約5分（FarringdonからCentral line乗り換え等）",
+    "officialUrl": "https://lwtheatres.co.uk/whats-on/my-neighbour-totoro/",
+    "lat": 51.5155,
+    "lng": -0.1228,
+    "sources": [
+      {
+        "name": "LW Theatres 公式公演ページ",
+        "url": "https://lwtheatres.co.uk/whats-on/my-neighbour-totoro/",
+        "fetchedAt": "2026-12-06T09:30:00Z"
+      }
+    ],
+    "updatedAt": "2026-12-06T09:30:00Z",
+    "walkTimes": [
+      {
+        "anchor": "home",
+        "minutes": 29,
+        "distanceBand": "over2km"
+      },
+      {
+        "anchor": "office",
+        "minutes": 43,
+        "distanceBand": "over2km"
+      }
+    ]
+  },
+  {
+    "id": "c-musical-paddington",
+    "title": "Paddington The Musical（パディントン・ザ・ミュージカル）",
+    "titleEn": "Paddington The Musical",
+    "venue": "Savoy Theatre (West End)",
+    "area": "london",
+    "category": "ミュージカル",
+    "description": "ウェストエンド新作ミュージカル。マーマレードサンドを携えたパディントンの世界を描いた人気作です。",
+    "startsAt": "2026-12-06T14:30:00Z",
+    "endsAt": "2027-03-31T22:00:00Z",
+    "ticketNote": "要チケット（£37.15〜、公式窓口で要確認）",
+    "stationNote": "Embankment / Charing Cross駅 徒歩約5分（FarringdonからBlackfriars経由等）",
+    "officialUrl": "https://www.thesavoytheatre.com/shows/paddington-the-musical",
+    "lat": 51.5101,
+    "lng": -0.1204,
+    "sources": [
+      {
+        "name": "Savoy Theatre 公式公演ページ",
+        "url": "https://www.thesavoytheatre.com/shows/paddington-the-musical",
+        "fetchedAt": "2026-12-06T09:30:00Z"
+      }
+    ],
+    "updatedAt": "2026-12-06T09:30:00Z",
+    "walkTimes": [
+      {
+        "anchor": "home",
+        "minutes": 31,
+        "distanceBand": "over2km"
+      },
+      {
+        "anchor": "office",
+        "minutes": 41,
+        "distanceBand": "over2km"
+      }
+    ]
+  },
+  {
+    "id": "c-dance-cinderella-sadlers",
+    "title": "マシュー・ボーンの『シンデレラ』30周年記念公演",
+    "titleEn": "Matthew Bourne's Cinderella",
+    "venue": "Sadler's Wells Theatre",
+    "area": "london",
+    "category": "公演",
+    "description": "第二次大戦下のロンドン・ブリッツを舞台にした名作ダンス作品。自宅エリア北側のSadler's Wellsで1月17日まで上演。",
+    "startsAt": "2026-12-06T14:30:00Z",
+    "endsAt": "2027-01-17T17:00:00Z",
+    "ticketNote": "要チケット（£18〜）",
+    "stationNote": "Angel駅 徒歩約4分（自宅周辺から徒歩でも約16分）",
+    "officialUrl": "https://officiallondontheatre.com/show/matthew-bournes-cinderella-111476743/",
+    "lat": 51.5295,
+    "lng": -0.1062,
+    "sources": [
+      {
+        "name": "Official London Theatre / Sadler's Wells",
+        "url": "https://officiallondontheatre.com/show/matthew-bournes-cinderella-111476743/",
+        "fetchedAt": "2026-12-06T09:30:00Z"
+      }
+    ],
+    "updatedAt": "2026-12-06T09:30:00Z",
+    "walkTimes": [
+      {
+        "anchor": "home",
+        "minutes": 17,
+        "distanceBand": "under2km"
+      },
+      {
+        "anchor": "office",
+        "minutes": 37,
+        "distanceBand": "over2km"
+      }
+    ]
+  },
+  {
+    "id": "barbican-sir-george-martin-centenary-concert",
+    "title": "Sir George Martin Centenary Concert",
+    "titleEn": "Sir George Martin Centenary Concert",
+    "venue": "Barbican Centre",
+    "area": "home",
+    "category": "公演",
+    "description": "Don't miss this extraordinary orchestral celebration of one of the greatest producers of all time.",
+    "startsAt": "2026-12-06T16:00:00.000Z",
+    "endsAt": "2026-12-06T18:00:00.000Z",
+    "ticketNote": "要チケット（公式サイトで確認）",
+    "walkTimes": [
+      {
+        "anchor": "home",
+        "minutes": 5,
+        "distanceBand": "under500m"
+      },
+      {
+        "anchor": "office",
+        "minutes": 16,
+        "distanceBand": "under2km"
+      }
+    ],
+    "officialUrl": "https://www.barbican.org.uk/whats-on/2026/event/sir-george-martin-centenary-concert",
+    "lat": 51.52,
+    "lng": -0.0938,
+    "sources": [
+      {
+        "name": "Barbican Centre 公式イベントページ",
+        "url": "https://www.barbican.org.uk/whats-on/2026/event/sir-george-martin-centenary-concert",
+        "fetchedAt": "2026-12-06T09:57:41.436Z"
+      }
+    ],
+    "updatedAt": "2026-12-06T09:57:41.436Z"
+  },
+  {
+    "id": "c-theatre-little-voice",
+    "title": "The Rise and Fall of Little Voice（National Theatre）",
+    "titleEn": "The Rise and Fall of Little Voice",
+    "venue": "National Theatre (Dorfman Theatre)",
+    "area": "london",
+    "category": "公演",
+    "description": "ジム・カートライトの現代名作戯曲の大型新演出。サウスバンクのナショナル・シアターで1月23日まで上演。",
+    "startsAt": "2026-12-07T19:30:00Z",
+    "endsAt": "2027-01-23T22:00:00Z",
+    "ticketNote": "要チケット",
+    "stationNote": "Waterloo / Blackfriars駅 徒歩約8分",
+    "officialUrl": "https://www.nationaltheatre.org.uk/productions/the-rise-and-fall-of-little-voice/",
+    "lat": 51.5072,
+    "lng": -0.1144,
+    "sources": [
+      {
+        "name": "National Theatre 公式サイト",
+        "url": "https://www.nationaltheatre.org.uk/productions/the-rise-and-fall-of-little-voice/",
+        "fetchedAt": "2026-12-06T09:30:00Z"
+      }
+    ],
+    "updatedAt": "2026-12-06T09:30:00Z",
+    "walkTimes": [
+      {
+        "anchor": "home",
+        "minutes": 30,
+        "distanceBand": "over2km"
+      },
+      {
+        "anchor": "office",
+        "minutes": 36,
+        "distanceBand": "over2km"
+      }
+    ]
+  },
+  {
+    "id": "lm-tea-club",
+    "title": "Tea Club",
+    "titleEn": "Tea Club",
+    "venue": "London Museum (Smithfield)",
+    "area": "home",
+    "category": "展示",
+    "description": "London Museum (Smithfield) 公式プログラム。歴史や地域の見どころを掘り下げる催しです。",
+    "startsAt": "2026-12-08T10:00:00.000Z",
+    "endsAt": "2027-03-30T17:00:00.000Z",
+    "ticketNote": "無料（公式サイトから事前確認推奨）",
+    "walkTimes": [
+      {
+        "anchor": "home",
+        "minutes": 6,
+        "distanceBand": "under1km"
+      },
+      {
+        "anchor": "office",
+        "minutes": 23,
+        "distanceBand": "under2km"
+      }
+    ],
+    "officialUrl": "https://www.londonmuseum.org.uk/whats-on/tea-club/",
+    "lat": 51.5186,
+    "lng": -0.1021,
+    "sources": [
+      {
+        "name": "London Museum 公式イベントページ",
+        "url": "https://www.londonmuseum.org.uk/whats-on/tea-club/",
+        "fetchedAt": "2026-12-06T09:57:41.436Z"
+      }
+    ],
+    "updatedAt": "2026-12-06T09:57:41.436Z"
+  },
+  {
+    "id": "c-musical-hadestown",
+    "title": "Hadestown（ヘイディズタウン）",
+    "titleEn": "Hadestown",
+    "venue": "Lyric Theatre (Shaftesbury Avenue)",
+    "area": "london",
+    "category": "ミュージカル",
+    "description": "アナイス・ミッチェルの楽曲で綴るトニー賞・グラミー賞受賞ミュージカル。ジャズとフォークが響くウェストエンド公演。",
+    "startsAt": "2026-12-08T19:30:00Z",
+    "endsAt": "2027-04-30T22:00:00Z",
+    "ticketNote": "要チケット（£28〜）",
+    "stationNote": "Tottenham Court Road駅（Elizabeth line）徒歩約7分 / Piccadilly Circus駅 徒歩約3分",
+    "officialUrl": "https://uk.hadestown.com/",
+    "lat": 51.5112,
+    "lng": -0.1337,
+    "sources": [
+      {
+        "name": "Hadestown 英国公式サイト",
+        "url": "https://uk.hadestown.com/",
+        "fetchedAt": "2026-12-06T09:30:00Z"
+      }
+    ],
+    "updatedAt": "2026-12-06T09:30:00Z",
+    "walkTimes": [
+      {
+        "anchor": "home",
+        "minutes": 42,
+        "distanceBand": "over2km"
+      },
+      {
+        "anchor": "office",
+        "minutes": 55,
+        "distanceBand": "over2km"
+      }
+    ]
+  },
+  {
+    "id": "c-musical-choir-of-man",
+    "title": "The Choir of Man（新会場 The Arts at Marble Arch 開幕）",
+    "titleEn": "The Choir of Man",
+    "venue": "The Arts at Marble Arch",
+    "area": "london",
+    "category": "ミュージカル",
+    "description": "パブを舞台に9人のシンガー＆パフォーマーが歌い奏でる人気ミュージカル。12月10日から新会場で開幕。",
+    "startsAt": "2026-12-10T19:30:00Z",
+    "endsAt": "2027-03-07T22:00:00Z",
+    "ticketNote": "要チケット（£31〜）",
+    "stationNote": "Marble Arch / Bond Street駅（Elizabeth line利用可）",
+    "officialUrl": "https://officiallondontheatre.com/",
+    "lat": 51.5136,
+    "lng": -0.1586,
+    "sources": [
+      {
+        "name": "The West End Shows 公演日程",
+        "url": "https://www.thewestendshows.co.uk/opening-soon/",
+        "fetchedAt": "2026-12-06T09:30:00Z"
+      }
+    ],
+    "updatedAt": "2026-12-06T09:30:00Z",
+    "walkTimes": [
+      {
+        "anchor": "home",
+        "minutes": 67,
+        "distanceBand": "over2km"
+      },
+      {
+        "anchor": "office",
+        "minutes": 82,
+        "distanceBand": "over2km"
+      }
+    ]
+  },
+  {
+    "id": "lm-sound-of-london-dj-collective",
+    "title": "Sound of London DJ Collective",
+    "titleEn": "Sound of London DJ Collective",
+    "venue": "London Museum (Smithfield)",
+    "area": "home",
+    "category": "展示",
+    "description": "London Museum (Smithfield) 公式プログラム。歴史や地域の見どころを掘り下げる催しです。",
+    "startsAt": "2026-12-11T10:00:00.000Z",
+    "endsAt": "2027-03-27T17:00:00.000Z",
+    "ticketNote": "無料（公式サイトから事前確認推奨）",
+    "walkTimes": [
+      {
+        "anchor": "home",
+        "minutes": 6,
+        "distanceBand": "under1km"
+      },
+      {
+        "anchor": "office",
+        "minutes": 23,
+        "distanceBand": "under2km"
+      }
+    ],
+    "officialUrl": "https://www.londonmuseum.org.uk/whats-on/sound-of-london-dj-collective/",
+    "lat": 51.5186,
+    "lng": -0.1021,
+    "sources": [
+      {
+        "name": "London Museum 公式イベントページ",
+        "url": "https://www.londonmuseum.org.uk/whats-on/sound-of-london-dj-collective/",
+        "fetchedAt": "2026-12-06T09:57:41.436Z"
+      }
+    ],
+    "updatedAt": "2026-12-06T09:57:41.436Z"
+  },
+  {
+    "id": "lm-second-world-war-family-walk",
+    "title": "Second World War family walk",
+    "titleEn": "Second World War family walk",
+    "venue": "London Museum (Smithfield)",
+    "area": "home",
+    "category": "その他",
+    "description": "London Museum (Smithfield) 公式プログラム。歴史や地域の見どころを掘り下げる催しです。",
+    "startsAt": "2026-12-12T10:00:00.000Z",
+    "endsAt": "2026-12-12T17:00:00.000Z",
+    "ticketNote": "要チケット（公式サイトで確認）",
+    "walkTimes": [
+      {
+        "anchor": "home",
+        "minutes": 6,
+        "distanceBand": "under1km"
+      },
+      {
+        "anchor": "office",
+        "minutes": 23,
+        "distanceBand": "under2km"
+      }
+    ],
+    "officialUrl": "https://www.londonmuseum.org.uk/whats-on/second-world-war-family-walk/",
+    "lat": 51.5186,
+    "lng": -0.1021,
+    "sources": [
+      {
+        "name": "London Museum 公式イベントページ",
+        "url": "https://www.londonmuseum.org.uk/whats-on/second-world-war-family-walk/",
+        "fetchedAt": "2026-12-06T09:57:41.436Z"
+      }
+    ],
+    "updatedAt": "2026-12-06T09:57:41.436Z"
+  },
+  {
+    "id": "lm-roman-fort-gate-tours",
+    "title": "Roman fort gate tours",
+    "titleEn": "Roman fort gate tours",
+    "venue": "London Wall / Smithfield",
+    "area": "home",
+    "category": "その他",
+    "description": "London Museum (Smithfield) 公式プログラム。歴史や地域の見どころを掘り下げる催しです。",
+    "startsAt": "2026-12-13T10:00:00.000Z",
+    "endsAt": "2026-12-28T17:00:00.000Z",
+    "ticketNote": "要チケット（公式サイトで確認）",
+    "walkTimes": [
+      {
+        "anchor": "home",
+        "minutes": 6,
+        "distanceBand": "under1km"
+      },
+      {
+        "anchor": "office",
+        "minutes": 23,
+        "distanceBand": "under2km"
+      }
+    ],
+    "officialUrl": "https://www.londonmuseum.org.uk/whats-on/roman-fort-gate-tours/",
+    "lat": 51.5186,
+    "lng": -0.1021,
+    "sources": [
+      {
+        "name": "London Museum 公式イベントページ",
+        "url": "https://www.londonmuseum.org.uk/whats-on/roman-fort-gate-tours/",
+        "fetchedAt": "2026-12-06T09:57:41.436Z"
+      }
+    ],
+    "updatedAt": "2026-12-06T09:57:41.436Z"
+  },
+  {
+    "id": "lm-in-around-smithfield-market",
+    "title": "In & around Smithfield Market",
+    "titleEn": "In & around Smithfield Market",
+    "venue": "London Museum (Smithfield)",
+    "area": "home",
+    "category": "展示",
+    "description": "London Museum (Smithfield) 公式プログラム。歴史や地域の見どころを掘り下げる催しです。",
+    "startsAt": "2026-12-15T10:00:00.000Z",
+    "endsAt": "2026-12-15T17:00:00.000Z",
+    "ticketNote": "要チケット（公式サイトで確認）",
+    "walkTimes": [
+      {
+        "anchor": "home",
+        "minutes": 6,
+        "distanceBand": "under1km"
+      },
+      {
+        "anchor": "office",
+        "minutes": 23,
+        "distanceBand": "under2km"
+      }
+    ],
+    "officialUrl": "https://www.londonmuseum.org.uk/whats-on/in-around-smithfield-market/",
+    "lat": 51.5186,
+    "lng": -0.1021,
+    "sources": [
+      {
+        "name": "London Museum 公式イベントページ",
+        "url": "https://www.londonmuseum.org.uk/whats-on/in-around-smithfield-market/",
+        "fetchedAt": "2026-12-06T09:57:41.436Z"
+      }
+    ],
+    "updatedAt": "2026-12-06T09:57:41.436Z"
+  },
+  {
+    "id": "leadenhall-festive-guided-walks-2026",
+    "title": "Festive Guided Walks",
+    "titleEn": "Festive Guided Walks",
+    "venue": "Leadenhall Market",
+    "area": "office",
+    "category": "季節",
+    "description": "20 November – 18 December 2026 | Wednesdays & Fridays | 6.30–8pm Discover the stories and Christmas traditions of the City of London with a ",
+    "startsAt": "2026-12-18T10:00:00.000Z",
+    "endsAt": "2026-12-18T18:00:00.000Z",
+    "ticketNote": "詳細は公式サイトを確認",
+    "walkTimes": [
+      {
+        "anchor": "home",
+        "minutes": 21,
+        "distanceBand": "under2km"
+      },
+      {
+        "anchor": "office",
+        "minutes": 2,
+        "distanceBand": "under500m"
+      }
+    ],
+    "officialUrl": "https://leadenhallmarket.co.uk/festive-guided-walks-2026/",
+    "lat": 51.5128,
+    "lng": -0.0835,
+    "sources": [
+      {
+        "name": "Leadenhall Market 公式サイト",
+        "url": "https://leadenhallmarket.co.uk/festive-guided-walks-2026/",
+        "fetchedAt": "2026-12-06T09:57:41.436Z"
+      }
+    ],
+    "updatedAt": "2026-12-06T09:57:41.436Z"
+  },
+  {
+    "id": "lm-great-fire-of-london-family-walk",
+    "title": "Great Fire of London family walk",
+    "titleEn": "Great Fire of London family walk",
+    "venue": "London Museum (Smithfield)",
+    "area": "home",
+    "category": "その他",
+    "description": "London Museum (Smithfield) 公式プログラム。歴史や地域の見どころを掘り下げる催しです。",
+    "startsAt": "2026-12-20T10:00:00.000Z",
+    "endsAt": "2026-12-30T17:00:00.000Z",
+    "ticketNote": "要チケット（公式サイトで確認）",
+    "walkTimes": [
+      {
+        "anchor": "home",
+        "minutes": 6,
+        "distanceBand": "under1km"
+      },
+      {
+        "anchor": "office",
+        "minutes": 23,
+        "distanceBand": "under2km"
+      }
+    ],
+    "officialUrl": "https://www.londonmuseum.org.uk/whats-on/great-fire-of-london-family-walk/",
+    "lat": 51.5186,
+    "lng": -0.1021,
+    "sources": [
+      {
+        "name": "London Museum 公式イベントページ",
+        "url": "https://www.londonmuseum.org.uk/whats-on/great-fire-of-london-family-walk/",
+        "fetchedAt": "2026-12-06T09:57:41.436Z"
+      }
+    ],
+    "updatedAt": "2026-12-06T09:57:41.436Z"
+  },
+  {
+    "id": "c-pl-chelsea-villa",
+    "title": "プレミアリーグ: Chelsea vs Aston Villa",
+    "titleEn": "Premier League: Chelsea vs Aston Villa",
+    "venue": "Stamford Bridge",
+    "area": "london",
+    "category": "スポーツ",
+    "description": "12月21日夜20:00（GMT）キックオフのロンドンホーム戦。スタンフォード・ブリッジでのナイトゲームです。",
+    "startsAt": "2026-12-21T20:00:00Z",
+    "endsAt": "2026-12-21T22:00:00Z",
+    "ticketNote": "要チケット（クラブ会員枠・ホスピタリティは公式で確認）",
+    "stationNote": "Fulham Broadway駅（District line）すぐ",
+    "officialUrl": "https://www.chelseafc.com/en/matches/mens-fixtures-and-results",
+    "lat": 51.4817,
+    "lng": -0.191,
+    "sources": [
+      {
+        "name": "Chelsea FC 公式日程",
+        "url": "https://www.chelseafc.com/en/matches/mens-fixtures-and-results",
+        "fetchedAt": "2026-12-06T09:30:00Z"
+      }
+    ],
+    "updatedAt": "2026-12-06T09:30:00Z",
+    "walkTimes": [
+      {
+        "anchor": "home",
+        "minutes": 121,
+        "distanceBand": "over2km"
+      },
+      {
+        "anchor": "office",
+        "minutes": 129,
+        "distanceBand": "over2km"
+      }
+    ]
+  },
+  {
+    "id": "c-pl-spurs-bournemouth",
+    "title": "プレミアリーグ（Boxing Day）: Tottenham vs AFC Bournemouth",
+    "titleEn": "Premier League: Tottenham Hotspur vs AFC Bournemouth",
+    "venue": "Tottenham Hotspur Stadium",
+    "area": "london",
+    "category": "スポーツ",
+    "description": "ボクシングデー（12月26日）開催のトッテナム・ホーム戦。試合当日は周辺のLondon Overground / Victoria line等が混雑します。",
+    "startsAt": "2026-12-26T15:00:00Z",
+    "endsAt": "2026-12-26T17:00:00Z",
+    "ticketNote": "要チケット（キックオフ時刻変更の可能性あり・公式で確認）",
+    "stationNote": "White Hart Lane駅（Liverpool StreetからWeaver line）",
+    "officialUrl": "https://www.tottenhamhotspur.com/teams/mens/matches",
+    "lat": 51.6042,
+    "lng": -0.0662,
+    "sources": [
+      {
+        "name": "Tottenham Hotspur 公式日程",
+        "url": "https://www.tottenhamhotspur.com/teams/mens/matches",
+        "fetchedAt": "2026-12-06T09:30:00Z"
+      }
+    ],
+    "updatedAt": "2026-12-06T09:30:00Z",
+    "walkTimes": [
+      {
+        "anchor": "home",
+        "minutes": 147,
+        "distanceBand": "over2km"
+      },
+      {
+        "anchor": "office",
+        "minutes": 157,
+        "distanceBand": "over2km"
+      }
+    ]
+  },
+  {
+    "id": "c-pl-spurs-brighton",
+    "title": "【先取り】プレミアリーグ: Tottenham vs Brighton",
+    "titleEn": "Premier League: Tottenham Hotspur vs Brighton & Hove Albion",
+    "venue": "Tottenham Hotspur Stadium",
+    "area": "london",
+    "category": "スポーツ",
+    "description": "年末12月29〜30日頃のトッテナム年内最終ホーム戦。日時確定の最新情報は公式マッチセンターでご確認ください。",
+    "startsAt": "2026-12-29T19:30:00Z",
+    "endsAt": "2026-12-30T22:00:00Z",
+    "ticketNote": "要チケット",
+    "stationNote": "White Hart Lane駅（Liverpool StreetからWeaver line）",
+    "officialUrl": "https://www.tottenhamhotspur.com/teams/mens/matches",
+    "lat": 51.6042,
+    "lng": -0.0662,
+    "sources": [
+      {
+        "name": "Tottenham Hotspur 公式日程",
+        "url": "https://www.tottenhamhotspur.com/teams/mens/matches",
+        "fetchedAt": "2026-12-06T09:30:00Z"
+      }
+    ],
+    "updatedAt": "2026-12-06T09:30:00Z",
+    "walkTimes": [
+      {
+        "anchor": "home",
+        "minutes": 147,
+        "distanceBand": "over2km"
+      },
+      {
+        "anchor": "office",
+        "minutes": 157,
+        "distanceBand": "over2km"
+      }
+    ]
+  },
+  {
+    "id": "c-musical-dirty-dancing",
+    "title": "【先取り新作】Dirty Dancing（2027年1月開幕予定）",
+    "titleEn": "Dirty Dancing",
+    "venue": "Prince Edward Theatre",
+    "area": "london",
+    "category": "ミュージカル",
+    "description": "映画『ダーティ・ダンシング』の舞台版が2027年1月19日よりウェストエンドで期間限定上演予定。",
+    "startsAt": "2027-01-19T19:30:00Z",
+    "endsAt": "2027-04-24T22:00:00Z",
+    "ticketNote": "要チケット（前売 £31〜）",
+    "stationNote": "Tottenham Court Road駅（Elizabeth line）徒歩約4分",
+    "officialUrl": "https://www.thewestendshows.co.uk/opening-soon/",
+    "lat": 51.5135,
+    "lng": -0.1307,
+    "sources": [
+      {
+        "name": "The West End Shows 新作予定",
+        "url": "https://www.thewestendshows.co.uk/opening-soon/",
+        "fetchedAt": "2026-12-06T09:30:00Z"
+      }
+    ],
+    "updatedAt": "2026-12-06T09:30:00Z",
+    "walkTimes": [
+      {
+        "anchor": "home",
+        "minutes": 38,
+        "distanceBand": "over2km"
+      },
+      {
+        "anchor": "office",
+        "minutes": 52,
+        "distanceBand": "over2km"
+      }
+    ]
+  },
+  {
+    "id": "c-musical-billy-elliot",
+    "title": "【先取り新作】Billy Elliot The Musical（2027年2月再演）",
+    "titleEn": "Billy Elliot The Musical",
+    "venue": "Adelphi Theatre",
+    "area": "london",
+    "category": "ミュージカル",
+    "description": "エルトン・ジョン音楽の名作ミュージカルが2027年2月12日よりアデルフィ劇場で待望の再演予定。",
+    "startsAt": "2027-02-12T19:30:00Z",
+    "endsAt": "2027-07-31T22:00:00Z",
+    "ticketNote": "要チケット（前売 £36〜）",
+    "stationNote": "Charing Cross / Embankment駅 徒歩約4分",
+    "officialUrl": "https://www.thewestendshows.co.uk/opening-soon/",
+    "lat": 51.51,
+    "lng": -0.1228,
+    "sources": [
+      {
+        "name": "The West End Shows 新作予定",
+        "url": "https://www.thewestendshows.co.uk/opening-soon/",
+        "fetchedAt": "2026-12-06T09:30:00Z"
+      }
+    ],
+    "updatedAt": "2026-12-06T09:30:00Z",
+    "walkTimes": [
+      {
+        "anchor": "home",
+        "minutes": 33,
+        "distanceBand": "over2km"
+      },
+      {
+        "anchor": "office",
+        "minutes": 44,
+        "distanceBand": "over2km"
+      }
+    ]
+  }
+]

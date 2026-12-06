@@ -1,0 +1,74 @@
+:root {
+  /* Light Editorial Paper Palette */
+  --bg: #F7F4EE;
+  --surface: #FBF9F5;
+  --surface-muted: #EFEAE0;
+  --ink: #1F1D1A;
+  --ink-muted: #57524B;
+  --border: #DDD5C7;
+  --border-strong: #C5BAA6;
+  --accent: #8F3D2E;
+  --accent-soft: #F4E6E2;
+  --accent-ink: #FFFFFF;
+
+  /* Status Colors (Always paired with icons & labels) */
+  --ok: #2B5E42;
+  --ok-soft: #E9F2EC;
+  --warn: #8B5A12;
+  --warn-soft: #FAF1DE;
+  --danger: #9B2418;
+  --danger-soft: #FDF0EE;
+
+  /* Typography */
+  --font-serif: "Cormorant Garamond", "Noto Serif JP", "Yu Mincho", "Hiragino Mincho ProN", serif;
+  --font-sans: "Noto Sans JP", "Hiragino Kaku Gothic ProN", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --nav-height: 68px;
+  --header-height: 56px;
+  --max-width: 780px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #161513;
+    --surface: #1F1D1A;
+    --surface-muted: #292622;
+    --ink: #EAE4DA;
+    --ink-muted: #B2A99B;
+    --border: #35302A;
+    --border-strong: #4A433B;
+    --accent: #D0715E;
+    --accent-soft: #31211E;
+    --accent-ink: #161513;
+
+    --ok: #72B791;
+    --ok-soft: #1C2B22;
+    --warn: #DDA84F;
+    --warn-soft: #2D2518;
+    --danger: #E67569;
+    --danger-soft: #321D1B;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #161513;
+  --surface: #1F1D1A;
+  --surface-muted: #292622;
+  --ink: #EAE4DA;
+  --ink-muted: #B2A99B;
+  --border: #35302A;
+  --border-strong: #4A433B;
+  --accent: #D0715E;
+  --accent-soft: #31211E;
+  --accent-ink: #161513;
+
+  --ok: #72B791;
+  --ok-soft: #1C2B22;
+  --warn: #DDA84F;
+  --warn-soft: #2D2518;
+  --danger: #E67569;
+  --danger-soft: #321D1B;
+}

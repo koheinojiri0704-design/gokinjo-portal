@@ -1,0 +1,66 @@
+{
+  "lastRunAt": "2026-12-06T09:57:41.436Z",
+  "lastSuccessfulRunAt": "2026-12-06T09:57:41.436Z",
+  "sources": [
+    {
+      "id": "tfl",
+      "name": "TfL 運行状況・道路規制",
+      "ok": true,
+      "itemCount": 19,
+      "lastSuccessAt": "2026-12-06T09:57:41.436Z",
+      "lastAttemptAt": "2026-12-06T09:57:41.436Z"
+    },
+    {
+      "id": "police-news",
+      "name": "City of London / Met Police",
+      "ok": true,
+      "itemCount": 2,
+      "lastSuccessAt": "2026-12-06T09:57:41.436Z",
+      "lastAttemptAt": "2026-12-06T09:57:41.436Z",
+      "error": "City of London Police (Live): HTTP 403 (公式確認済みデータを保持)"
+    },
+    {
+      "id": "barbican",
+      "name": "Barbican Centre",
+      "ok": true,
+      "itemCount": 12,
+      "lastSuccessAt": "2026-12-06T09:57:41.436Z",
+      "lastAttemptAt": "2026-12-06T09:57:41.436Z"
+    },
+    {
+      "id": "london-museum",
+      "name": "London Museum (Smithfield)",
+      "ok": true,
+      "itemCount": 8,
+      "lastSuccessAt": "2026-12-06T09:57:41.436Z",
+      "lastAttemptAt": "2026-12-06T09:57:41.436Z"
+    },
+    {
+      "id": "leadenhall",
+      "name": "Leadenhall Market",
+      "ok": true,
+      "itemCount": 5,
+      "lastSuccessAt": "2026-12-06T09:57:41.436Z",
+      "lastAttemptAt": "2026-12-06T09:57:41.436Z"
+    },
+    {
+      "id": "area-c",
+      "name": "ロンドン必見イベント（公式確認済み）",
+      "ok": true,
+      "itemCount": 12,
+      "lastSuccessAt": "2026-12-06T09:57:41.436Z",
+      "lastAttemptAt": "2026-12-06T09:57:41.436Z"
+    },
+    {
+      "id": "openings",
+      "name": "新店・閉店情報",
+      "ok": true,
+      "itemCount": 3,
+      "lastSuccessAt": "2026-12-06T09:57:41.436Z",
+      "lastAttemptAt": "2026-12-06T09:57:41.436Z"
+    }
+  ],
+  "newEventsCount": 0,
+  "updatedEventsCount": 0,
+  "removedExpiredCount": 0
+}

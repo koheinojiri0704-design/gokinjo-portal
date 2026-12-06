@@ -1,0 +1,354 @@
+[
+  {
+    "id": "hist-01-londinium",
+    "era": "ローマ時代",
+    "yearLabel": "AD 43–50頃",
+    "title": "ローマ帝国によるロンディニウム建設",
+    "summary": "テムズ川北岸に築かれた交易都市ロンディニウム（Londinium）の始まり。現在のLeadenhall Marketの真下付近には、ローマ時代の巨大なバシリカとフォルム（広場）が築かれ、都市の政治・商業の中心となっていました。",
+    "relatedPlaceId": "leadenhall-market",
+    "relatedPlaceName": "レドンホール・マーケット",
+    "sources": [
+      {
+        "name": "Leadenhall Market 公式歴史ページ",
+        "url": "https://leadenhallmarket.co.uk/heritage/",
+        "fetchedAt": "2026-12-06T09:30:00Z"
+      }
+    ]
+  },
+  {
+    "id": "hist-02-amphitheatre",
+    "era": "ローマ時代",
+    "yearLabel": "AD 70頃",
+    "title": "ローマ円形闘技場の建設",
+    "summary": "現在のギルドホール広場地下に、剣闘士の試合や市民集会が行われた円形闘技場が造られました。1988年の発掘で発見され、現在は無料で地下遺構を見学できます。",
+    "relatedPlaceId": "guildhall-art-gallery",
+    "relatedPlaceName": "ギルドホール・アート・ギャラリー＆ローマ円形闘技場",
+    "sources": [
+      {
+        "name": "City of London 公式史跡案内",
+        "url": "https://www.cityoflondon.gov.uk/things-to-do/attractions-museums-entertainment/guildhall-art-gallery/visit-guildhall-art-gallery",
+        "fetchedAt": "2026-12-06T09:30:00Z"
+      }
+    ]
+  },
+  {
+    "id": "hist-03-cripplegate-fort",
+    "era": "ローマ時代",
+    "yearLabel": "AD 120頃",
+    "title": "クリップルゲート要塞（Cripplegate Fort）の築城",
+    "summary": "現在のバービカン南西一帯に、総督の護衛部隊ら約1,000人が駐屯したローマ軍要塞が建設されました。後のロンドン・ウォール北西角の形状は、この要塞の輪郭をそのまま引き継いでいます。",
+    "relatedPlaceId": "barbican-centre",
+    "relatedPlaceName": "Barbican Centre",
+    "sources": [
+      {
+        "name": "City of London 公式史跡案内",
+        "url": "https://www.cityoflondon.gov.uk/things-to-do/architecture/london-wall",
+        "fetchedAt": "2026-12-06T09:30:00Z"
+      }
+    ]
+  },
+  {
+    "id": "hist-04-london-wall",
+    "era": "ローマ時代",
+    "yearLabel": "AD 200頃",
+    "title": "ロンドン・ウォールとアルダーズゲート",
+    "summary": "都市を防衛するため全長約3kmの石造城壁が築かれ、北西側にAldersgate（アルダーズゲート）などの市門が設けられました。Barbican周辺には現在もローマ〜中世の城壁遺構が残っています。",
+    "relatedPlaceId": "st-giles-cripplegate",
+    "relatedPlaceName": "セント・ジャイルズ・クリップルゲート教会",
+    "sources": [
+      {
+        "name": "City of London London Wall 案内",
+        "url": "https://www.cityoflondon.gov.uk/things-to-do/architecture/london-wall",
+        "fetchedAt": "2026-12-06T09:30:00Z"
+      }
+    ]
+  },
+  {
+    "id": "hist-05-mithraeum",
+    "era": "ローマ時代",
+    "yearLabel": "AD 240頃",
+    "title": "ウォルブルック河畔のミトラス神殿",
+    "summary": "ローマ軍兵士や商人の間で信仰された密儀宗教の神殿がウォルブルック小川沿いに建てられました。現在は12 Walbrookの地下7mに当時の位置のまま復元展示されています。",
+    "relatedPlaceId": "london-mithraeum",
+    "relatedPlaceName": "ロンドン・ミトラエウム",
+    "sources": [
+      {
+        "name": "London Mithraeum 公式サイト",
+        "url": "https://www.londonmithraeum.com/",
+        "fetchedAt": "2026-12-06T09:30:00Z"
+      }
+    ]
+  },
+  {
+    "id": "hist-06-st-barts",
+    "era": "中世",
+    "yearLabel": "1123年",
+    "title": "聖バーソロミュー修道院と病院の創建",
+    "summary": "ヘンリー1世の宮廷人ラヘールによって、城壁外の原野スミスフィールドに修道院と病院が建てられました。修道院の一部は現在も教区教会として、病院は900年以上続く現役病院として存続しています。",
+    "relatedPlaceId": "st-bartholomew-the-great",
+    "relatedPlaceName": "聖バーソロミュー・ザ・グレート教会",
+    "sources": [
+      {
+        "name": "City of London 史跡案内",
+        "url": "https://www.cityoflondon.gov.uk/things-to-do/architecture/city-churches-and-religious-buildings/st-bartholomew-the-great",
+        "fetchedAt": "2026-12-06T09:30:00Z"
+      }
+    ]
+  },
+  {
+    "id": "hist-07-order-st-john",
+    "era": "中世",
+    "yearLabel": "1144年頃",
+    "title": "聖ヨハネ騎士団のイングランド本部設置",
+    "summary": "クラーケンウェルに聖ヨハネ騎士団の本部が置かれ、1504年には現在も残るSt John's Gateが建てられました。その精神は19世紀にセント・ジョン救急団として再興されました。",
+    "relatedPlaceId": "museum-order-st-john",
+    "relatedPlaceName": "聖ヨハネ騎士団博物館",
+    "sources": [
+      {
+        "name": "Museum of the Order of St John 公式",
+        "url": "https://museumstjohn.org.uk/",
+        "fetchedAt": "2026-12-06T09:30:00Z"
+      }
+    ]
+  },
+  {
+    "id": "hist-08-smithfield-fair",
+    "era": "中世",
+    "yearLabel": "1174年頃",
+    "title": "スミスフィールド家畜市場とバーソロミュー・フェア",
+    "summary": "市門のすぐ外側の草地（Smooth Field）は週市の家畜取引所であると同時に、毎年8月には大規模な見本市や馬上槍試合の舞台として賑わいました。",
+    "relatedPlaceId": "london-museum-smithfield",
+    "relatedPlaceName": "London Museum (Smithfield)",
+    "sources": [
+      {
+        "name": "London Museum Smithfield",
+        "url": "https://www.londonmuseum.org.uk/smithfield/",
+        "fetchedAt": "2026-12-06T09:30:00Z"
+      }
+    ]
+  },
+  {
+    "id": "hist-09-charterhouse-plague",
+    "era": "中世",
+    "yearLabel": "1348–1371年",
+    "title": "黒死病墓地からカルトゥジオ会修道院へ",
+    "summary": "ペスト流行時にウォルター・マニー卿が設けた墓地のそばに、1371年にカルトゥジオ会修道院（Charterhouse）が創建されました。後の1611年に救貧院と学校が開設されました。",
+    "relatedPlaceId": "the-charterhouse",
+    "relatedPlaceName": "ザ・チャーターハウス",
+    "sources": [
+      {
+        "name": "The Charterhouse 公式歴史ページ",
+        "url": "https://thecharterhouse.org/explore-the-charterhouse/",
+        "fetchedAt": "2026-12-06T09:30:00Z"
+      }
+    ]
+  },
+  {
+    "id": "hist-10-wat-tyler",
+    "era": "中世",
+    "yearLabel": "1381年",
+    "title": "ワット・タイラーの農民反乱とスミスフィールドの会見",
+    "summary": "重税に抗議してロンドンへ進軍したワット・タイラーらと若きリチャード2世がスミスフィールドで対峙しました。タイラーは市長ウィリアム・ウォルワースに斬られ、反乱は鎮静化しました。",
+    "relatedPlaceId": "barts-hospital-museum",
+    "relatedPlaceName": "聖バーソロミュー病院博物館",
+    "sources": [
+      {
+        "name": "City of London 歴史アーカイブ",
+        "url": "https://www.cityoflondon.gov.uk/things-to-do/architecture/city-churches-and-religious-buildings/st-bartholomew-the-great",
+        "fetchedAt": "2026-12-06T09:30:00Z"
+      }
+    ]
+  },
+  {
+    "id": "hist-11-leadenhall-1445",
+    "era": "中世",
+    "yearLabel": "1445年",
+    "title": "レドンホールの石造市場と市民穀倉の建設",
+    "summary": "14世紀に鉛屋根（Leaden Hall）の館があった地に、ロンドン市長サイモン・エアが飢饉対策の穀倉と家禽市場を兼ねた屋根付き市場を建て、商業の要衝となりました。",
+    "relatedPlaceId": "leadenhall-market",
+    "relatedPlaceName": "レドンホール・マーケット",
+    "sources": [
+      {
+        "name": "Leadenhall Market 公式歴史ページ",
+        "url": "https://leadenhallmarket.co.uk/heritage/",
+        "fetchedAt": "2026-12-06T09:30:00Z"
+      }
+    ]
+  },
+  {
+    "id": "hist-12-royal-exchange",
+    "era": "近世",
+    "yearLabel": "1571年",
+    "title": "エリザベス1世によるロイヤル・エクスチェンジ開所",
+    "summary": "トーマス・グレシャム卿の私財で建てられた取引所に、エリザベス1世が行幸して「王立取引所（Royal Exchange）」の称号を与えました。現在の建物は1844年再建の3代目です。",
+    "relatedPlaceId": "royal-exchange",
+    "relatedPlaceName": "ロイヤル・エクスチェンジ",
+    "sources": [
+      {
+        "name": "The Royal Exchange 公式",
+        "url": "https://www.theroyalexchange.co.uk/",
+        "fetchedAt": "2026-12-06T09:30:00Z"
+      }
+    ]
+  },
+  {
+    "id": "hist-13-st-giles-milton",
+    "era": "近世",
+    "yearLabel": "1660–1674年",
+    "title": "『失楽園』の詩人ジョン・ミルトンとクリップルゲート",
+    "summary": "詩人ジョン・ミルトンは晩年をバービカン周辺のバンヒルやジュイン・ストリート周辺で過ごし、1674年に亡くなるとSt Giles' Cripplegate教会に葬られました。",
+    "relatedPlaceId": "st-giles-cripplegate",
+    "relatedPlaceName": "セント・ジャイルズ・クリップルゲート教会",
+    "sources": [
+      {
+        "name": "City of London 史跡案内",
+        "url": "https://www.cityoflondon.gov.uk/things-to-do/architecture/city-churches-and-religious-buildings",
+        "fetchedAt": "2026-12-06T09:30:00Z"
+      }
+    ]
+  },
+  {
+    "id": "hist-14-great-fire",
+    "era": "近世",
+    "yearLabel": "1666年9月",
+    "title": "ロンドン大火とクリップルゲート・シティー再建",
+    "summary": "プディング・レーンから始まった大火はレドンホール周辺とセント・ポール大聖堂を焼き尽くし、北西端ではSt Giles' Cripplegateを免れてクリップルゲート付近で鎮火しました。後にレン設計の大聖堂とモニュメントが建てられました。",
+    "relatedPlaceId": "monument-great-fire",
+    "relatedPlaceName": "ロンドン大火記念塔（ザ・モニュメント）",
+    "sources": [
+      {
+        "name": "The Monument 公式案内",
+        "url": "https://www.themonument.org.uk/",
+        "fetchedAt": "2026-12-06T09:30:00Z"
+      }
+    ]
+  },
+  {
+    "id": "hist-15-bunhill-fields",
+    "era": "近世",
+    "yearLabel": "1665–1854年",
+    "title": "非国教徒の聖地バンヒル・フィールズ",
+    "summary": "英国国教会に属さない人々も埋葬された墓地として利用され、『ロビンソン・クルーソー』のダニエル・デフォーや詩人・画家ウィリアム・ブレイクが眠っています。",
+    "relatedPlaceId": "bunhill-fields",
+    "relatedPlaceName": "バンヒル・フィールズ庭園",
+    "sources": [
+      {
+        "name": "City of London Bunhill Fields 公式",
+        "url": "https://www.cityoflondon.gov.uk/things-to-do/city-gardens/find-a-garden/bunhill-fields-burial-ground",
+        "fetchedAt": "2026-12-06T09:30:00Z"
+      }
+    ]
+  },
+  {
+    "id": "hist-16-bank-of-england",
+    "era": "近代",
+    "yearLabel": "1734年",
+    "title": "スレッドニードル街へのイングランド銀行移転",
+    "summary": "1694年設立の中央銀行が現在のスレッドニードル・ストリートへ移転し、建築家ジョン・ソーンによって周囲の要塞のような石壁が整えられました。",
+    "relatedPlaceId": "bank-of-england-museum",
+    "relatedPlaceName": "イングランド銀行博物館",
+    "sources": [
+      {
+        "name": "Bank of England Museum 公式",
+        "url": "https://www.bankofengland.co.uk/museum",
+        "fetchedAt": "2026-12-06T09:30:00Z"
+      }
+    ]
+  },
+  {
+    "id": "hist-17-metropolitan-railway",
+    "era": "ヴィクトリア朝",
+    "yearLabel": "1863–1865年",
+    "title": "世界初の地下鉄とアルダーズゲート・ストリート駅開業",
+    "summary": "1863年に開通したメトロポリタン鉄道は1865年にAldersgate Street駅（現在のBarbican駅）とFarringdonまで延伸。世界最初の地下鉄ネットワークの中核となりました。",
+    "relatedPlaceId": "barbican-centre",
+    "relatedPlaceName": "Barbican Centre",
+    "sources": [
+      {
+        "name": "Transport for London 歴史案内",
+        "url": "https://tfl.gov.uk/corporate/about-tfl/culture-and-heritage/londons-transport-a-history",
+        "fetchedAt": "2026-12-06T09:30:00Z"
+      }
+    ]
+  },
+  {
+    "id": "hist-18-smithfield-leadenhall-victorian",
+    "era": "ヴィクトリア朝",
+    "yearLabel": "1868–1881年",
+    "title": "ホレース・ジョーンズによる2大市場の鉄骨建築",
+    "summary": "シティーの建築家ホレース・ジョーンズが1868年にスミスフィールド・マーケット、1881年にレドンホール・マーケットの華麗な鋳鉄とガラスのアーケードを設計しました。",
+    "relatedPlaceId": "leadenhall-market",
+    "relatedPlaceName": "レドンホール・マーケット",
+    "sources": [
+      {
+        "name": "Leadenhall Market 公式歴史ページ",
+        "url": "https://leadenhallmarket.co.uk/heritage/",
+        "fetchedAt": "2026-12-06T09:30:00Z"
+      }
+    ]
+  },
+  {
+    "id": "hist-19-postmans-park",
+    "era": "ヴィクトリア朝",
+    "yearLabel": "1900年",
+    "title": "ポストマンズ・パークとワッツ記念碑の完成",
+    "summary": "隣の中央郵便局員の憩いの場として親しまれていた旧墓地公園に、画家G・F・ワッツの提案で市井の英雄を讃える陶板ギャラリーが設置されました。",
+    "relatedPlaceId": "postmans-park",
+    "relatedPlaceName": "ポストマンズ・パーク",
+    "sources": [
+      {
+        "name": "City of London Postman's Park 公式",
+        "url": "https://www.cityoflondon.gov.uk/things-to-do/city-gardens/find-a-garden/postmans-park",
+        "fetchedAt": "2026-12-06T09:30:00Z"
+      }
+    ]
+  },
+  {
+    "id": "hist-20-the-blitz",
+    "era": "20世紀",
+    "yearLabel": "1940年8–12月",
+    "title": "ロンドン大空襲とクリップルゲート一帯の焦土",
+    "summary": "1940年8月のフォア・ストリートへの空襲を皮切りに、バービカン周辺の商業地区は壊滅的な被害を受けました。聖ジャイルズ教会やセント・ダンスタン教会は戦後、記念空間や庭園として再生されました。",
+    "relatedPlaceId": "st-dunstan-in-the-east",
+    "relatedPlaceName": "セント・ダンスタン・イン・ザ・イースト庭園",
+    "sources": [
+      {
+        "name": "City of London 公園歴史案内",
+        "url": "https://www.cityoflondon.gov.uk/things-to-do/city-gardens/find-a-garden/st-dunstan-in-the-east-church-garden",
+        "fetchedAt": "2026-12-06T09:30:00Z"
+      }
+    ]
+  },
+  {
+    "id": "hist-21-barbican-estate",
+    "era": "戦後・現代",
+    "yearLabel": "1969–1982年",
+    "title": "バービカン・エステートとセンターの誕生",
+    "summary": "空襲跡地の再開発としてチェンバレン・パウエル＆ボンが設計したブルータリズム集合住宅が1969年から入居開始し、1982年にバービカン・センターが開館してシティー北部に再び居住と文化が戻りました。",
+    "relatedPlaceId": "barbican-centre",
+    "relatedPlaceName": "Barbican Centre",
+    "sources": [
+      {
+        "name": "Barbican Centre 公式歴史ページ",
+        "url": "https://www.barbican.org.uk/our-story/about-us",
+        "fetchedAt": "2026-12-06T09:30:00Z"
+      }
+    ]
+  },
+  {
+    "id": "hist-22-london-museum-smithfield",
+    "era": "現代",
+    "yearLabel": "2022–2026年",
+    "title": "エリザベス線開通とLondon Museum Smithfield開館",
+    "summary": "2022年にFarringdon・Liverpool Street駅を結ぶElizabeth lineが開通し、2026年11月には旧London Wallの博物館がスミスフィールド・ジェネラルマーケット跡地でLondon Museumとして新装開館しました。",
+    "relatedPlaceId": "london-museum-smithfield",
+    "relatedPlaceName": "London Museum (Smithfield)",
+    "sources": [
+      {
+        "name": "London Museum 公式",
+        "url": "https://www.londonmuseum.org.uk/smithfield/",
+        "fetchedAt": "2026-12-06T09:30:00Z"
+      }
+    ]
+  }
+]

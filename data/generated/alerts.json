@@ -1,0 +1,232 @@
+[
+  {
+    "id": "tfl-planned-strike-2026-12-17",
+    "kind": "transport",
+    "severity": "high",
+    "title": "【スト予告 2026-12-17】地下鉄ストライキ予定（Circle・District・Hammersmith & City・Metropolitan・Northern・Waterloo & City）",
+    "body": "TUBE STRIKE: Some London Underground Tube drivers are planning to take strike action from 12:00 Thursday 17 until 11:59 Friday 18 December. There is likely to be some disruption across all Underground lines, but trains are expected to run on most lines.",
+    "validFrom": "2026-12-17T12:00:00Z",
+    "validUntil": "2026-12-18T11:59:00Z",
+    "affectedLines": [
+      "Circle",
+      "District",
+      "Hammersmith & City",
+      "Metropolitan",
+      "Northern",
+      "Waterloo & City"
+    ],
+    "sources": [
+      {
+        "name": "TfL 公式ストライキ・運行予告",
+        "url": "https://tfl.gov.uk/tube-dlr-overground/status",
+        "fetchedAt": "2026-12-06T09:57:41.436Z"
+      }
+    ],
+    "updatedAt": "2026-12-06T09:57:41.436Z"
+  },
+  {
+    "id": "tfl-live-circle-2026-12-06",
+    "kind": "transport",
+    "severity": "medium",
+    "title": "Circle: 一部遅延",
+    "body": "Circle Line: Minor delays due to train cancellations.",
+    "validFrom": "2026-12-06T09:25:20Z",
+    "validUntil": "2026-12-07T01:29:00Z",
+    "affectedLines": [
+      "Circle"
+    ],
+    "sources": [
+      {
+        "name": "TfL 公式運行状況 API",
+        "url": "https://tfl.gov.uk/tube-dlr-overground/status",
+        "fetchedAt": "2026-12-06T09:57:41.436Z"
+      }
+    ],
+    "updatedAt": "2026-12-06T09:57:41.436Z"
+  },
+  {
+    "id": "tfl-live-district-2026-12-06",
+    "kind": "transport",
+    "severity": "medium",
+    "title": "District: 一部区間運休",
+    "body": "DISTRICT LINE: Sunday 6 December, no service between Turnham Green and Richmond. There will also be no MILDMAY LINE service between Willesden Junction and Richmond. Replacement bus service R operates between Willesden Junction and Richmond via Acton Central (The Vale), South Acton (Acton Lane), Turnham Green Station, Chiswick Park (Chiswick High Road),…",
+    "validFrom": "2026-12-06T04:30:00Z",
+    "validUntil": "2026-12-07T01:29:00Z",
+    "affectedLines": [
+      "District"
+    ],
+    "sources": [
+      {
+        "name": "TfL 公式運行状況 API",
+        "url": "https://tfl.gov.uk/tube-dlr-overground/status",
+        "fetchedAt": "2026-12-06T09:57:41.436Z"
+      }
+    ],
+    "updatedAt": "2026-12-06T09:57:41.436Z"
+  },
+  {
+    "id": "tfl-live-hammersmith-city-2026-12-06",
+    "kind": "transport",
+    "severity": "medium",
+    "title": "Hammersmith & City: 一部遅延",
+    "body": "Hammersmith and City Line: Minor delays due to train cancellations.",
+    "validFrom": "2026-12-06T07:06:38Z",
+    "validUntil": "2026-12-07T01:29:00Z",
+    "affectedLines": [
+      "Hammersmith & City"
+    ],
+    "sources": [
+      {
+        "name": "TfL 公式運行状況 API",
+        "url": "https://tfl.gov.uk/tube-dlr-overground/status",
+        "fetchedAt": "2026-12-06T09:57:41.436Z"
+      }
+    ],
+    "updatedAt": "2026-12-06T09:57:41.436Z"
+  },
+  {
+    "id": "tfl-live-metropolitan-2026-12-06",
+    "kind": "transport",
+    "severity": "medium",
+    "title": "Metropolitan: 一部遅延",
+    "body": "Metropolitan Line: Minor delays between Moor Park and Watford due to train cancellations. GOOD SERVICE on the rest of the line.",
+    "validFrom": "2026-12-06T08:18:34Z",
+    "validUntil": "2026-12-07T01:29:00Z",
+    "affectedLines": [
+      "Metropolitan"
+    ],
+    "sources": [
+      {
+        "name": "TfL 公式運行状況 API",
+        "url": "https://tfl.gov.uk/tube-dlr-overground/status",
+        "fetchedAt": "2026-12-06T09:57:41.436Z"
+      }
+    ],
+    "updatedAt": "2026-12-06T09:57:41.436Z"
+  },
+  {
+    "id": "tfl-road-TIMS-236361",
+    "kind": "road",
+    "severity": "medium",
+    "title": "道路規制: [A102] BLACKWALL TUNNEL (E14 ,SE10 ) (Greenwich,Tower Hamlet",
+    "body": "[A102] Blackwall Tunnel (Southbound) at the junction of [A12] Blackwall Tunnel Northern Approach - The tunnel is closed southbound due to works, from 22:00 on Friday until 05:00 on the following Tuesday on the following dates: Friday 04 December to Tuesday 08 December, Friday 11 December to Tuesday 15 December.",
+    "validFrom": "2026-12-04T22:00:00Z",
+    "validUntil": "2026-12-06T23:59:00Z",
+    "sources": [
+      {
+        "name": "TfL Road Status",
+        "url": "https://tfl.gov.uk/traffic/status/",
+        "fetchedAt": "2026-12-06T09:57:41.436Z"
+      }
+    ],
+    "updatedAt": "2026-12-06T09:57:41.436Z"
+  },
+  {
+    "id": "tfl-road-TIMS-200007",
+    "kind": "road",
+    "severity": "medium",
+    "title": "道路規制: KING WILLIAM STREET (EC3V,EC4N,EC4R) (City of London)",
+    "body": "King William Street (Southbound) at the junction of Lombard Street - Road closed to facilitate highway authority works.",
+    "validFrom": "2024-07-08T07:00:00Z",
+    "validUntil": "2027-02-01T19:00:00Z",
+    "sources": [
+      {
+        "name": "TfL Road Status",
+        "url": "https://tfl.gov.uk/traffic/status/",
+        "fetchedAt": "2026-12-06T09:57:41.436Z"
+      }
+    ],
+    "updatedAt": "2026-12-06T09:57:41.436Z"
+  },
+  {
+    "id": "tfl-road-TIMS-225605",
+    "kind": "road",
+    "severity": "medium",
+    "title": "道路規制: [A10] GRACECHURCH STREET (EC3V ,EC4N ,EC4R ) (City of London",
+    "body": "[A10] Gracechurch Street (Southbound) between Cornhill and Fenchurch Street - The road is restricted to facilitate building development works.",
+    "validFrom": "2026-03-14T08:00:00Z",
+    "validUntil": "2028-02-21T07:00:00Z",
+    "sources": [
+      {
+        "name": "TfL Road Status",
+        "url": "https://tfl.gov.uk/traffic/status/",
+        "fetchedAt": "2026-12-06T09:57:41.436Z"
+      }
+    ],
+    "updatedAt": "2026-12-06T09:57:41.436Z"
+  },
+  {
+    "id": "colp-festive-theft-2026-12",
+    "kind": "safety",
+    "severity": "medium",
+    "title": "歳末期のSquare Mileでのスリ・スマホひったくり警戒（City of London Police）",
+    "body": "クリスマス買い物客の増加に伴い、City of London Policeはバッグの盗難、スマートフォンのひったくり、万引きへの警戒巡回とサイクルチームによる取締りを強化しています。駅出入口や人通りの多い通りでの歩きスマホを控え、自転車には堅牢なDロックを使用してください。",
+    "validFrom": "2026-12-04T08:00:00Z",
+    "validUntil": "2027-01-05T23:59:59Z",
+    "sources": [
+      {
+        "name": "City of London Police 公式発表",
+        "url": "https://www.cityoflondon.police.uk/news/city-of-london/news/2026/december/city-cops-crackdown-on-shoplifting-christmas-crooks/",
+        "fetchedAt": "2026-12-06T09:30:00Z"
+      }
+    ],
+    "updatedAt": "2026-12-06T09:30:00Z"
+  },
+  {
+    "id": "colp-report-fraud-xmas-2026",
+    "kind": "safety",
+    "severity": "medium",
+    "title": "クリスマス商戦期のオンライン買い物詐欺に注意（Report Fraud / City of London Police）",
+    "body": "昨季のクリスマス期に14,000件超・1,830万ポンド相当のオンライン買い物詐欺が報告されています。初めて利用する通販サイトはURLや決済保護を確認し、不審な連絡は reportfraud.police.uk（0300 123 2040）へ通報してください。",
+    "validFrom": "2026-11-23T09:00:00Z",
+    "validUntil": "2026-12-31T23:59:59Z",
+    "sources": [
+      {
+        "name": "City of London Police / Report Fraud 公式発表",
+        "url": "https://www.cityoflondon.police.uk/news/city-of-london/news/2026/november/have-a-fraud-free-xmas-report-fraud-warns-as-criminals-stole-18.3-million-through-online-shopping-fraud-last-festive-season/",
+        "fetchedAt": "2026-12-06T09:30:00Z"
+      }
+    ],
+    "updatedAt": "2026-12-06T09:30:00Z"
+  },
+  {
+    "id": "tfl-live-waterloo-city-2026-12-06",
+    "kind": "transport",
+    "severity": "low",
+    "title": "Waterloo & City: 計画運休",
+    "body": "Waterloo & City line: service operates 06:00 until 00:30, Monday to Friday only. There is no service on Saturdays, Sundays and on bank/public holidays.",
+    "validFrom": "2026-12-06T04:15:00Z",
+    "validUntil": "2026-12-06T23:59:00Z",
+    "affectedLines": [
+      "Waterloo & City"
+    ],
+    "sources": [
+      {
+        "name": "TfL 公式運行状況 API",
+        "url": "https://tfl.gov.uk/tube-dlr-overground/status",
+        "fetchedAt": "2026-12-06T09:57:41.436Z"
+      }
+    ],
+    "updatedAt": "2026-12-06T09:57:41.436Z"
+  },
+  {
+    "id": "tfl-planned-central-2026-12-13",
+    "kind": "transport",
+    "severity": "low",
+    "title": "【予定】Central: 一部区間運休",
+    "body": "CENTRAL LINE: Sunday 13 December, between 0130 and 0530, no Saturday Night Tube service between Marble Arch and Ealing Broadway. Replacement bus service CL1 operates between Marble Arch and Ealing Broadway via Lancaster Gate, Queensway, Notting Hill Gate, Holland Park, Shepherds Bush, White City, East Acton, North Acton and West Acton.",
+    "validFrom": "2026-12-13T01:30:00Z",
+    "validUntil": "2026-12-13T05:30:00Z",
+    "affectedLines": [
+      "Central"
+    ],
+    "sources": [
+      {
+        "name": "TfL 計画運休・工事情報",
+        "url": "https://tfl.gov.uk/status-updates/major-works-and-events",
+        "fetchedAt": "2026-12-06T09:57:41.436Z"
+      }
+    ],
+    "updatedAt": "2026-12-06T09:57:41.436Z"
+  }
+]

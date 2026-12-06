@@ -1,0 +1,235 @@
+[
+  {
+    "id": "route-home-30-barbican-wall",
+    "title": "バービカン湖畔とローマ城壁の朝さんぽ（30分）",
+    "startAnchor": "home",
+    "durationMinutes": 30,
+    "distanceKm": 2.1,
+    "summary": "自宅エリアの入口から、ローマ時代の城壁遺構とバービカンの水面、中世教会を一周する定番の30分ルート。段差の少ない遊歩道中心で朝や休日に歩きやすいコースです。",
+    "rainAlternative": "雨の日はバービカン・センターの屋根付きハイウォーク（高架歩道）とロビー内を巡る15分コースに短縮できます。",
+    "stops": [
+      {
+        "placeId": "barbican-centre",
+        "name": "Aldersgate St周辺 → Silk St / Barbican Centre",
+        "note": "バービカンの高架テラスに出ると、コンクリート建築群と静かな水盤が広がります。"
+      },
+      {
+        "placeId": "st-giles-cripplegate",
+        "name": "セント・ジャイルズ・クリップルゲート教会",
+        "note": "湖の南側に佇む16世紀再建の教会。すぐ脇にローマ時代〜中世のロンドン・ウォール遺構が残ります。"
+      },
+      {
+        "placeId": "postmans-park",
+        "name": "ポストマンズ・パーク",
+        "note": "Aldersgate St沿いを南へ下り、ワッツ記念碑の陶板を眺めながらひと息ついて戻ります。"
+      }
+    ],
+    "path": [
+      [51.5204, -0.0979],
+      [51.5200, -0.0938],
+      [51.5191, -0.0940],
+      [51.5177, -0.0968],
+      [51.5168, -0.0977],
+      [51.5190, -0.0977]
+    ],
+    "sources": [
+      {
+        "name": "City of London 歩道・史跡案内",
+        "url": "https://www.cityoflondon.gov.uk/things-to-do/architecture/london-wall",
+        "fetchedAt": "2026-12-06T09:30:00Z"
+      }
+    ]
+  },
+  {
+    "id": "route-home-60-smithfield-clerkenwell",
+    "title": "スミスフィールドとクラーケンウェル歴史＆カフェ散歩（60分）",
+    "startAnchor": "home",
+    "durationMinutes": 60,
+    "distanceKm": 3.8,
+    "summary": "700年の歴史を誇るチャーターハウスから、2026年新開館のLondon Museum、ノルマン時代の聖バーソロミュー教会、クラーケンウェルの人気カフェ街を巡る週末向けの60分コース。",
+    "rainAlternative": "雨天時は London Museum (Smithfield) と St John's Gate 博物館の屋内見学中心に切り替えるのがおすすめです。",
+    "stops": [
+      {
+        "placeId": "the-charterhouse",
+        "name": "ザ・チャーターハウス広場",
+        "note": "石畳とプラタナスの静かな広場。時間があれば無料の博物館展示室にも入れます。"
+      },
+      {
+        "placeId": "london-museum-smithfield",
+        "name": "スミスフィールド＆London Museum",
+        "note": "ヴィクトリア朝マーケットの鉄骨屋根と新博物館の正面を通り抜けます。"
+      },
+      {
+        "placeId": "st-bartholomew-the-great",
+        "name": "聖バーソロミュー・ザ・グレート教会",
+        "note": "木骨造りの門（Gatehouse）をくぐると1123年創建の重厚な空間に出ます。"
+      },
+      {
+        "placeId": "museum-order-st-john",
+        "name": "St John's Gate ＆ 聖ヨハネ騎士団博物館",
+        "note": "16世紀の門をくぐり、そのまま St John's Square 方面へ北上します。"
+      },
+      {
+        "placeId": "exmouth-market",
+        "name": "エクスマウス・マーケット",
+        "note": "歩行者天国の通りでベーカリーやコーヒーを片手に折り返します。"
+      }
+    ],
+    "path": [
+      [51.5204, -0.0979],
+      [51.5210, -0.0996],
+      [51.5186, -0.1021],
+      [51.5189, -0.0998],
+      [51.5222, -0.1023],
+      [51.5259, -0.1092],
+      [51.5227, -0.1017]
+    ],
+    "sources": [
+      {
+        "name": "The Charterhouse & London Museum 公式案内",
+        "url": "https://www.londonmuseum.org.uk/smithfield/",
+        "fetchedAt": "2026-12-06T09:30:00Z"
+      }
+    ]
+  },
+  {
+    "id": "route-home-90-city-christmas-lights",
+    "title": "【冬・季節コース】セント・ポール〜王立取引所〜レドンホール街歩き（90分）",
+    "startAnchor": "home",
+    "durationMinutes": 90,
+    "distanceKm": 5.4,
+    "season": "冬・クリスマスイルミネーション",
+    "summary": "午後15時頃から歩き始めて夕暮れのイルミネーションを楽しむ90分コース。セント・ポール大聖堂前のツリーから王立取引所、アーケードが輝くレドンホール・マーケットまで歩きます。",
+    "rainAlternative": "強雨時は Cheapside のアーケードとレドンホール・マーケットの屋根付き空間だけをつなぐ60分コースに調整できます。",
+    "stops": [
+      {
+        "placeId": "st-pauls-cathedral",
+        "name": "セント・ポール大聖堂",
+        "note": "17時前なら大聖堂のEvensong（聖歌隊礼拝）に立ち寄るのも素敵です。"
+      },
+      {
+        "placeId": "daunt-books-cheapside",
+        "name": "Daunt Books Cheapside",
+        "note": "大通り沿いの書店で年末の本を眺めつつ東へ向かいます。"
+      },
+      {
+        "placeId": "royal-exchange",
+        "name": "ロイヤル・エクスチェンジ",
+        "note": "冬の夕方、大きなクリスマスツリーと建物のライトアップが映える広場です。"
+      },
+      {
+        "placeId": "leadenhall-market",
+        "name": "レドンホール・マーケット",
+        "note": "ヴィクトリア朝の屋根付き通路が黄金色に灯る時間帯を楽しみます。"
+      },
+      {
+        "placeId": "guildhall-art-gallery",
+        "name": "ギルドホール広場経由で帰宅",
+        "note": "Moorgate通り沿いまたは路地を抜けてAldersgate方面へ戻ります。"
+      }
+    ],
+    "path": [
+      [51.5204, -0.0979],
+      [51.5138, -0.0984],
+      [51.5137, -0.0937],
+      [51.5136, -0.0875],
+      [51.5128, -0.0835],
+      [51.5155, -0.0918],
+      [51.5191, -0.0940]
+    ],
+    "sources": [
+      {
+        "name": "Leadenhall Market クリスマス案内",
+        "url": "https://leadenhallmarket.co.uk/christmas-at-leadenhall-market-2026/",
+        "fetchedAt": "2026-12-06T09:30:00Z"
+      }
+    ]
+  },
+  {
+    "id": "route-office-30-alleyways",
+    "title": "【職場発】レドンホールとシティー路地裏＆廃墟庭園ランチ散歩（30分）",
+    "startAnchor": "office",
+    "durationMinutes": 30,
+    "distanceKm": 1.8,
+    "summary": "昼休みの30分でリフレッシュできる職場発のショートコース。Leadenhall Marketを抜けてレンガ造りの路地を下り、セント・ダンスタン・イン・ザ・イーストの静かな廃墟庭園で折り返します。",
+    "rainAlternative": "雨の日は Leadenhall Market の屋根の下〜Royal Exchange までの15分アーケード散歩に短縮できます。",
+    "stops": [
+      {
+        "placeId": "leadenhall-market",
+        "name": "Leadenhall Building周辺 → レドンホール・マーケット",
+        "note": "市場内のアーケードを抜け、Gracechurch Stを南へ渡ります。"
+      },
+      {
+        "placeId": "monument-great-fire",
+        "name": "ザ・モニュメント横（Pudding Lane周辺）",
+        "note": "1666年のロンドン大火発火点近くの通りを抜けます。"
+      },
+      {
+        "placeId": "st-dunstan-in-the-east",
+        "name": "セント・ダンスタン・イン・ザ・イースト庭園",
+        "note": "空襲跡のアーチに蔦が絡む庭園。ベンチでコーヒーを飲むのに最適な静けさです。"
+      }
+    ],
+    "path": [
+      [51.5138, -0.0825],
+      [51.5128, -0.0835],
+      [51.5101, -0.0859],
+      [51.5096, -0.0825],
+      [51.5125, -0.0810],
+      [51.5138, -0.0825]
+    ],
+    "sources": [
+      {
+        "name": "City of London 公園案内",
+        "url": "https://www.cityoflondon.gov.uk/things-to-do/city-gardens/find-a-garden/st-dunstan-in-the-east-church-garden",
+        "fetchedAt": "2026-12-06T09:30:00Z"
+      }
+    ]
+  },
+  {
+    "id": "route-office-45-commute-home",
+    "title": "【職場発】仕事帰りの夕暮れウォーク・職場から自宅方面へ（45分）",
+    "startAnchor": "office",
+    "durationMinutes": 45,
+    "distanceKm": 2.4,
+    "summary": "電車に乗らずに歩いて帰宅したい日の45分ルート。Royal Exchange から Guildhall、Moorgate（M&Sで夕飯調達可）、Barbican の静かな歩道を通って Aldersgate 一帯へ抜けます。",
+    "rainAlternative": "雨が強くなったら Bank駅（Northern/Central）または Moorgate駅（Circle/H&C/Metropolitan）からすぐ地下鉄に切り替えられます。",
+    "stops": [
+      {
+        "placeId": "royal-exchange",
+        "name": "ロイヤル・エクスチェンジ前",
+        "note": "BishopsgateからThreadneedle Stへ入り、ライトアップされた柱廊を眺めます。"
+      },
+      {
+        "placeId": "guildhall-art-gallery",
+        "name": "ギルドホール・ヤード",
+        "note": "平日の夕方は人通りも落ち着き、歴史的石畳の広場をゆったり歩けます。"
+      },
+      {
+        "placeId": "marks-spencer-moorgate",
+        "name": "M&S Simply Food Moorgate",
+        "note": "必要があればここで今夜の食材やデザートを買って帰れます。"
+      },
+      {
+        "placeId": "barbican-centre",
+        "name": "Barbican Silk St → Aldersgate St一帯",
+        "note": "Silk Streetを西へ歩けば自宅エリアに到着します。"
+      }
+    ],
+    "path": [
+      [51.5138, -0.0825],
+      [51.5136, -0.0875],
+      [51.5155, -0.0918],
+      [51.5180, -0.0886],
+      [51.5200, -0.0938],
+      [51.5204, -0.0979]
+    ],
+    "sources": [
+      {
+        "name": "City of London 歩行ネットワーク案内",
+        "url": "https://www.cityoflondon.gov.uk/services/streets-and-travel",
+        "fetchedAt": "2026-12-06T09:30:00Z"
+      }
+    ]
+  }
+]

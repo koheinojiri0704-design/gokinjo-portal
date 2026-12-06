@@ -1,0 +1,146 @@
+[
+  {
+    "area": "home",
+    "areaLabel": "Aldersgate St, EC1A 一帯",
+    "latestMonth": "2026-09",
+    "monthlyCounts": [
+      {
+        "month": "2026-04",
+        "total": 2316
+      },
+      {
+        "month": "2026-05",
+        "total": 2273
+      },
+      {
+        "month": "2026-06",
+        "total": 2312
+      },
+      {
+        "month": "2026-07",
+        "total": 2415
+      },
+      {
+        "month": "2026-08",
+        "total": 2465
+      },
+      {
+        "month": "2026-09",
+        "total": 2219
+      }
+    ],
+    "categories": [
+      {
+        "category": "theft-from-the-person",
+        "labelJa": "すり・ひったくり",
+        "count": 409
+      },
+      {
+        "category": "shoplifting",
+        "labelJa": "万引き",
+        "count": 382
+      },
+      {
+        "category": "other-theft",
+        "labelJa": "その他窃盗",
+        "count": 379
+      },
+      {
+        "category": "violent-crime",
+        "labelJa": "粗暴・傷害",
+        "count": 335
+      },
+      {
+        "category": "anti-social-behaviour",
+        "labelJa": "迷惑行為",
+        "count": 234
+      },
+      {
+        "category": "burglary",
+        "labelJa": "侵入盗",
+        "count": 92
+      }
+    ],
+    "safetyNotes": [
+      "駅出入口や人通りの多い通りでは、スマートフォンの操作は立ち止まって建物の側で行い、バッグは身体の前に持つと安心です。",
+      "夜間の帰宅時は、街灯が明るい Goswell Rd や Aldersgate St などの大通りを基本ルートにするのがおすすめです。"
+    ],
+    "source": {
+      "name": "Police.uk 公式治安統計 API",
+      "url": "https://data.police.uk/data/",
+      "fetchedAt": "2026-12-06T09:35:39.514Z"
+    }
+  },
+  {
+    "area": "office",
+    "areaLabel": "Leadenhall Building 一帯",
+    "latestMonth": "2026-09",
+    "monthlyCounts": [
+      {
+        "month": "2026-04",
+        "total": 2465
+      },
+      {
+        "month": "2026-05",
+        "total": 2562
+      },
+      {
+        "month": "2026-06",
+        "total": 2560
+      },
+      {
+        "month": "2026-07",
+        "total": 2753
+      },
+      {
+        "month": "2026-08",
+        "total": 2755
+      },
+      {
+        "month": "2026-09",
+        "total": 2551
+      }
+    ],
+    "categories": [
+      {
+        "category": "other-theft",
+        "labelJa": "その他窃盗",
+        "count": 456
+      },
+      {
+        "category": "theft-from-the-person",
+        "labelJa": "すり・ひったくり",
+        "count": 455
+      },
+      {
+        "category": "violent-crime",
+        "labelJa": "粗暴・傷害",
+        "count": 384
+      },
+      {
+        "category": "anti-social-behaviour",
+        "labelJa": "迷惑行為",
+        "count": 353
+      },
+      {
+        "category": "shoplifting",
+        "labelJa": "万引き",
+        "count": 303
+      },
+      {
+        "category": "public-order",
+        "labelJa": "公序違反",
+        "count": 114
+      }
+    ],
+    "safetyNotes": [
+      "駅出入口や人通りの多い通りでは、スマートフォンの操作は立ち止まって建物の側で行い、バッグは身体の前に持つと安心です。",
+      "Leadenhall 周辺のパブや飲食店では、荷物やコートを椅子の背に掛けたまま席を離れないようご注意ください。"
+    ],
+    "source": {
+      "name": "Police.uk 公式治安統計 API",
+      "url": "https://data.police.uk/data/",
+      "fetchedAt": "2026-12-06T09:35:39.514Z"
+    }
+  }
+]

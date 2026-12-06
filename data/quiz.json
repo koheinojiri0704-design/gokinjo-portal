@@ -1,0 +1,642 @@
+[
+  {
+    "id": "quiz-01",
+    "category": "歴史",
+    "question": "現在 Leadenhall Market（レドンホール・マーケット）が建っている場所の地下には、ローマ時代（ロンディニウム）の何があったとされていますか？",
+    "choices": ["大競技場（サーカス）", "バシリカ（公会堂）とフォルム（公共広場）", "皇帝の夏の離宮", "海軍の造船所"],
+    "answerIndex": 1,
+    "explanation": "1世紀後半に建設されたローマ都市ロンディニウムの中心施設であるバシリカとフォルムが現在のレドンホール一帯に広がっていました。",
+    "relatedPlaceId": "leadenhall-market",
+    "sources": [{"name": "Leadenhall Market 公式歴史ページ", "url": "https://leadenhallmarket.co.uk/heritage/", "fetchedAt": "2026-12-06T09:30:00Z"}]
+  },
+  {
+    "id": "quiz-02",
+    "category": "建物",
+    "question": "Barbican 駅（バービカン駅）の 1865 年開業当時の駅名はどれですか？",
+    "choices": ["Aldersgate Street", "Smithfield Central", "Cripplegate Gate", "Charterhouse Road"],
+    "answerIndex": 0,
+    "explanation": "1865年12月にメトロポリタン鉄道の駅として開業した際は「Aldersgate Street」という名称でした。1968年に現在のBarbicanへ改称されました。",
+    "relatedPlaceId": "barbican-centre",
+    "sources": [{"name": "TfL 歴史案内", "url": "https://tfl.gov.uk/corporate/about-tfl/culture-and-heritage/londons-transport-a-history", "fetchedAt": "2026-12-06T09:30:00Z"}]
+  },
+  {
+    "id": "quiz-03",
+    "category": "建物",
+    "question": "2026年11月28日に新館が開館した London Museum（旧 Museum of London）の移転先はどの歴史的市場の跡地ですか？",
+    "choices": ["ビリングズゲート魚市場", "スミスフィールド・ジェネラルマーケット", "バラ・マーケット", "コヴェント・ガーデン青果市場"],
+    "answerIndex": 1,
+    "explanation": "London Wall の旧館を2022年に閉館した後、2026年11月に West Smithfield の歴史的ジェネラル・マーケット跡地で開館しました。",
+    "relatedPlaceId": "london-museum-smithfield",
+    "sources": [{"name": "London Museum 公式", "url": "https://www.londonmuseum.org.uk/smithfield/", "fetchedAt": "2026-12-06T09:30:00Z"}]
+  },
+  {
+    "id": "quiz-04",
+    "category": "路線",
+    "question": "Barbican 駅に乗り入れているロンドン地下鉄（Underground）の 3 路線の組み合わせとして正しいものはどれですか？",
+    "choices": ["Central・Northern・Victoria", "Circle・Hammersmith & City・Metropolitan", "District・Jubilee・Piccadilly", "Bakerloo・Waterloo & City・Elizabeth"],
+    "answerIndex": 1,
+    "explanation": "Barbican 駅は Circle、Hammersmith & City、Metropolitan の各線が停車する共通線路上にあります。",
+    "relatedPlaceId": "barbican-centre",
+    "sources": [{"name": "TfL 駅情報", "url": "https://tfl.gov.uk/hub/stop/940GZZLUBBN/barbican-underground-station/", "fetchedAt": "2026-12-06T09:30:00Z"}]
+  },
+  {
+    "id": "quiz-05",
+    "category": "歴史",
+    "question": "1881年に現在の華麗な鉄骨・ガラス屋根の Leadenhall Market を設計したシティーの建築家は誰ですか？",
+    "choices": ["クリストファー・レン", "ジョン・ナッシュ", "ホレース・ジョーンズ", "ノーマン・フォスター"],
+    "answerIndex": 2,
+    "explanation": "サー・ホレース・ジョーンズはシティー公式建築家として、レドンホール・マーケットやスミスフィールド・マーケット、ビリングズゲートなどを設計しました。",
+    "relatedPlaceId": "leadenhall-market",
+    "sources": [{"name": "Leadenhall Market 公式歴史ページ", "url": "https://leadenhallmarket.co.uk/heritage/", "fetchedAt": "2026-12-06T09:30:00Z"}]
+  },
+  {
+    "id": "quiz-06",
+    "category": "歴史",
+    "question": "Postman's Park（ポストマンズ・パーク）に設けられている屋根付きギャラリーの記念碑は、主にどのような人々を讃えていますか？",
+    "choices": ["郵便馬車の創業者", "他者を救うために自らの命を落とした市井の英雄", "大戦の海軍将校", "ヴィクトリア朝の市議会議員"],
+    "answerIndex": 1,
+    "explanation": "画家 G・F・ワッツの発案で1900年に完成した「Memorial to Heroic Self-Sacrifice」には、自己犠牲の人命救助者を讃える陶板が並んでいます。",
+    "relatedPlaceId": "postmans-park",
+    "sources": [{"name": "City of London 公式", "url": "https://www.cityoflondon.gov.uk/things-to-do/city-gardens/find-a-garden/postmans-park", "fetchedAt": "2026-12-06T09:30:00Z"}]
+  },
+  {
+    "id": "quiz-07",
+    "category": "歴史",
+    "question": "「バービカン（Barbican）」という地名の由来となった中世の軍事用語の意味は何ですか？",
+    "choices": ["城壁の監視塔・外堡（防塁）", "地下水路の貯水池", "修道院の穀倉", "王室の馬車置き場"],
+    "answerIndex": 0,
+    "explanation": "中世ラテン語の 'barbecana' に由来し、ローマ時代のクリップルゲート要塞や城壁を守る前哨の監視塔があったことから名付けられました。",
+    "relatedPlaceId": "st-giles-cripplegate",
+    "sources": [{"name": "Barbican Centre 公式", "url": "https://www.barbican.org.uk/our-story/about-us", "fetchedAt": "2026-12-06T09:30:00Z"}]
+  },
+  {
+    "id": "quiz-08",
+    "category": "建物",
+    "question": "スミスフィールドにある St Bartholomew the Great（聖バーソロミュー・ザ・グレート教会）が創建されたのは西暦何年ですか？",
+    "choices": ["1066年", "1123年", "1445年", "1666年"],
+    "answerIndex": 1,
+    "explanation": "1123年にラヘールによって隣接する聖バーソロミュー病院とともに創建され、ロンドン最古級のノルマン様式内陣を残しています。",
+    "relatedPlaceId": "st-bartholomew-the-great",
+    "sources": [{"name": "City of London 公式", "url": "https://www.cityoflondon.gov.uk/things-to-do/architecture/city-churches-and-religious-buildings/st-bartholomew-the-great", "fetchedAt": "2026-12-06T09:30:00Z"}]
+  },
+  {
+    "id": "quiz-09",
+    "category": "歴史",
+    "question": "St Giles' Cripplegate 教会に埋葬されており、『失楽園（Paradise Lost）』の著者として知られる17世紀の詩人は誰ですか？",
+    "choices": ["ジェフリー・チョーサー", "ジョン・ミルトン", "ウィリアム・ワーズワース", "ウィリアム・ブレイク"],
+    "answerIndex": 1,
+    "explanation": "晩年をクリップルゲート周辺で暮らしたジョン・ミルトンは1674年に亡くなり、St Giles' Cripplegate の祭壇近くに埋葬されました。",
+    "relatedPlaceId": "st-giles-cripplegate",
+    "sources": [{"name": "City of London 公式", "url": "https://www.cityoflondon.gov.uk/things-to-do/architecture/city-churches-and-religious-buildings", "fetchedAt": "2026-12-06T09:30:00Z"}]
+  },
+  {
+    "id": "quiz-10",
+    "category": "歴史",
+    "question": "Bunhill Fields（バンヒル・フィールズ）に眠っている著名な作家・詩人の組み合わせはどれですか？",
+    "choices": ["チャールズ・ディケンズとシェイクスピア", "ダニエル・デフォーとウィリアム・ブレイク", "ジェイン・オースティンとコナン・ドイル", "サミュエル・ジョンソンとミルトン"],
+    "answerIndex": 1,
+    "explanation": "非国教徒墓地だったバンヒル・フィールズには、『ロビンソン・クルーソー』のダニエル・デフォーと詩人画家ウィリアム・ブレイクらの墓碑があります。",
+    "relatedPlaceId": "bunhill-fields",
+    "sources": [{"name": "City of London 公式", "url": "https://www.cityoflondon.gov.uk/things-to-do/city-gardens/find-a-garden/bunhill-fields-burial-ground", "fetchedAt": "2026-12-06T09:30:00Z"}]
+  },
+  {
+    "id": "quiz-11",
+    "category": "店",
+    "question": "1869年創業で、ヴィクトリア朝の木製ベンチに 'Progressive Working Class Caterer' と刻まれているファリンドン通りの老舗店はどれですか？",
+    "choices": ["St. JOHN", "The Quality Chop House", "Cloth Fair", "Prufrock Coffee"],
+    "answerIndex": 1,
+    "explanation": "The Quality Chop House は労働者向けの食堂として1869年に開業し、当時の登録歴史的建造物（Grade II）の木製ブースが現在も使われています。",
+    "relatedPlaceId": "quality-chop-house",
+    "sources": [{"name": "The Quality Chop House 公式", "url": "https://thequalitychophouse.com/", "fetchedAt": "2026-12-06T09:30:00Z"}]
+  },
+  {
+    "id": "quiz-12",
+    "category": "店",
+    "question": "職場近くの 38½ Cornhill に 2026 年 10 月に開いた「Cloth Cornhill」は、かつて何という老舗店の建物でしたか？",
+    "choices": ["Rule's", "Simpson's Tavern", "Wiltons", "Sweetings"],
+    "answerIndex": 1,
+    "explanation": "1757年創業で2022年に閉店していた老舗チョップハウス Simpson's Tavern の空間を、Cloth のチームが受け継いで再生しました。",
+    "relatedPlaceId": "cloth-cornhill",
+    "sources": [{"name": "Cloth Restaurants 公式", "url": "https://www.clothrestaurants.com/cloth-restaurants-cloth-cornhill-london-reservations", "fetchedAt": "2026-12-06T09:30:00Z"}]
+  },
+  {
+    "id": "quiz-13",
+    "category": "建物",
+    "question": "Guildhall Art Gallery（ギルドホール・アート・ギャラリー）の地下で 1988 年に発見されたローマ時代の遺跡は何ですか？",
+    "choices": ["公衆浴場", "ローマ円形闘技場（アンフィシアター）", "造幣局跡", "水道橋"],
+    "answerIndex": 1,
+    "explanation": "紀元70年頃に造られたロンドン唯一のローマ円形闘技場跡が発見され、ギャラリーの地下展示室で無料公開されています。",
+    "relatedPlaceId": "guildhall-art-gallery",
+    "sources": [{"name": "City of London 公式", "url": "https://www.cityoflondon.gov.uk/things-to-do/attractions-museums-entertainment/guildhall-art-gallery/visit-guildhall-art-gallery", "fetchedAt": "2026-12-06T09:30:00Z"}]
+  },
+  {
+    "id": "quiz-14",
+    "category": "建物",
+    "question": "職場周辺にある 3 つの無料展望施設のうち、事前予約不要で直接エレベーターで上がれる施設はどれですか？",
+    "choices": ["Sky Garden", "Horizon 22", "The Garden at 120", "The Shard 展望台"],
+    "answerIndex": 2,
+    "explanation": "120 Fenchurch Street 15階の The Garden at 120 は事前チケット予約なしで無料入場できます（混雑時は入場待ちあり）。",
+    "relatedPlaceId": "garden-at-120",
+    "sources": [{"name": "Fen Court 公式", "url": "https://fen-court.com/faqs/", "fetchedAt": "2026-12-06T09:30:00Z"}]
+  },
+  {
+    "id": "quiz-15",
+    "category": "歴史",
+    "question": "「レドンホール（Leadenhall）」という名前の元になった中世の屋敷の特徴は何ですか？",
+    "choices": ["鉛（Lead）で葺かれた屋根を持っていたこと", "王室の銀食器保管庫だったこと", "ロンドン橋の北端にあったこと", "皮革職人の組合名だったこと"],
+    "answerIndex": 0,
+    "explanation": "14世紀にこの地に建っていた大邸宅の屋根が高価な鉛板（Leaden roof）で葺かれていたことから「Leaden Hall」と呼ばれました。",
+    "relatedPlaceId": "leadenhall-market",
+    "sources": [{"name": "Leadenhall Market 公式歴史ページ", "url": "https://leadenhallmarket.co.uk/heritage/", "fetchedAt": "2026-12-06T09:30:00Z"}]
+  },
+  {
+    "id": "quiz-16",
+    "category": "路線",
+    "question": "Waterloo & City line（Bank 駅発着）の通常の営業曜日として正しいものはどれですか？",
+    "choices": ["毎日 24 時間", "月〜土曜日のみ", "月〜金曜日のみ（週末・祝日は原則運休）", "金・土曜日のみ"],
+    "answerIndex": 2,
+    "explanation": "Waterloo & City line は通勤専用路線として月〜金曜日の 06:00〜00:30 のみ運行し、日曜および土曜（多くの週末）は運休します。",
+    "relatedPlaceId": "bank-of-england-museum",
+    "sources": [{"name": "TfL 運行情報", "url": "https://tfl.gov.uk/tube-dlr-overground/status", "fetchedAt": "2026-12-06T09:30:00Z"}]
+  },
+  {
+    "id": "quiz-17",
+    "category": "歴史",
+    "question": "1940年のロンドン大空襲で被災し、現在は廃墟のまま緑豊かな庭園になっている職場近くの教会はどれですか？",
+    "choices": ["St Paul's Cathedral", "St Dunstan in the East", "St Giles' Cripplegate", "Temple Church"],
+    "answerIndex": 1,
+    "explanation": "1941年の空襲で身廊を焼失した St Dunstan in the East は、尖塔と外壁を残したまま1970年代に City of London の公開庭園として再生されました。",
+    "relatedPlaceId": "st-dunstan-in-the-east",
+    "sources": [{"name": "City of London 公式", "url": "https://www.cityoflondon.gov.uk/things-to-do/city-gardens/find-a-garden/st-dunstan-in-the-east-church-garden", "fetchedAt": "2026-12-06T09:30:00Z"}]
+  },
+  {
+    "id": "quiz-18",
+    "category": "建物",
+    "question": "Barbican Centre 3階にある「Barbican Conservatory」は、ロンドンで何番目の広さを誇る温室ですか？",
+    "choices": ["1番目", "2番目（キューガーデンに次ぐ広さ）", "5番目", "10番目"],
+    "answerIndex": 1,
+    "explanation": "Kew Gardens の温室に次いでロンドン第2の規模を持ち、約2,000種以上の熱帯植物が育てられています。",
+    "relatedPlaceId": "barbican-conservatory",
+    "sources": [{"name": "Barbican Conservatory 公式", "url": "https://www.barbican.org.uk/whats-on/2026/event/visit-the-conservatory", "fetchedAt": "2026-12-06T09:30:00Z"}]
+  },
+  {
+    "id": "quiz-19",
+    "category": "歴史",
+    "question": "The Charterhouse（ザ・チャーターハウス）が 1348 年に始まった最初のきっかけは何ですか？",
+    "choices": ["ヘンリー8世の狩猟館", "黒死病（ペスト）犠牲者のための墓地", "羊毛商人のギルドホール", "ロンドン大学の旧校舎"],
+    "answerIndex": 1,
+    "explanation": "1348年のペスト流行時にウォルター・マニー卿が埋葬地を購入したことに始まり、1371年に修道院が建てられました。",
+    "relatedPlaceId": "the-charterhouse",
+    "sources": [{"name": "The Charterhouse 公式", "url": "https://thecharterhouse.org/explore-the-charterhouse/", "fetchedAt": "2026-12-06T09:30:00Z"}]
+  },
+  {
+    "id": "quiz-20",
+    "category": "店",
+    "question": "スミスフィールドの St. JOHN レストランが 1994 年に開業する前、その建物は何として使われていましたか？",
+    "choices": ["ベーコン燻製所（Smokehouse）", "時計修理工房", "印刷工場", "銀行の金庫室"],
+    "answerIndex": 0,
+    "explanation": "スミスフィールド肉市場に隣接したジョージア朝時代のベーコン燻製所を改装して、シンプルな英国料理店として誕生しました。",
+    "relatedPlaceId": "st-john-smithfield",
+    "sources": [{"name": "St. JOHN 公式", "url": "https://stjohnrestaurant.com/", "fetchedAt": "2026-12-06T09:30:00Z"}]
+  },
+  {
+    "id": "quiz-21",
+    "category": "建物",
+    "question": "ザ・モニュメント（ロンドン大火記念塔）の高さ 61 メートル（202 フィート）が意味するものは何ですか？",
+    "choices": ["大火で焼失した教会の数", "出火元であるプディング・レーンのパン屋までの正確な距離", "設計者レンの当時の年齢", "大火の鎮火にかかった時間数"],
+    "answerIndex": 1,
+    "explanation": "記念塔は1666年9月2日に火が出たトマス・ファリナーのパン屋跡地からちょうど202フィート（約61m）離れた地点に建てられています。",
+    "relatedPlaceId": "monument-great-fire",
+    "sources": [{"name": "The Monument 公式", "url": "https://www.themonument.org.uk/", "fetchedAt": "2026-12-06T09:30:00Z"}]
+  },
+  {
+    "id": "quiz-22",
+    "category": "歴史",
+    "question": "1381年のワット・タイラーの農民反乱で、指導者ワット・タイラーとリチャード2世が会見し決着がついた場所はどこですか？",
+    "choices": ["レドンホール", "スミスフィールド", "トラファルガー広場", "ウェストミンスター橋"],
+    "answerIndex": 1,
+    "explanation": "1381年6月15日、スミスフィールドで会見中にロンドン市長ウィリアム・ウォルワースがタイラーを斬り、王が群衆を鎮めました。",
+    "relatedPlaceId": "london-museum-smithfield",
+    "sources": [{"name": "City of London 歴史案内", "url": "https://www.cityoflondon.gov.uk/things-to-do/architecture/city-churches-and-religious-buildings/st-bartholomew-the-great", "fetchedAt": "2026-12-06T09:30:00Z"}]
+  },
+  {
+    "id": "quiz-23",
+    "category": "建物",
+    "question": "ロンドン・ミトラエウム（ミトラス神殿跡）が保存されている 12 Walbrook は、かつて何という川沿いに建っていましたか？",
+    "choices": ["フリート川（Fleet）", "ウォルブルック川（Walbrook）", "タイバーン川（Tyburn）", "リー川（Lea）"],
+    "answerIndex": 1,
+    "explanation": "現在は暗渠となっているウォルブルック川（Walbrook）の東岸に、3世紀のローマ人たちが神殿を築いていました。",
+    "relatedPlaceId": "london-mithraeum",
+    "sources": [{"name": "London Mithraeum 公式", "url": "https://www.londonmithraeum.com/", "fetchedAt": "2026-12-06T09:30:00Z"}]
+  },
+  {
+    "id": "quiz-24",
+    "category": "建物",
+    "question": "イングランド銀行博物館（Bank of England Museum）で入場者が実際にガラス越しに持ち上げ体験できる名物展示は何ですか？",
+    "choices": ["ローマ時代の青銅剣", "本物の純金インゴット（金塊）", "17世紀の印刷機", "中世の銀貨袋"],
+    "answerIndex": 1,
+    "explanation": "約13kgある本物の金塊（Gold Bar）に直接触れてその重さを体感できる展示が人気を集めています。",
+    "relatedPlaceId": "bank-of-england-museum",
+    "sources": [{"name": "Bank of England Museum 公式", "url": "https://www.bankofengland.co.uk/museum/plan-your-visit/inside-the-museum", "fetchedAt": "2026-12-06T09:30:00Z"}]
+  },
+  {
+    "id": "quiz-25",
+    "category": "路線",
+    "question": "Farringdon 駅が現在持つロンドン交通上の大きな特徴として正しいものはどれですか？",
+    "choices": ["Thameslink（南北縦貫）と Elizabeth line（東西横断）と地下鉄3線がすべて接続する", "Eurostar の終着駅である", "DLR の始発駅である", "London Overground のみが停車する"],
+    "answerIndex": 0,
+    "explanation": "Farringdon駅は Thameslink、Elizabeth line、Circle/H&C/Metropolitan の各線が交差し、ヒースローやガトウィック・ルートン空港へ直通できるハブ駅です。",
+    "relatedPlaceId": "boots-farringdon-road",
+    "sources": [{"name": "TfL Farringdon 駅案内", "url": "https://tfl.gov.uk/hub/stop/940GZZLUFCN/farringdon-underground-station/", "fetchedAt": "2026-12-06T09:30:00Z"}]
+  },
+  {
+    "id": "quiz-26",
+    "category": "建物",
+    "question": "City 中心部（エリア B）の「22 Bishopsgate」58 階にある無料展望台の名称は何ですか？",
+    "choices": ["The View", "Horizon 22", "Skyline 58", "Cloud Nine"],
+    "answerIndex": 1,
+    "explanation": "2023年にオープンした Horizon 22 は地上約254mの高さにあり、無料で事前予約または当日枠で入場できます。",
+    "relatedPlaceId": "horizon-22",
+    "sources": [{"name": "Horizon 22 公式", "url": "https://horizon22.co.uk/", "fetchedAt": "2026-12-06T09:30:00Z"}]
+  },
+  {
+    "id": "quiz-27",
+    "category": "店",
+    "question": "Waitrose & Partners Barbican 店が日曜日に営業している標準時間帯はどれですか？",
+    "choices": ["7:00-22:00", "8:00-21:00", "11:00-17:00", "日曜定休"],
+    "answerIndex": 2,
+    "explanation": "英国の日曜取引法に基づき、大型店舗である Waitrose Barbican の日曜通常営業は 11:00〜17:00 となっています。",
+    "relatedPlaceId": "waitrose-barbican",
+    "sources": [{"name": "Waitrose 公式店舗ページ", "url": "https://www.waitrose.com/find-a-store/barbican", "fetchedAt": "2026-12-06T09:30:00Z"}]
+  },
+  {
+    "id": "quiz-28",
+    "category": "歴史",
+    "question": "ロイヤル・エクスチェンジ（王立取引所）が 1571 年に創設された際の最初の開所式に出席した国王・女王は誰ですか？",
+    "choices": ["ヘンリー8世", "エリザベス1世", "チャールズ2世", "ヴィクトリア女王"],
+    "answerIndex": 1,
+    "explanation": "1571年1月23日、エリザベス1世がトーマス・グレシャム邸での晩餐後に取引所を訪れ、Royal Exchange の称号を与えました。",
+    "relatedPlaceId": "royal-exchange",
+    "sources": [{"name": "The Royal Exchange 公式", "url": "https://www.theroyalexchange.co.uk/", "fetchedAt": "2026-12-06T09:30:00Z"}]
+  },
+  {
+    "id": "quiz-29",
+    "category": "店",
+    "question": "Old Spitalfields Market で毎週木曜日に特に名物となっている専門マーケットは何ですか？",
+    "choices": ["生鮮魚市場", "アンティーク・ヴィンテージ市", "古書店街市", "園芸・植木市"],
+    "answerIndex": 1,
+    "explanation": "木曜日のオールド・スピタルフィールズ・マーケットは 8:00 からアンティーク市が開かれ、銀器やヴィンテージ品が集まります。",
+    "relatedPlaceId": "old-spitalfields-market",
+    "sources": [{"name": "Old Spitalfields Market 公式", "url": "https://oldspitalfieldsmarket.com/events/antiques-market", "fetchedAt": "2026-12-06T09:30:00Z"}]
+  },
+  {
+    "id": "quiz-30",
+    "category": "建物",
+    "question": "セント・ポール大聖堂で毎日 17:00 頃に行われる聖歌隊の夕べの礼拝（Evensong）の入場料はいくらですか？",
+    "choices": ["£25（観光入場料と同じ）", "£10", "無料", "会員限定"],
+    "answerIndex": 2,
+    "explanation": "礼拝（Evensong）は信仰行事のため誰でも無料で参列でき、世界有数の聖歌隊とパイプオルガンの響きを聴くことができます。",
+    "relatedPlaceId": "st-pauls-cathedral",
+    "sources": [{"name": "St Paul's Cathedral 公式", "url": "https://www.stpauls.co.uk/", "fetchedAt": "2026-12-06T09:30:00Z"}]
+  },
+  {
+    "id": "quiz-31",
+    "category": "建物",
+    "question": "バービカン・エステートにある 3 棟の超高層住宅タワーの名前に使われているのは誰の名前ですか？",
+    "choices": ["ロンドンの歴代市長", "歴史的建築家", "地元の偉人や作家（シェイクスピア、ローダーデール、クロムウェル）", "イギリスの河川"],
+    "answerIndex": 2,
+    "explanation": "Cromwell Tower、Shakespeare Tower、Lauderdale Tower と、いずれもこの地区ゆかりの歴史的人物から名付けられました。",
+    "relatedPlaceId": "barbican-centre",
+    "sources": [{"name": "Barbican Centre 公式", "url": "https://www.barbican.org.uk/our-story/about-us", "fetchedAt": "2026-12-06T09:30:00Z"}]
+  },
+  {
+    "id": "quiz-32",
+    "category": "歴史",
+    "question": "聖バーソロミュー病院（Barts）が英国医療史上で持つ記録として正しいものはどれですか？",
+    "choices": ["世界で最初にペニシリンを発見した病院", "1123年創設以来、同じ場所で診療を続ける英国最古の病院", "王立外科医学院の本部", "ロンドンの最初の救急車基地"],
+    "answerIndex": 1,
+    "explanation": "1123年の創設以来900年以上にわたり同じスミスフィールドの地で医療を続けており、北棟に歴史博物館があります。",
+    "relatedPlaceId": "barts-hospital-museum",
+    "sources": [{"name": "Barts Heritage 公式", "url": "https://www.bartscharity.org.uk/", "fetchedAt": "2026-12-06T09:30:00Z"}]
+  },
+  {
+    "id": "quiz-33",
+    "category": "建物",
+    "question": "セント・ジャイルズ・クリップルゲート教会の名前「Cripplegate」は、かつてその近くに何があったことに由来しますか？",
+    "choices": ["身体が不自由な物乞いが集まったロンドン・ウォールの門", "曲線の川岸（Crepel）", "鐘鋳造所", "地下の牢獄"],
+    "answerIndex": 0,
+    "explanation": "中世に物乞いや足の不自由な人々が門の傍らで施しを受けたこと（またはアングロサクソン語の 'crepel'＝覆われた通路）に由来すると伝わります。",
+    "relatedPlaceId": "st-giles-cripplegate",
+    "sources": [{"name": "City of London 史跡案内", "url": "https://www.cityoflondon.gov.uk/things-to-do/architecture/london-wall", "fetchedAt": "2026-12-06T09:30:00Z"}]
+  },
+  {
+    "id": "quiz-34",
+    "category": "店",
+    "question": "クラーケンウェルの St John's Gate（1504年築）を拠点にしていた団体はどれですか？",
+    "choices": ["東インド会社", "聖ヨハネ騎士団（ホスピタル騎士団）", "テンプル騎士団", "英国王立協会"],
+    "answerIndex": 1,
+    "explanation": "11世紀エルサレムに起源を持つ聖ヨハネ騎士団のイングランド支部正門として建てられ、現在は博物館が併設されています。",
+    "relatedPlaceId": "museum-order-st-john",
+    "sources": [{"name": "Museum of the Order of St John 公式", "url": "https://museumstjohn.org.uk/", "fetchedAt": "2026-12-06T09:30:00Z"}]
+  },
+  {
+    "id": "quiz-35",
+    "category": "歴史",
+    "question": "1940年8月24日、第二次世界大戦のロンドン空襲（ザ・ブリッツ）で最初の爆弾が落ちた通りはどれですか？",
+    "choices": ["Fore Street（バービカン南縁）", "Oxford Street", "Piccadilly", "Whitehall"],
+    "answerIndex": 0,
+    "explanation": "現在のバービカン南側を通る Fore Street の壁面（Roman House前）には、最初に爆弾が落ちた場所を示す記念銘板が掲げられています。",
+    "relatedPlaceId": "barbican-centre",
+    "sources": [{"name": "City of London 史跡案内", "url": "https://www.cityoflondon.gov.uk/things-to-do/architecture/london-wall", "fetchedAt": "2026-12-06T09:30:00Z"}]
+  },
+  {
+    "id": "quiz-36",
+    "category": "店",
+    "question": "Whitecross Street Market が最も賑わうメインの開催時間帯はいつですか？",
+    "choices": ["週末の早朝 6:00〜10:00", "平日のランチタイム 11:00〜15:00頃", "水曜と土曜の夕方のみ", "毎晩のナイトマーケット"],
+    "answerIndex": 1,
+    "explanation": "ホワイトクロス・ストリート・マーケットは主に月〜金曜の昼休み時間帯に多彩な屋台フードが並ぶことで知られています。",
+    "relatedPlaceId": "whitecross-street-market",
+    "sources": [{"name": "Whitecross Street Market 公式案内", "url": "https://www.whitecross-street-market.co.uk/whitecross-street-market/", "fetchedAt": "2026-12-06T09:30:00Z"}]
+  },
+  {
+    "id": "quiz-37",
+    "category": "建物",
+    "question": "Leadenhall Market の特徴的な外観が映画のロケ地として登場した有名な作品シリーズは何ですか？",
+    "choices": ["007 スカイフォール", "ハリー・ポッターと賢者の石（ダイアゴン横丁・漏れ鍋の入口）", "ダ・ヴィンチ・コード", "パディントン2"],
+    "answerIndex": 1,
+    "explanation": "『ハリー・ポッターと賢者の石』でダイアゴン横丁とパブ「漏れ鍋」の外観撮影にレドンホール・マーケットが使われました。",
+    "relatedPlaceId": "leadenhall-market",
+    "sources": [{"name": "Leadenhall Market 公式", "url": "https://leadenhallmarket.co.uk/visit/", "fetchedAt": "2026-12-06T09:30:00Z"}]
+  },
+  {
+    "id": "quiz-38",
+    "category": "路線",
+    "question": "ロンドン地下鉄の「The Drain（排水管）」という愛称で呼ばれる短距離の地下路線はどれですか？",
+    "choices": ["Central line", "Waterloo & City line", "Victoria line", "Bakerloo line"],
+    "answerIndex": 1,
+    "explanation": "Bank と Waterloo の2駅のみをテムズ川地下の深いトンネルで直結する Waterloo & City line の定番の愛称です。",
+    "relatedPlaceId": "royal-exchange",
+    "sources": [{"name": "TfL 歴史案内", "url": "https://tfl.gov.uk/corporate/about-tfl/culture-and-heritage/londons-transport-a-history", "fetchedAt": "2026-12-06T09:30:00Z"}]
+  },
+  {
+    "id": "quiz-39",
+    "category": "歴史",
+    "question": "Farringdon を流れる現在は暗渠となった川の名前は何ですか？",
+    "choices": ["エフィラ川", "フリート川（River Fleet）", "ウェストボーン川", "ワンズ川"],
+    "answerIndex": 1,
+    "explanation": "フリート川は現在の Farringdon Rd から Blackfriars へ流れていた川で、その谷間が現在の線路や道路の低い地形を作っています。",
+    "relatedPlaceId": "boots-farringdon-road",
+    "sources": [{"name": "London Museum 公式", "url": "https://www.londonmuseum.org.uk/smithfield/", "fetchedAt": "2026-12-06T09:30:00Z"}]
+  },
+  {
+    "id": "quiz-40",
+    "category": "店",
+    "question": "Farringdon（61 Charterhouse St）に 2026年10月に開店した新店「PAM」はどのジャンルの料理店ですか？",
+    "choices": ["モダン・ブリティッシュのチョップハウス", "元Kilnシェフによる薪火タイ料理", "シチリア風の魚介トラットリア", "東京スタイルの手打ち蕎麦店"],
+    "answerIndex": 1,
+    "explanation": "Sohoの人気店 Kiln でヘッドシェフを務めた Karla Knowles が開いた、薪火と英国の旬の食材を掛け合わせたタイ料理店です。",
+    "relatedPlaceId": "pam-farringdon",
+    "sources": [{"name": "PAM 公式サイト", "url": "https://www.pamrestaurant.com/", "fetchedAt": "2026-12-06T09:30:00Z"}]
+  },
+  {
+    "id": "quiz-41",
+    "category": "建物",
+    "question": "職場に近い「20 Fenchurch Street（Sky Garden 入居ビル）」はその独特の形状からどんな愛称で呼ばれていますか？",
+    "choices": ["ザ・ガーキン（ピクルス）", "ザ・チーズグレーター（おろし器）", "ザ・ウォーキートーキー（トランシーバー）", "ザ・スカルペル（メス）"],
+    "answerIndex": 2,
+    "explanation": "上層階が広がった形状から「The Walkie-Talkie」と呼ばれています。ちなみに職場一帯の Leadenhall Building が「チーズグレーター」です。",
+    "relatedPlaceId": "sky-garden",
+    "sources": [{"name": "Sky Garden 公式", "url": "https://skygarden.london/", "fetchedAt": "2026-12-06T09:30:00Z"}]
+  },
+  {
+    "id": "quiz-42",
+    "category": "建物",
+    "question": "Leadenhall Building（122 Leadenhall Street）の建物としての有名な愛称はどれですか？",
+    "choices": ["The Cheesegrater（チーズグレーター）", "The Gherkin", "The Shard", "The Can of Ham"],
+    "answerIndex": 0,
+    "explanation": "片側が大きく斜めに切り取られた楔形のファサードから「The Cheesegrater」の愛称で広く親しまれています。",
+    "relatedPlaceId": "leadenhall-market",
+    "sources": [{"name": "City of London 建築案内", "url": "https://www.cityoflondon.gov.uk/things-to-do/architecture", "fetchedAt": "2026-12-06T09:30:00Z"}]
+  },
+  {
+    "id": "quiz-43",
+    "category": "店",
+    "question": "Leather Lane にあるスペシャルティコーヒーの名店 Prufrock Coffee が平日に開店する時刻は何時ですか？",
+    "choices": ["6:30", "7:30", "8:30", "9:00"],
+    "answerIndex": 1,
+    "explanation": "Prufrock Coffee は月〜金曜の朝 7:30 から営業しており、朝の出勤前にも立ち寄ることができます。",
+    "relatedPlaceId": "prufrock-coffee",
+    "sources": [{"name": "Prufrock Coffee 公式", "url": "https://prufrockcoffee.com/", "fetchedAt": "2026-12-06T09:30:00Z"}]
+  },
+  {
+    "id": "quiz-44",
+    "category": "歴史",
+    "question": "ロンドン大火（1666年）で燃えた 87 の教区教会のうち、現在のシティーで50以上を再建した建築家は誰ですか？",
+    "choices": ["インイゴ・ジョーンズ", "サー・クリストファー・レン", "ジョン・ソーン", "ニコラス・ホークスムア"],
+    "answerIndex": 1,
+    "explanation": "セント・ポール大聖堂をはじめとする50以上のシティー教会をサー・クリストファー・レンが設計・再建しました。",
+    "relatedPlaceId": "st-pauls-cathedral",
+    "sources": [{"name": "St Paul's Cathedral 公式", "url": "https://www.stpauls.co.uk/", "fetchedAt": "2026-12-06T09:30:00Z"}]
+  },
+  {
+    "id": "quiz-45",
+    "category": "建物",
+    "question": "Liverpool Street 駅横にある大型イタリアン食品館「Eataly London」の通常平日閉館時間は何時ですか？",
+    "choices": ["19:00", "20:00", "21:30", "23:00（最終入店22:00）"],
+    "answerIndex": 3,
+    "explanation": "月〜金曜は 7:00〜23:00 まで営業しているため、仕事が長引いた日の帰りでも買い物や食事がしやすいお店です。",
+    "relatedPlaceId": "eataly-london",
+    "sources": [{"name": "Eataly London 公式", "url": "https://eataly.co.uk/contact-us/", "fetchedAt": "2026-12-06T09:30:00Z"}]
+  },
+  {
+    "id": "quiz-46",
+    "category": "路線",
+    "question": "2022年に開業した Elizabeth line の正式な由来は誰ですか？",
+    "choices": ["エリザベス1世", "エリザベス2世女王", "ヴィクトリア女王の長女", "作家エリザベス・ギャスケル"],
+    "answerIndex": 1,
+    "explanation": "女王エリザベス2世の在位70周年（プラチナ・ジュビリー）を記念し、2022年5月に旧 Crossrail から Elizabeth line として開業しました。",
+    "relatedPlaceId": "barbican-centre",
+    "sources": [{"name": "TfL Elizabeth line 公式", "url": "https://tfl.gov.uk/modes/elizabeth-line/", "fetchedAt": "2026-12-06T09:30:00Z"}]
+  },
+  {
+    "id": "quiz-47",
+    "category": "建物",
+    "question": "London Museum (Smithfield) の金曜日・土曜日の開館時間は何時まで延長されていますか？",
+    "choices": ["18:00まで", "20:00まで", "21:30まで", "23:00まで"],
+    "answerIndex": 3,
+    "explanation": "日〜木曜は18:00閉館ですが、金・土曜日は深夜23:00まで開館し、仕事終わりや週末夜の訪問にも対応しています。",
+    "relatedPlaceId": "london-museum-smithfield",
+    "sources": [{"name": "London Museum 公式", "url": "https://www.londonmuseum.org.uk/smithfield/", "fetchedAt": "2026-12-06T09:30:00Z"}]
+  },
+  {
+    "id": "quiz-48",
+    "category": "歴史",
+    "question": "The Charterhouse（チャーターハウス）で 1611 年にトーマス・サットンが設立した福祉施設は現在も何として続いていますか？",
+    "choices": ["王立小児病院", "高齢者向けの救貧院（Almshouse：ブラザーズの住まい）", "音楽学校", "図書館"],
+    "answerIndex": 1,
+    "explanation": "サットンが設立した救貧院は400年以上経った今も継続しており、居住者（Brothers）が暮らす慈善施設となっています。",
+    "relatedPlaceId": "the-charterhouse",
+    "sources": [{"name": "The Charterhouse 公式", "url": "https://thecharterhouse.org/", "fetchedAt": "2026-12-06T09:30:00Z"}]
+  },
+  {
+    "id": "quiz-49",
+    "category": "歴史",
+    "question": "スミスフィールド市場の地下を通る現在の鉄道線（Thameslink / 地下鉄）の開通時に市場の地下空間は何に利用されましたか？",
+    "choices": ["冷蔵・保冷倉庫と貨物側線", "戦時中の政府司令部", "水力発電所", "ワインの熟成庫"],
+    "answerIndex": 0,
+    "explanation": "1868年の新市場建設時、地下に直接乗り入れる貨物線から食肉を荷揚げする冷蔵倉庫として設計されました。",
+    "relatedPlaceId": "london-museum-smithfield",
+    "sources": [{"name": "London Museum 公式", "url": "https://www.londonmuseum.org.uk/smithfield/", "fetchedAt": "2026-12-06T09:30:00Z"}]
+  },
+  {
+    "id": "quiz-50",
+    "category": "店",
+    "question": "Daunt Books Cheapside の月〜金曜の開館時間は次のうちどれですか？",
+    "choices": ["8:00-19:30", "10:00-18:00", "9:30-20:00", "11:00-19:00"],
+    "answerIndex": 0,
+    "explanation": "シティーのビジネス客向けに朝8:00から開店し、夜は19:30まで営業しているため通勤前後にも立ち寄れます。",
+    "relatedPlaceId": "daunt-books-cheapside",
+    "sources": [{"name": "Daunt Books 公式", "url": "https://dauntbooks.co.uk/shops/cheapside/", "fetchedAt": "2026-12-06T09:30:00Z"}]
+  },
+  {
+    "id": "quiz-51",
+    "category": "歴史",
+    "question": "イングランド銀行（Bank of England）に古くから付けられている有名な別名（愛称）は何ですか？",
+    "choices": ["スレッドニードル街の貴婦人（The Old Lady of Threadneedle Street）", "シティーの金庫番", "キングス・ヴォールト", "ロイヤル・ミントの姉妹"],
+    "answerIndex": 0,
+    "explanation": "1797年の風刺画に端を発して「The Old Lady of Threadneedle Street」の愛称で知られています。",
+    "relatedPlaceId": "bank-of-england-museum",
+    "sources": [{"name": "Bank of England Museum 公式", "url": "https://www.bankofengland.co.uk/museum", "fetchedAt": "2026-12-06T09:30:00Z"}]
+  },
+  {
+    "id": "quiz-52",
+    "category": "建物",
+    "question": "Barbican Centre の建物構造で「ペデストリアン・デッキ（高架歩道）」が設けられた主な理由は何ですか？",
+    "choices": ["自動車の騒音や通行から歩行者を完全に分離するため", "テムズ川の洪水を防ぐため", "地下に工場を作るため", "電車の架線を隠すため"],
+    "answerIndex": 0,
+    "explanation": "戦後モダニズム都市計画として、1階を車道・駐車場、上層のハイウォークを安全な歩行者専用ネットワークとする立体的構造が採用されました。",
+    "relatedPlaceId": "barbican-centre",
+    "sources": [{"name": "Barbican Centre 公式", "url": "https://www.barbican.org.uk/our-story/about-us", "fetchedAt": "2026-12-06T09:30:00Z"}]
+  },
+  {
+    "id": "quiz-53",
+    "category": "路線",
+    "question": "City of London 中心部にある「Bank 駅」と「Monument 駅」は地下でどのようにつながっていますか？",
+    "choices": ["改札内連絡通路（動く歩道やエスカレーター等）で直結している", "一度地上に出て徒歩10分歩く必要がある", "フェリーで移動する", "別の独立駅で乗り換え不可"],
+    "answerIndex": 0,
+    "explanation": "Bank と Monument は単一の複合地下駅（Bank-Monument station）として地下通路で結ばれており、計6路線を乗り換えられます。",
+    "relatedPlaceId": "monument-great-fire",
+    "sources": [{"name": "TfL Bank-Monument 駅案内", "url": "https://tfl.gov.uk/tube-dlr-overground/status", "fetchedAt": "2026-12-06T09:30:00Z"}]
+  },
+  {
+    "id": "quiz-54",
+    "category": "歴史",
+    "question": "City of London（Square Mile）を管轄する警察組織はどこですか？",
+    "choices": ["Metropolitan Police（ロンドン警視庁）のみ", "City of London Police（シティー警察）", "British Transport Police のみ", "ケンブリッジ警察"],
+    "answerIndex": 1,
+    "explanation": "大ロンドン大部分を管轄する Met Police とは別に、面積約1平方マイルのシティー区域は独自の City of London Police が管轄し、英国の詐欺対策の中心も担っています。",
+    "relatedPlaceId": "guildhall-art-gallery",
+    "sources": [{"name": "City of London Police 公式", "url": "https://www.cityoflondon.police.uk/", "fetchedAt": "2026-12-06T09:30:00Z"}]
+  },
+  {
+    "id": "quiz-55",
+    "category": "店",
+    "question": "2026年10月に Cloth Cornhill が再生オープンする前、旧 Simpson's Tavern が同じ場所で営業を始めていたのはおおよそ何年前ですか？",
+    "choices": ["約50年前（1970年代）", "約100年前（1920年代）", "約270年前（1757年創業）", "約500年前（1520年代）"],
+    "answerIndex": 2,
+    "explanation": "Simpson's Tavern は 1757 年に Cornhill の路地に開いた歴史あるチョップハウスで、その伝統建築が保存されています。",
+    "relatedPlaceId": "cloth-cornhill",
+    "sources": [{"name": "Cloth Restaurants 公式", "url": "https://www.clothrestaurants.com/", "fetchedAt": "2026-12-06T09:30:00Z"}]
+  },
+  {
+    "id": "quiz-56",
+    "category": "建物",
+    "question": "The Royal Exchange の屋上に掲げられている、創設者トーマス・グレシャム家の紋章由来の風見鶏は何の形ですか？",
+    "choices": ["ライオン", "キリギリス（グラスホッパー）", "ドラゴン", "白い鳩"],
+    "answerIndex": 1,
+    "explanation": "グレシャム家の紋章である金色のキリギリス（Golden Grasshopper）が建物頂部の風見鶏として輝いています。",
+    "relatedPlaceId": "royal-exchange",
+    "sources": [{"name": "The Royal Exchange 公式", "url": "https://www.theroyalexchange.co.uk/", "fetchedAt": "2026-12-06T09:30:00Z"}]
+  },
+  {
+    "id": "quiz-57",
+    "category": "歴史",
+    "question": "自宅エリア近くにある「Smithfield（スミスフィールド）」という地名の古い語源は何ですか？",
+    "choices": ["鍛冶屋（Smith）の野原", "平らで滑らかな野原（Smooth Field）", "羊飼いの丘", "王の狩猟林"],
+    "answerIndex": 1,
+    "explanation": "12世紀には 'Smethefeld'（平らな野原＝Smooth Field）と呼ばれ、市場や馬上槍試合、公開広場として使われたことに由来します。",
+    "relatedPlaceId": "st-bartholomew-the-great",
+    "sources": [{"name": "London Museum 公式", "url": "https://www.londonmuseum.org.uk/smithfield/", "fetchedAt": "2026-12-06T09:30:00Z"}]
+  },
+  {
+    "id": "quiz-58",
+    "category": "店",
+    "question": "Exmouth Market（エクスマウス・マーケット）があるロンドンの行政区（Borough）はどれですか？",
+    "choices": ["City of London", "London Borough of Islington", "Westminster", "Camden"],
+    "answerIndex": 1,
+    "explanation": "Farringdon の北側にあたる Clerkenwell / Exmouth Market は Islington 区に属しています。",
+    "relatedPlaceId": "exmouth-market",
+    "sources": [{"name": "Islington Council 公式", "url": "https://www.islington.gov.uk/business/markets", "fetchedAt": "2026-12-06T09:30:00Z"}]
+  },
+  {
+    "id": "quiz-59",
+    "category": "路線",
+    "question": "Barbican 駅から自宅・職場間の通勤やロンドン中心部移動で、Liverpool Street 駅へは Circle ライン等で何駅目ですか？",
+    "choices": ["1駅目（隣駅）", "2駅目（Moorgate の次）", "4駅目", "直通路線はない"],
+    "answerIndex": 1,
+    "explanation": "Barbican → Moorgate → Liverpool Street と2駅（約4分）でアクセスでき、徒歩でも20分前後の距離感です。",
+    "relatedPlaceId": "eataly-london",
+    "sources": [{"name": "TfL 路線図", "url": "https://tfl.gov.uk/maps/track/tube", "fetchedAt": "2026-12-06T09:30:00Z"}]
+  },
+  {
+    "id": "quiz-60",
+    "category": "建物",
+    "question": "セント・ポール大聖堂の回廊やモニュメントのように、シティーの多くの教会が「クリスマス・ボクシングデー・元日」に閉鎖する理由は主に何ですか？",
+    "choices": ["法律で禁止されているため", "職員・管理チームの祝日休園体制（City Gardens 公式規定）", "冬至の修復工事のため", "入場料徴収システム停止のため"],
+    "answerIndex": 1,
+    "explanation": "Postman's Park、Bunhill Fields、St Dunstan in the East などの City of London 管理庭園は、クリスマス・ボクシングデー・元日の3日間が公式休園日となっています。",
+    "relatedPlaceId": "postmans-park",
+    "sources": [{"name": "City of London 公式公園案内", "url": "https://www.cityoflondon.gov.uk/things-to-do/city-gardens/find-a-garden/postmans-park", "fetchedAt": "2026-12-06T09:30:00Z"}]
+  },
+  {
+    "id": "quiz-61",
+    "category": "建物",
+    "question": "Leadenhall Market の現在の公共通路（アーケード）の歩行可能な時間帯として正しいものはどれですか？",
+    "choices": ["平日 9:00-18:00 のみ", "毎日 8:00-20:00", "24時間365日（店舗時間は各店による）", "週末は完全閉鎖"],
+    "answerIndex": 2,
+    "explanation": "Leadenhall Market の公共通路自体は24時間開放されており、夜間の静かなアーケードやクリスマス照明も散策できます。",
+    "relatedPlaceId": "leadenhall-market",
+    "sources": [{"name": "Leadenhall Market 公式", "url": "https://leadenhallmarket.co.uk/visit/", "fetchedAt": "2026-12-06T09:30:00Z"}]
+  },
+  {
+    "id": "quiz-62",
+    "category": "歴史",
+    "question": "ローマ時代のロンディニウム（Londinium）と現代の City of London の境界がほぼ重なっているのはなぜですか？",
+    "choices": ["中世以降もローマ時代の城壁（London Wall）と市門が都市の法域・境界として受け継がれたため", "ビクトリア朝に作り直されたため", "大戦後に区画整理されたため", "地下鉄の環状線に沿ったため"],
+    "answerIndex": 0,
+    "explanation": "AD 200年頃に築かれたロンドン・ウォールがおよそ1,500年以上にわたり市の境界を定め、現在の Square Mile の輪郭と一致しています。",
+    "relatedPlaceId": "st-giles-cripplegate",
+    "sources": [{"name": "City of London London Wall 案内", "url": "https://www.cityoflondon.gov.uk/things-to-do/architecture/london-wall", "fetchedAt": "2026-12-06T09:30:00Z"}]
+  },
+  {
+    "id": "quiz-63",
+    "category": "店",
+    "question": "Bank of England Museum（イングランド銀行博物館）が毎月1回だけ夜 20:00 まで特別延長開館するのはいつですか？",
+    "choices": ["第1月曜日", "第2金曜日", "第3木曜日", "最終日曜日"],
+    "answerIndex": 2,
+    "explanation": "通常は平日 10:00-17:00 ですが、毎月第3木曜日は 20:00 まで延長開館しており仕事帰りに立ち寄れます。",
+    "relatedPlaceId": "bank-of-england-museum",
+    "sources": [{"name": "Bank of England Museum 公式", "url": "https://www.bankofengland.co.uk/museum/plan-your-visit/inside-the-museum", "fetchedAt": "2026-12-06T09:30:00Z"}]
+  },
+  {
+    "id": "quiz-64",
+    "category": "建物",
+    "question": "自宅から歩ける距離にある Barbican Centre が一般向けに正式開館したのは西暦何年ですか？",
+    "choices": ["1958年", "1971年", "1982年（3月3日）", "1995年"],
+    "answerIndex": 2,
+    "explanation": "エリザベス2世女王が出席して 1982 年 3 月 3 日に正式開館し、ロンドン交響楽団（LSO）やロイヤル・シェイクスピア・カンパニーの拠点となりました。",
+    "relatedPlaceId": "barbican-centre",
+    "sources": [{"name": "Barbican Centre 公式歴史ページ", "url": "https://www.barbican.org.uk/our-story/about-us", "fetchedAt": "2026-12-06T09:30:00Z"}]
+  }
+]

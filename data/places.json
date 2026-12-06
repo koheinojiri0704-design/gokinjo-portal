@@ -1,0 +1,1371 @@
+[
+  {
+    "id": "waitrose-barbican",
+    "name": "Waitrose & Partners Barbican",
+    "nameEn": "Waitrose & Partners Barbican",
+    "category": "食料品・日用品",
+    "area": "home",
+    "description": "自宅エリアの暮らしの定番スーパーマーケット。生鮮食品や日用品、デリの品ぞろえが良く、平日の仕事帰りや週末の買い出しに重宝します。",
+    "walkTimes": [
+      {
+        "anchor": "home",
+        "minutes": 5,
+        "distanceBand": "under500m"
+      },
+      {
+        "anchor": "office",
+        "minutes": 22,
+        "distanceBand": "under2km"
+      }
+    ],
+    "openingHours": "月〜金 7:00-22:00 / 土 8:00-21:00 / 日 11:00-17:00",
+    "addressNote": "Cherry Tree Walk Centre, Whitecross St, London EC1Y 8NX（Barbican駅近く）",
+    "officialUrl": "https://www.waitrose.com/find-a-store/barbican",
+    "lat": 51.5223,
+    "lng": -0.0937,
+    "isStaple": true,
+    "sources": [
+      {
+        "name": "Waitrose & Partners 公式店舗ページ",
+        "url": "https://www.waitrose.com/find-a-store/barbican",
+        "fetchedAt": "2026-12-06T09:30:00Z"
+      }
+    ],
+    "updatedAt": "2026-12-06T09:30:00Z"
+  },
+  {
+    "id": "baroque-hair-nails",
+    "name": "Baroque Hair and Nails",
+    "nameEn": "BAROQUE Hair & Nails London",
+    "category": "美容",
+    "area": "home",
+    "description": "日本語対応で定評のあるヘア＆ネイルサロン。Farringdon 駅から Elizabeth line で Bond Street 駅下車徒歩約 5 分と通いやすく、予約制で営業しています。",
+    "walkTimes": [
+      {
+        "anchor": "home",
+        "minutes": 44,
+        "distanceBand": "over2km"
+      },
+      {
+        "anchor": "office",
+        "minutes": 58,
+        "distanceBand": "over2km"
+      }
+    ],
+    "openingHours": "火〜土 10:00-21:00 / 日 10:00-20:00",
+    "closedDays": "月曜定休",
+    "addressNote": "4 Pollen St, Mayfair, London W1S 1ND（FarringdonからElizabeth lineで約12分）",
+    "officialUrl": "https://www.baroque-hn.com/salons/baroque-hairandnails-london-mayfair/",
+    "lat": 51.5125,
+    "lng": -0.1419,
+    "isStaple": true,
+    "sources": [
+      {
+        "name": "BAROQUE Hair & Nails 公式サイト",
+        "url": "https://www.baroque-hn.com/salons/baroque-hairandnails-london-mayfair/",
+        "fetchedAt": "2026-12-06T09:30:00Z"
+      }
+    ],
+    "updatedAt": "2026-12-06T09:30:00Z"
+  },
+  {
+    "id": "barbican-centre",
+    "name": "Barbican Centre",
+    "nameEn": "Barbican Centre",
+    "category": "文化施設",
+    "area": "home",
+    "description": "コンサートホール、シアター、映画館、アートギャラリーを備えた欧州最大級の複合文化施設。湖畔テラスやロビーは日常の散歩や休憩にも親しまれています。",
+    "walkTimes": [
+      {
+        "anchor": "home",
+        "minutes": 5,
+        "distanceBand": "under500m"
+      },
+      {
+        "anchor": "office",
+        "minutes": 21,
+        "distanceBand": "under2km"
+      }
+    ],
+    "openingHours": "月〜金 8:00-23:00 / 土・日 9:00-23:00",
+    "addressNote": "Silk St, Barbican, London EC2Y 8DS（Barbican駅徒歩約3分）",
+    "officialUrl": "https://www.barbican.org.uk/",
+    "lat": 51.52,
+    "lng": -0.0938,
+    "isStaple": true,
+    "sources": [
+      {
+        "name": "Barbican Centre 公式サイト",
+        "url": "https://www.barbican.org.uk/your-visit/general-info/opening-hours",
+        "fetchedAt": "2026-12-06T09:30:00Z"
+      }
+    ],
+    "updatedAt": "2026-12-06T09:30:00Z"
+  },
+  {
+    "id": "london-museum-smithfield",
+    "name": "London Museum (Smithfield)",
+    "nameEn": "London Museum Smithfield",
+    "category": "文化施設",
+    "area": "home",
+    "description": "2026年11月28日にスミスフィールドの歴史的マーケット跡へ移転開館したロンドン博物館。常設展示は無料（事前時間枠予約推奨）で、金・土曜は23時まで開館しています。",
+    "walkTimes": [
+      {
+        "anchor": "home",
+        "minutes": 6,
+        "distanceBand": "under1km"
+      },
+      {
+        "anchor": "office",
+        "minutes": 23,
+        "distanceBand": "under2km"
+      }
+    ],
+    "openingHours": "日〜木 10:00-18:00 / 金・土 10:00-23:00",
+    "addressNote": "West Smithfield, London EC1A 9AG（Farringdon / Barbican駅近く）",
+    "officialUrl": "https://www.londonmuseum.org.uk/smithfield/",
+    "lat": 51.5186,
+    "lng": -0.1021,
+    "isStaple": true,
+    "sources": [
+      {
+        "name": "London Museum 公式サイト",
+        "url": "https://www.londonmuseum.org.uk/smithfield/",
+        "fetchedAt": "2026-12-06T09:30:00Z"
+      }
+    ],
+    "updatedAt": "2026-12-06T09:30:00Z"
+  },
+  {
+    "id": "barbican-conservatory",
+    "name": "バービカン・コンサバトリー",
+    "nameEn": "Barbican Conservatory",
+    "category": "公園・水辺",
+    "area": "home",
+    "description": "バービカン・センター最上階に広がるロンドン有数の温室庭園。コンクリート建築の中に熱帯植物や池の鯉が共生し、公開日には無料で入場できます。",
+    "walkTimes": [
+      {
+        "anchor": "home",
+        "minutes": 6,
+        "distanceBand": "under500m"
+      },
+      {
+        "anchor": "office",
+        "minutes": 18,
+        "distanceBand": "under2km"
+      }
+    ],
+    "openingHours": "公開日のみ（公式サイトの予約枠を確認）12:00-17:00",
+    "addressNote": "Level 3, Barbican Centre, Silk St, London EC2Y 8DS",
+    "officialUrl": "https://www.barbican.org.uk/whats-on/2026/event/visit-the-conservatory",
+    "lat": 51.5204,
+    "lng": -0.0933,
+    "sources": [
+      {
+        "name": "Barbican Centre 公式サイト",
+        "url": "https://www.barbican.org.uk/whats-on/2026/event/visit-the-conservatory",
+        "fetchedAt": "2026-12-06T09:30:00Z"
+      }
+    ],
+    "updatedAt": "2026-12-06T09:30:00Z"
+  },
+  {
+    "id": "the-charterhouse",
+    "name": "ザ・チャーターハウス",
+    "nameEn": "The Charterhouse",
+    "category": "文化施設",
+    "area": "home",
+    "description": "1348年の黒死病墓地に始まり、修道院や救貧院として約700年の歴史を継ぐ史跡。博物館展示と礼拝堂は無料で、ガイド付きツアーも実施されています。",
+    "walkTimes": [
+      {
+        "anchor": "home",
+        "minutes": 2,
+        "distanceBand": "under500m"
+      },
+      {
+        "anchor": "office",
+        "minutes": 24,
+        "distanceBand": "under2km"
+      }
+    ],
+    "openingHours": "火〜土 10:30-16:30",
+    "closedDays": "日・月曜休",
+    "addressNote": "Charterhouse Square, London EC1M 6AN",
+    "officialUrl": "https://thecharterhouse.org/visit-us/",
+    "lat": 51.521,
+    "lng": -0.0996,
+    "sources": [
+      {
+        "name": "The Charterhouse 公式サイト",
+        "url": "https://thecharterhouse.org/visit-us/",
+        "fetchedAt": "2026-12-06T09:30:00Z"
+      }
+    ],
+    "updatedAt": "2026-12-06T09:30:00Z"
+  },
+  {
+    "id": "st-bartholomew-the-great",
+    "name": "聖バーソロミュー・ザ・グレート教会",
+    "nameEn": "St Bartholomew the Great",
+    "category": "文化施設",
+    "area": "home",
+    "description": "1123年創建のノルマン様式が残るロンドン最古級の教区教会。静謐な回廊と石造りの空間があり、スミスフィールドの門構えをくぐると別世界が広がります。",
+    "walkTimes": [
+      {
+        "anchor": "home",
+        "minutes": 6,
+        "distanceBand": "under500m"
+      },
+      {
+        "anchor": "office",
+        "minutes": 21,
+        "distanceBand": "under2km"
+      }
+    ],
+    "openingHours": "月〜日 9:00-16:00（冬季、夏期は17:00まで）",
+    "addressNote": "West Smithfield, London EC1A 9DS",
+    "officialUrl": "https://www.cityoflondon.gov.uk/things-to-do/architecture/city-churches-and-religious-buildings/st-bartholomew-the-great",
+    "lat": 51.5189,
+    "lng": -0.0998,
+    "sources": [
+      {
+        "name": "City of London 観光案内",
+        "url": "https://www.cityoflondon.gov.uk/things-to-do/architecture/city-churches-and-religious-buildings/st-bartholomew-the-great",
+        "fetchedAt": "2026-12-06T09:30:00Z"
+      }
+    ],
+    "updatedAt": "2026-12-06T09:30:00Z"
+  },
+  {
+    "id": "postmans-park",
+    "name": "ポストマンズ・パーク",
+    "nameEn": "Postman's Park",
+    "category": "公園・水辺",
+    "area": "home",
+    "description": "人命救助で命を落とした市民を讃えるワッツ記念碑（陶板のギャラリー）がある静かな公園。旧中央郵便局に近く、朝の散歩コースの立ち寄りに適しています。",
+    "walkTimes": [
+      {
+        "anchor": "home",
+        "minutes": 7,
+        "distanceBand": "under1km"
+      },
+      {
+        "anchor": "office",
+        "minutes": 17,
+        "distanceBand": "under2km"
+      }
+    ],
+    "openingHours": "月〜日 8:00-19:00（または日没まで）",
+    "addressNote": "King Edward St, London EC1A 7BT",
+    "officialUrl": "https://www.cityoflondon.gov.uk/things-to-do/city-gardens/find-a-garden/postmans-park",
+    "lat": 51.5168,
+    "lng": -0.0977,
+    "sources": [
+      {
+        "name": "City of London 公式公園ページ",
+        "url": "https://www.cityoflondon.gov.uk/things-to-do/city-gardens/find-a-garden/postmans-park",
+        "fetchedAt": "2026-12-06T09:30:00Z"
+      }
+    ],
+    "updatedAt": "2026-12-06T09:30:00Z"
+  },
+  {
+    "id": "museum-order-st-john",
+    "name": "聖ヨハネ騎士団博物館",
+    "nameEn": "Museum of the Order of St John",
+    "category": "文化施設",
+    "area": "home",
+    "description": "900年以上の歴史を持つ聖ヨハネ騎士団と救急医療活動の歩みを紹介する博物館。16世紀の門構え St John's Gate と中世の地下聖堂を見学できます。",
+    "walkTimes": [
+      {
+        "anchor": "home",
+        "minutes": 7,
+        "distanceBand": "under1km"
+      },
+      {
+        "anchor": "office",
+        "minutes": 26,
+        "distanceBand": "over2km"
+      }
+    ],
+    "openingHours": "水〜土 10:00-17:00",
+    "closedDays": "日〜火曜休",
+    "addressNote": "St John's Gate, 26 St John's Ln, London EC1M 4DA",
+    "officialUrl": "https://museumstjohn.org.uk/",
+    "lat": 51.5222,
+    "lng": -0.1023,
+    "sources": [
+      {
+        "name": "Museum of the Order of St John 公式サイト",
+        "url": "https://museumstjohn.org.uk/",
+        "fetchedAt": "2026-12-06T09:30:00Z"
+      }
+    ],
+    "updatedAt": "2026-12-06T09:30:00Z"
+  },
+  {
+    "id": "st-giles-cripplegate",
+    "name": "セント・ジャイルズ・クリップルゲート教会",
+    "nameEn": "St Giles' Cripplegate",
+    "category": "文化施設",
+    "area": "home",
+    "description": "バービカンの池のほとりに立つ中世由来の教会。戦災後に修復され、詩人ジョン・ミルトンの埋葬地としても知られるほか、室内楽の会場にもなっています。",
+    "walkTimes": [
+      {
+        "anchor": "home",
+        "minutes": 5,
+        "distanceBand": "under500m"
+      },
+      {
+        "anchor": "office",
+        "minutes": 19,
+        "distanceBand": "under2km"
+      }
+    ],
+    "openingHours": "月〜金 10:00-16:00（礼拝・催事により変動）",
+    "addressNote": "Fore St, Barbican, London EC2Y 8DA",
+    "officialUrl": "https://www.cityoflondon.gov.uk/things-to-do/architecture/city-churches-and-religious-buildings",
+    "lat": 51.5191,
+    "lng": -0.094,
+    "sources": [
+      {
+        "name": "City of London 公式史跡情報",
+        "url": "https://www.cityoflondon.gov.uk/things-to-do/architecture/city-churches-and-religious-buildings",
+        "fetchedAt": "2026-12-06T09:30:00Z"
+      }
+    ],
+    "updatedAt": "2026-12-06T09:30:00Z"
+  },
+  {
+    "id": "st-john-smithfield",
+    "name": "St. JOHN Smithfield",
+    "nameEn": "St. JOHN Restaurant",
+    "category": "レストラン",
+    "area": "home",
+    "description": "元燻製所を改装したモダン・ブリティッシュの代表的な一軒。バーエリアでは気軽に小皿料理や焼きたてのパン、ワインを楽しめます。",
+    "walkTimes": [
+      {
+        "anchor": "home",
+        "minutes": 4,
+        "distanceBand": "under500m"
+      },
+      {
+        "anchor": "office",
+        "minutes": 25,
+        "distanceBand": "over2km"
+      }
+    ],
+    "openingHours": "月〜土 12:00-15:00, 18:00-22:30 / 日 12:00-16:00（バー）",
+    "closedDays": "日曜ディナー休",
+    "addressNote": "26 St John St, Smithfield, London EC1M 4AY",
+    "officialUrl": "https://stjohnrestaurant.com/restaurants/smithfield/",
+    "lat": 51.5205,
+    "lng": -0.1014,
+    "sources": [
+      {
+        "name": "St. JOHN 公式サイト",
+        "url": "https://stjohnrestaurant.com/restaurants/smithfield/",
+        "fetchedAt": "2026-12-06T09:30:00Z"
+      }
+    ],
+    "updatedAt": "2026-12-06T09:30:00Z"
+  },
+  {
+    "id": "cloth-fair",
+    "name": "Cloth Fair",
+    "nameEn": "Cloth Fair Restaurant",
+    "category": "レストラン",
+    "area": "home",
+    "description": "スミスフィールドの古い街並みに寄り添う英国料理店兼ワインバー。季節の食材を生かしたランチやディナーが地元で親しまれています。",
+    "walkTimes": [
+      {
+        "anchor": "home",
+        "minutes": 3,
+        "distanceBand": "under500m"
+      },
+      {
+        "anchor": "office",
+        "minutes": 20,
+        "distanceBand": "under2km"
+      }
+    ],
+    "openingHours": "月〜金 11:45-23:00",
+    "closedDays": "土・日・祝休",
+    "addressNote": "44 Cloth Fair, London EC1A 7JQ",
+    "officialUrl": "https://www.clothrestaurants.com/cloth-restaurants-cloth-fair-london-reservations",
+    "lat": 51.5193,
+    "lng": -0.0989,
+    "sources": [
+      {
+        "name": "Cloth Restaurants 公式サイト",
+        "url": "https://www.clothrestaurants.com/cloth-restaurants-cloth-fair-london-reservations",
+        "fetchedAt": "2026-12-06T09:30:00Z"
+      }
+    ],
+    "updatedAt": "2026-12-06T09:30:00Z"
+  },
+  {
+    "id": "pam-farringdon",
+    "name": "PAM (People Around Me)",
+    "nameEn": "PAM Farringdon",
+    "category": "レストラン",
+    "area": "home",
+    "description": "2026年10月にファリンドンに開店した薪火のタイ料理レストラン。英国の旬の食材とタイのスパイスを合わせた一皿やナチュラルワインを味わえます。",
+    "walkTimes": [
+      {
+        "anchor": "home",
+        "minutes": 7,
+        "distanceBand": "under1km"
+      },
+      {
+        "anchor": "office",
+        "minutes": 26,
+        "distanceBand": "over2km"
+      }
+    ],
+    "openingHours": "火〜金 12:00-15:00, 17:00-21:45 / 土 12:00-16:00, 17:00-21:45 / 日 12:00-16:00",
+    "closedDays": "月曜休",
+    "addressNote": "61 Charterhouse St, Farringdon, London EC1M 6HA",
+    "officialUrl": "https://www.pamrestaurant.com/",
+    "lat": 51.5204,
+    "lng": -0.1038,
+    "sources": [
+      {
+        "name": "PAM 公式サイト",
+        "url": "https://www.pamrestaurant.com/",
+        "fetchedAt": "2026-12-06T09:30:00Z"
+      }
+    ],
+    "updatedAt": "2026-12-06T09:30:00Z"
+  },
+  {
+    "id": "quality-chop-house",
+    "name": "The Quality Chop House",
+    "nameEn": "The Quality Chop House",
+    "category": "レストラン",
+    "area": "home",
+    "description": "1869年創業のヴィクトリア朝木製ブースが残るチョップハウス。名物のコンフィポテトや英国産肉料理に加え、隣にデリカテッセンも併設されています。",
+    "walkTimes": [
+      {
+        "anchor": "home",
+        "minutes": 12,
+        "distanceBand": "under1km"
+      },
+      {
+        "anchor": "office",
+        "minutes": 34,
+        "distanceBand": "over2km"
+      }
+    ],
+    "openingHours": "月 18:00-21:45 / 火〜金 12:00-14:15, 18:00-21:45 / 土 12:00-14:30, 18:00-21:45 / 日 12:00-15:30",
+    "addressNote": "88-94 Farringdon Rd, London EC1R 3EA",
+    "officialUrl": "https://thequalitychophouse.com/",
+    "lat": 51.5249,
+    "lng": -0.107,
+    "sources": [
+      {
+        "name": "The Quality Chop House 公式サイト",
+        "url": "https://thequalitychophouse.com/",
+        "fetchedAt": "2026-12-06T09:30:00Z"
+      }
+    ],
+    "updatedAt": "2026-12-06T09:30:00Z"
+  },
+  {
+    "id": "luca-clerkenwell",
+    "name": "LUCA",
+    "nameEn": "LUCA Clerkenwell",
+    "category": "レストラン",
+    "area": "home",
+    "description": "英国の旬の食材をイタリア料理の技法で仕立てるクラーケンウェルの人気店。記念日のディナーや、気軽なバーカウンターでのパスタランチにも向いています。",
+    "walkTimes": [
+      {
+        "anchor": "home",
+        "minutes": 5,
+        "distanceBand": "under500m"
+      },
+      {
+        "anchor": "office",
+        "minutes": 29,
+        "distanceBand": "over2km"
+      }
+    ],
+    "openingHours": "月〜金 12:00-14:00, 17:30-22:00 / 土 12:00-22:00",
+    "closedDays": "日曜休",
+    "addressNote": "88 St John St, Clerkenwell, London EC1M 4EH",
+    "officialUrl": "https://luca.restaurant/",
+    "lat": 51.5227,
+    "lng": -0.1017,
+    "sources": [
+      {
+        "name": "LUCA 公式サイト",
+        "url": "https://luca.restaurant/",
+        "fetchedAt": "2026-12-06T09:30:00Z"
+      }
+    ],
+    "updatedAt": "2026-12-06T09:30:00Z"
+  },
+  {
+    "id": "prufrock-coffee",
+    "name": "Prufrock Coffee",
+    "nameEn": "Prufrock Coffee",
+    "category": "カフェ",
+    "area": "home",
+    "description": "レザー・レーンのスペシャルティコーヒー先駆店。丁寧なハンドドリップやエスプレッソに加え、朝食から軽食まで安定したメニューが揃います。",
+    "walkTimes": [
+      {
+        "anchor": "home",
+        "minutes": 12,
+        "distanceBand": "under1km"
+      },
+      {
+        "anchor": "office",
+        "minutes": 31,
+        "distanceBand": "over2km"
+      }
+    ],
+    "openingHours": "月〜金 7:30-16:30 / 土 8:00-17:00 / 日 9:00-17:00",
+    "addressNote": "23-25 Leather Ln, London EC1N 7TE",
+    "officialUrl": "https://prufrockcoffee.com/",
+    "lat": 51.5205,
+    "lng": -0.1092,
+    "sources": [
+      {
+        "name": "Prufrock Coffee 公式サイト",
+        "url": "https://prufrockcoffee.com/",
+        "fetchedAt": "2026-12-06T09:30:00Z"
+      }
+    ],
+    "updatedAt": "2026-12-06T09:30:00Z"
+  },
+  {
+    "id": "watchhouse-fetter-lane",
+    "name": "WatchHouse Fetter Lane",
+    "nameEn": "WatchHouse Fetter Lane",
+    "category": "カフェ",
+    "area": "home",
+    "description": "ロンドン発のスペシャルティコーヒーロースター。朝早くから開いており、落ち着いた店内でシングルオリジンのコーヒーを味わえます。",
+    "walkTimes": [
+      {
+        "anchor": "home",
+        "minutes": 15,
+        "distanceBand": "under2km"
+      },
+      {
+        "anchor": "office",
+        "minutes": 29,
+        "distanceBand": "over2km"
+      }
+    ],
+    "openingHours": "月〜木 7:30-17:00 / 金 7:30-16:00",
+    "closedDays": "土・日休",
+    "addressNote": "92 Fetter Ln, London EC4A 1EQ",
+    "officialUrl": "https://watchhouse.com/",
+    "lat": 51.5162,
+    "lng": -0.1088,
+    "sources": [
+      {
+        "name": "WatchHouse 公式サイト",
+        "url": "https://watchhouse.com/",
+        "fetchedAt": "2026-12-06T09:30:00Z"
+      }
+    ],
+    "updatedAt": "2026-12-06T09:30:00Z"
+  },
+  {
+    "id": "whitecross-street-market",
+    "name": "ホワイトクロス・ストリート・マーケット",
+    "nameEn": "Whitecross Street Market",
+    "category": "食料品・日用品",
+    "area": "home",
+    "description": "平日昼に屋台が並ぶ歴史あるストリートマーケット。各国料理のテイクアウトや焼き菓子が豊富で、天気の良い平日の散歩がてら立ち寄れます。",
+    "walkTimes": [
+      {
+        "anchor": "home",
+        "minutes": 7,
+        "distanceBand": "under1km"
+      },
+      {
+        "anchor": "office",
+        "minutes": 20,
+        "distanceBand": "under2km"
+      }
+    ],
+    "openingHours": "月〜金 11:00-15:00",
+    "closedDays": "土・日休",
+    "addressNote": "Whitecross St, London EC1Y 8JL",
+    "officialUrl": "https://www.whitecross-street-market.co.uk/whitecross-street-market/",
+    "lat": 51.5236,
+    "lng": -0.0928,
+    "sources": [
+      {
+        "name": "Whitecross Street Market 公式案内",
+        "url": "https://www.whitecross-street-market.co.uk/whitecross-street-market/",
+        "fetchedAt": "2026-12-06T09:30:00Z"
+      }
+    ],
+    "updatedAt": "2026-12-06T09:30:00Z"
+  },
+  {
+    "id": "bunhill-fields",
+    "name": "バンヒル・フィールズ庭園",
+    "nameEn": "Bunhill Fields Burial Ground",
+    "category": "公園・水辺",
+    "area": "home",
+    "description": "ウィリアム・ブレイクやダニエル・デフォーらが眠る歴史的な緑地。大きな並木道にベンチが並び、季節の木漏れ日を感じながら歩けます。",
+    "walkTimes": [
+      {
+        "anchor": "home",
+        "minutes": 11,
+        "distanceBand": "under1km"
+      },
+      {
+        "anchor": "office",
+        "minutes": 18,
+        "distanceBand": "under2km"
+      }
+    ],
+    "openingHours": "月〜金 8:00-19:00（日没まで）/ 土・日・祝 9:30-19:00（日没まで）",
+    "addressNote": "38 City Rd, London EC1Y 2BG",
+    "officialUrl": "https://www.cityoflondon.gov.uk/things-to-do/city-gardens/find-a-garden/bunhill-fields-burial-ground",
+    "lat": 51.5237,
+    "lng": -0.0886,
+    "sources": [
+      {
+        "name": "City of London 公式公園ページ",
+        "url": "https://www.cityoflondon.gov.uk/things-to-do/city-gardens/find-a-garden/bunhill-fields-burial-ground",
+        "fetchedAt": "2026-12-06T09:30:00Z"
+      }
+    ],
+    "updatedAt": "2026-12-06T09:30:00Z"
+  },
+  {
+    "id": "boots-farringdon-road",
+    "name": "Boots Farringdon Road（薬局）",
+    "nameEn": "Boots London Farringdon Road",
+    "category": "医療・薬局",
+    "area": "home",
+    "description": "ファリンドン駅近くの薬局・日用品店。処方箋窓口に加え、市販薬やスキンケア、衛生用品の急な調達に役立ちます。",
+    "walkTimes": [
+      {
+        "anchor": "home",
+        "minutes": 8,
+        "distanceBand": "under1km"
+      },
+      {
+        "anchor": "office",
+        "minutes": 28,
+        "distanceBand": "over2km"
+      }
+    ],
+    "openingHours": "月〜金 7:30-19:30 / 土 10:00-17:00",
+    "closedDays": "日曜休",
+    "addressNote": "25-27 Farringdon Rd, London EC1M 3HA",
+    "officialUrl": "https://www.boots.com/stores/1111-london-farringdon-road-ec1m-3ha",
+    "lat": 51.521,
+    "lng": -0.1055,
+    "sources": [
+      {
+        "name": "Boots 公式店舗ページ",
+        "url": "https://www.boots.com/stores/1111-london-farringdon-road-ec1m-3ha",
+        "fetchedAt": "2026-12-06T09:30:00Z"
+      }
+    ],
+    "updatedAt": "2026-12-06T09:30:00Z"
+  },
+  {
+    "id": "daunt-books-cheapside",
+    "name": "Daunt Books Cheapside",
+    "nameEn": "Daunt Books Cheapside",
+    "category": "書店・雑貨",
+    "area": "home",
+    "description": "シティーとセント・ポールに近い独立系書店。旅やロンドンの街歩き本、ギフトにも良い文芸書やトートバッグの品ぞろえが魅力です。",
+    "walkTimes": [
+      {
+        "anchor": "home",
+        "minutes": 13,
+        "distanceBand": "under2km"
+      },
+      {
+        "anchor": "office",
+        "minutes": 12,
+        "distanceBand": "under1km"
+      }
+    ],
+    "openingHours": "月〜金 8:00-19:30 / 土 10:00-18:00 / 日 11:00-18:00",
+    "addressNote": "61 Cheapside, London EC2V 6AX",
+    "officialUrl": "https://dauntbooks.co.uk/shops/cheapside/",
+    "lat": 51.5137,
+    "lng": -0.0937,
+    "sources": [
+      {
+        "name": "Daunt Books 公式サイト",
+        "url": "https://dauntbooks.co.uk/shops/cheapside/",
+        "fetchedAt": "2026-12-06T09:30:00Z"
+      }
+    ],
+    "updatedAt": "2026-12-06T09:30:00Z"
+  },
+  {
+    "id": "barbican-shop",
+    "name": "Barbican Shop",
+    "nameEn": "Barbican Shop",
+    "category": "書店・雑貨",
+    "area": "home",
+    "description": "バービカン・センター1階のショップ。建築やデザイン、美術関連の書籍や展覧会グッズ、気の利いた文具や贈り物が揃います。",
+    "walkTimes": [
+      {
+        "anchor": "home",
+        "minutes": 4,
+        "distanceBand": "under500m"
+      },
+      {
+        "anchor": "office",
+        "minutes": 16,
+        "distanceBand": "under2km"
+      }
+    ],
+    "openingHours": "月〜金 11:00-19:00 / 土 10:00-20:00 / 日 10:00-19:00",
+    "addressNote": "Level G, Barbican Centre, Silk St, London EC2Y 8DS",
+    "officialUrl": "https://www.barbican.org.uk/your-visit/during-your-visit/shops",
+    "lat": 51.5198,
+    "lng": -0.0942,
+    "sources": [
+      {
+        "name": "Barbican Shop 公式ページ",
+        "url": "https://www.barbican.org.uk/your-visit/during-your-visit/shops",
+        "fetchedAt": "2026-12-06T09:30:00Z"
+      }
+    ],
+    "updatedAt": "2026-12-06T09:30:00Z"
+  },
+  {
+    "id": "leadenhall-market",
+    "name": "レドンホール・マーケット",
+    "nameEn": "Leadenhall Market",
+    "category": "食料品・日用品",
+    "area": "office",
+    "description": "1881年築の美しい屋根付きアーケード。職場のすぐそばにあり、平日のランチ、コーヒースタンド、季節の催事やイルミネーションの中心地です。",
+    "walkTimes": [
+      {
+        "anchor": "home",
+        "minutes": 21,
+        "distanceBand": "under2km"
+      },
+      {
+        "anchor": "office",
+        "minutes": 2,
+        "distanceBand": "under500m"
+      }
+    ],
+    "openingHours": "月〜日 24時間（公共通路・店舗は平日日中中心）",
+    "addressNote": "Gracechurch St, London EC3V 1LT",
+    "officialUrl": "https://leadenhallmarket.co.uk/visit/",
+    "lat": 51.5128,
+    "lng": -0.0835,
+    "crowdTip": "12:15〜13:15は混雑しやすいため11:45前か13:45以降が快適です",
+    "takeaway": true,
+    "afterWorkNote": "パブやワインバーのテラスが賑わう時間帯。季節の装飾見学にも最適。",
+    "sources": [
+      {
+        "name": "Leadenhall Market 公式サイト",
+        "url": "https://leadenhallmarket.co.uk/visit/",
+        "fetchedAt": "2026-12-06T09:30:00Z"
+      }
+    ],
+    "updatedAt": "2026-12-06T09:30:00Z"
+  },
+  {
+    "id": "rosslyn-coffee-royal-exchange",
+    "name": "Rosslyn Coffee（Royal Exchange / Lime St）",
+    "nameEn": "Rosslyn Coffee",
+    "category": "カフェ",
+    "area": "office",
+    "description": "シティーで働く人々に愛される独立系コーヒースタンド。回転が速く丁寧な一杯を提供し、朝の一杯や昼休みのリフレッシュにぴったりです。",
+    "walkTimes": [
+      {
+        "anchor": "home",
+        "minutes": 21,
+        "distanceBand": "under2km"
+      },
+      {
+        "anchor": "office",
+        "minutes": 2,
+        "distanceBand": "under500m"
+      }
+    ],
+    "openingHours": "月〜金 6:30-17:00",
+    "closedDays": "土・日休",
+    "addressNote": "15-18 Lime St（Leadenhall Market隣）/ Royal Exchange",
+    "officialUrl": "https://www.rosslyncoffee.com/",
+    "lat": 51.5126,
+    "lng": -0.083,
+    "crowdTip": "朝の8:30〜9:15は列ができますが回転は速いです",
+    "takeaway": true,
+    "sources": [
+      {
+        "name": "Rosslyn Coffee 公式サイト",
+        "url": "https://www.rosslyncoffee.com/",
+        "fetchedAt": "2026-12-06T09:30:00Z"
+      }
+    ],
+    "updatedAt": "2026-12-06T09:30:00Z"
+  },
+  {
+    "id": "cloth-cornhill",
+    "name": "Cloth Cornhill",
+    "nameEn": "Cloth Cornhill",
+    "category": "レストラン",
+    "area": "office",
+    "description": "2026年10月に旧Simpson's Tavern跡を再生して開店した英国料理店とパブ。1階のパブは予約不要、2階ダイニングは平日の会食やランチに適しています。",
+    "walkTimes": [
+      {
+        "anchor": "home",
+        "minutes": 19,
+        "distanceBand": "under2km"
+      },
+      {
+        "anchor": "office",
+        "minutes": 4,
+        "distanceBand": "under500m"
+      }
+    ],
+    "openingHours": "月〜金 11:00-23:30（レストラン 11:45-15:00, 17:45-21:45）",
+    "closedDays": "土・日・祝休",
+    "addressNote": "38½ Cornhill, London EC3V 9DR（Bank駅近く）",
+    "officialUrl": "https://www.clothrestaurants.com/cloth-restaurants-cloth-cornhill-london-reservations",
+    "lat": 51.513,
+    "lng": -0.0858,
+    "crowdTip": "平日の13:30以降はランチ席に比較的余裕が出ます",
+    "takeaway": false,
+    "afterWorkNote": "1階パブで軽く一杯飲んでから徒歩で帰宅するルートにも寄りやすい。",
+    "sources": [
+      {
+        "name": "Cloth Restaurants 公式サイト",
+        "url": "https://www.clothrestaurants.com/cloth-restaurants-cloth-cornhill-london-reservations",
+        "fetchedAt": "2026-12-06T09:30:00Z"
+      }
+    ],
+    "updatedAt": "2026-12-06T09:30:00Z"
+  },
+  {
+    "id": "sky-garden",
+    "name": "Sky Garden",
+    "nameEn": "Sky Garden (20 Fenchurch St)",
+    "category": "公園・水辺",
+    "area": "office",
+    "description": "20フェンチャーチ・ストリート最上階の無料展望庭園。事前予約（無料）で入場でき、テムズ川とロンドン中心部のパノラマを一望できます。",
+    "walkTimes": [
+      {
+        "anchor": "home",
+        "minutes": 23,
+        "distanceBand": "under2km"
+      },
+      {
+        "anchor": "office",
+        "minutes": 5,
+        "distanceBand": "under500m"
+      }
+    ],
+    "openingHours": "月〜金 10:00-18:00 / 土・日 11:00-21:00（バー夜間営業あり）",
+    "addressNote": "1 Sky Garden Walk, London EC3M 8AF",
+    "officialUrl": "https://skygarden.london/",
+    "lat": 51.5112,
+    "lng": -0.0837,
+    "afterWorkNote": "夕暮れから夜景に変わる時間帯のバー利用は仕事帰りの気分転換に最適。",
+    "sources": [
+      {
+        "name": "Sky Garden 公式サイト",
+        "url": "https://skygarden.london/booking/",
+        "fetchedAt": "2026-12-06T09:30:00Z"
+      }
+    ],
+    "updatedAt": "2026-12-06T09:30:00Z"
+  },
+  {
+    "id": "horizon-22",
+    "name": "Horizon 22",
+    "nameEn": "Horizon 22",
+    "category": "文化施設",
+    "area": "office",
+    "description": "22 Bishopsgate 58階に位置する欧州有数の高層無料展望台。当日ウォークイン枠と事前予約枠があり、入館には写真付き身分証が必要です。",
+    "walkTimes": [
+      {
+        "anchor": "home",
+        "minutes": 20,
+        "distanceBand": "under2km"
+      },
+      {
+        "anchor": "office",
+        "minutes": 1,
+        "distanceBand": "under500m"
+      }
+    ],
+    "openingHours": "月〜金 10:00-18:00 / 土 10:00-17:00 / 日 10:00-16:00",
+    "addressNote": "22 Bishopsgate, London EC2N 4BQ",
+    "officialUrl": "https://horizon22.co.uk/",
+    "lat": 51.5145,
+    "lng": -0.0825,
+    "crowdTip": "平日の午前中や15時台の予約が比較的取りやすいです",
+    "sources": [
+      {
+        "name": "Horizon 22 公式サイト",
+        "url": "https://horizon22.co.uk/",
+        "fetchedAt": "2026-12-06T09:30:00Z"
+      }
+    ],
+    "updatedAt": "2026-12-06T09:30:00Z"
+  },
+  {
+    "id": "garden-at-120",
+    "name": "The Garden at 120",
+    "nameEn": "The Garden at 120",
+    "category": "公園・水辺",
+    "area": "office",
+    "description": "120フェンチャーチ・ストリート15階の予約不要・無料の屋上庭園。藤棚と水盤があり、昼休みに外の空気を吸いたいとき気軽に上がれます。",
+    "walkTimes": [
+      {
+        "anchor": "home",
+        "minutes": 23,
+        "distanceBand": "under2km"
+      },
+      {
+        "anchor": "office",
+        "minutes": 3,
+        "distanceBand": "under500m"
+      }
+    ],
+    "openingHours": "月〜金 10:00-18:30 / 土・日 10:00-17:00（季節により変動）",
+    "closedDays": "銀行休業日休",
+    "addressNote": "120 Fenchurch St, London EC3M 5BA",
+    "officialUrl": "https://fen-court.com/garden-at-120/",
+    "lat": 51.5125,
+    "lng": -0.081,
+    "crowdTip": "予約不要のため昼時は入場待ち列ができることがあります。14時以降が空いています",
+    "takeaway": true,
+    "sources": [
+      {
+        "name": "Fen Court 公式サイト",
+        "url": "https://fen-court.com/garden-at-120/",
+        "fetchedAt": "2026-12-06T09:30:00Z"
+      }
+    ],
+    "updatedAt": "2026-12-06T09:30:00Z"
+  },
+  {
+    "id": "bank-of-england-museum",
+    "name": "イングランド銀行博物館",
+    "nameEn": "Bank of England Museum",
+    "category": "文化施設",
+    "area": "office",
+    "description": "中央銀行内の入場無料ミュージアム。本物の金塊に触れられるコーナーや紙幣デザインの歴史など、昼休み30分でも充実して見学できます。",
+    "walkTimes": [
+      {
+        "anchor": "home",
+        "minutes": 16,
+        "distanceBand": "under2km"
+      },
+      {
+        "anchor": "office",
+        "minutes": 6,
+        "distanceBand": "under1km"
+      }
+    ],
+    "openingHours": "月〜金 10:00-17:00（毎月第3木曜は20:00まで延長）",
+    "closedDays": "土・日・祝休",
+    "addressNote": "Bartholomew Ln, London EC2R 8AH",
+    "officialUrl": "https://www.bankofengland.co.uk/museum",
+    "lat": 51.5142,
+    "lng": -0.0882,
+    "crowdTip": "毎月第3木曜の夜間開館は仕事帰りにゆっくり見られます",
+    "afterWorkNote": "第3木曜日は20:00まで開館。",
+    "sources": [
+      {
+        "name": "Bank of England Museum 公式サイト",
+        "url": "https://www.bankofengland.co.uk/museum/plan-your-visit",
+        "fetchedAt": "2026-12-06T09:30:00Z"
+      }
+    ],
+    "updatedAt": "2026-12-06T09:30:00Z"
+  },
+  {
+    "id": "guildhall-art-gallery",
+    "name": "ギルドホール・アート・ギャラリー＆ローマ円形闘技場",
+    "nameEn": "Guildhall Art Gallery & London's Roman Amphitheatre",
+    "category": "文化施設",
+    "area": "office",
+    "description": "シティー自治体の美術館と、地下に発掘された紀元70年頃のローマ円形闘技場跡。無料で入場でき、仕事場から自宅への帰り道にもちょうど良い立地です。",
+    "walkTimes": [
+      {
+        "anchor": "home",
+        "minutes": 11,
+        "distanceBand": "under1km"
+      },
+      {
+        "anchor": "office",
+        "minutes": 10,
+        "distanceBand": "under1km"
+      }
+    ],
+    "openingHours": "月〜日 10:00-17:00（最終入館 16:45）",
+    "addressNote": "Guildhall Yard, London EC2V 5AE",
+    "officialUrl": "https://www.cityoflondon.gov.uk/things-to-do/attractions-museums-entertainment/guildhall-art-gallery/visit-guildhall-art-gallery",
+    "lat": 51.5155,
+    "lng": -0.0918,
+    "afterWorkNote": "16:30頃までなら帰り道にローマ遺構を見学可能。",
+    "sources": [
+      {
+        "name": "City of London 公式博物館ページ",
+        "url": "https://www.cityoflondon.gov.uk/things-to-do/attractions-museums-entertainment/guildhall-art-gallery/visit-guildhall-art-gallery",
+        "fetchedAt": "2026-12-06T09:30:00Z"
+      }
+    ],
+    "updatedAt": "2026-12-06T09:30:00Z"
+  },
+  {
+    "id": "st-dunstan-in-the-east",
+    "name": "セント・ダンスタン・イン・ザ・イースト庭園",
+    "nameEn": "St Dunstan in the East Church Garden",
+    "category": "公園・水辺",
+    "area": "office",
+    "description": "第二次大戦の空襲で屋根を失った教会廃墟に緑が生い茂る幻想的な庭園。昼休みに静かに読書をしたりサンドイッチを食べたりするのに向いています。",
+    "walkTimes": [
+      {
+        "anchor": "home",
+        "minutes": 26,
+        "distanceBand": "over2km"
+      },
+      {
+        "anchor": "office",
+        "minutes": 7,
+        "distanceBand": "under1km"
+      }
+    ],
+    "openingHours": "月〜日 8:00-19:00（または日没まで）",
+    "addressNote": "St Dunstan's Hill, London EC3R 5DD",
+    "officialUrl": "https://www.cityoflondon.gov.uk/things-to-do/city-gardens/find-a-garden/st-dunstan-in-the-east-church-garden",
+    "lat": 51.5096,
+    "lng": -0.0825,
+    "crowdTip": "晴れた日の12:30前後は混み合うため、少し早めの時間が落ち着きます",
+    "takeaway": true,
+    "sources": [
+      {
+        "name": "City of London 公式公園ページ",
+        "url": "https://www.cityoflondon.gov.uk/things-to-do/city-gardens/find-a-garden/st-dunstan-in-the-east-church-garden",
+        "fetchedAt": "2026-12-06T09:30:00Z"
+      }
+    ],
+    "updatedAt": "2026-12-06T09:30:00Z"
+  },
+  {
+    "id": "eataly-london",
+    "name": "Eataly London",
+    "nameEn": "Eataly London",
+    "category": "食料品・日用品",
+    "area": "office",
+    "description": "リバプール・ストリート駅前の大型イタリアン・フードホール。生パスタやチーズ、総菜の持ち帰りが充実しており、仕事帰りの夕食調達に重宝します。",
+    "walkTimes": [
+      {
+        "anchor": "home",
+        "minutes": 19,
+        "distanceBand": "under2km"
+      },
+      {
+        "anchor": "office",
+        "minutes": 8,
+        "distanceBand": "under1km"
+      }
+    ],
+    "openingHours": "月〜金 7:00-23:00 / 土 9:00-23:00 / 日 9:00-22:00",
+    "addressNote": "135 Bishopsgate, London EC2M 3YD",
+    "officialUrl": "https://eataly.co.uk/foodhall/",
+    "lat": 51.5186,
+    "lng": -0.0808,
+    "crowdTip": "18時〜19時の市場フロアは仕事帰りで活気があります",
+    "takeaway": true,
+    "afterWorkNote": "生パスタとソースを買って帰宅すると夕食準備が楽になります。",
+    "sources": [
+      {
+        "name": "Eataly London 公式サイト",
+        "url": "https://eataly.co.uk/contact-us/",
+        "fetchedAt": "2026-12-06T09:30:00Z"
+      }
+    ],
+    "updatedAt": "2026-12-06T09:30:00Z"
+  },
+  {
+    "id": "royal-exchange",
+    "name": "ロイヤル・エクスチェンジ",
+    "nameEn": "The Royal Exchange",
+    "category": "その他",
+    "area": "office",
+    "description": "1571年創設の王立取引所を継ぐ優美な建築。中庭のカフェやブティック、クリスマス期のツリー装飾など、シティーの季節感を感じられる場所です。",
+    "walkTimes": [
+      {
+        "anchor": "home",
+        "minutes": 17,
+        "distanceBand": "under2km"
+      },
+      {
+        "anchor": "office",
+        "minutes": 5,
+        "distanceBand": "under500m"
+      }
+    ],
+    "openingHours": "月〜金 7:30-22:00 / 土 11:00-23:00",
+    "closedDays": "日曜休",
+    "addressNote": "Royal Exchange, London EC3V 3LR（Bank駅直結）",
+    "officialUrl": "https://www.theroyalexchange.co.uk/",
+    "lat": 51.5136,
+    "lng": -0.0875,
+    "afterWorkNote": "1階のワインバーやカフェは待ち合わせにも使いやすい場所です。",
+    "sources": [
+      {
+        "name": "The Royal Exchange 公式サイト",
+        "url": "https://www.theroyalexchange.co.uk/",
+        "fetchedAt": "2026-12-06T09:30:00Z"
+      }
+    ],
+    "updatedAt": "2026-12-06T09:30:00Z"
+  },
+  {
+    "id": "old-spitalfields-market",
+    "name": "オールド・スピタルフィールズ・マーケット",
+    "nameEn": "Old Spitalfields Market",
+    "category": "食料品・日用品",
+    "area": "office",
+    "description": "屋根付きの大空間にフードキッチン、雑貨、木曜アンティーク市が並ぶマーケット。平日のランチから週末の買い物まで幅広く使えます。",
+    "walkTimes": [
+      {
+        "anchor": "home",
+        "minutes": 24,
+        "distanceBand": "under2km"
+      },
+      {
+        "anchor": "office",
+        "minutes": 13,
+        "distanceBand": "under2km"
+      }
+    ],
+    "openingHours": "月〜水・金 10:00-20:00 / 木 8:00-18:00 / 土 10:00-18:00 / 日 10:00-17:00",
+    "addressNote": "16 Horner Square, Spitalfields, London E1 6EW",
+    "officialUrl": "https://oldspitalfieldsmarket.com/visitor-information",
+    "lat": 51.5197,
+    "lng": -0.0754,
+    "crowdTip": "木曜はアンティーク市で賑わいます。ランチは12時前がスムーズです",
+    "takeaway": true,
+    "sources": [
+      {
+        "name": "Old Spitalfields Market 公式サイト",
+        "url": "https://oldspitalfieldsmarket.com/visitor-information",
+        "fetchedAt": "2026-12-06T09:30:00Z"
+      }
+    ],
+    "updatedAt": "2026-12-06T09:30:00Z"
+  },
+  {
+    "id": "london-mithraeum",
+    "name": "ロンドン・ミトラエウム（ミトラス神殿跡）",
+    "nameEn": "London Mithraeum Bloomberg SPACE",
+    "category": "文化施設",
+    "area": "office",
+    "description": "ローマ時代のミトラス神殿遺跡を地下で光と音とともに体験できる無料施設。シティーの歴史を知るうえで外せないスポットです。",
+    "walkTimes": [
+      {
+        "anchor": "home",
+        "minutes": 16,
+        "distanceBand": "under2km"
+      },
+      {
+        "anchor": "office",
+        "minutes": 9,
+        "distanceBand": "under1km"
+      }
+    ],
+    "openingHours": "火〜土 10:00-18:00 / 日 12:00-17:00（第1木曜 20:00まで）",
+    "closedDays": "月曜休",
+    "addressNote": "12 Walbrook, London EC4N 8AA",
+    "officialUrl": "https://www.londonmithraeum.com/",
+    "lat": 51.5126,
+    "lng": -0.0909,
+    "crowdTip": "事前無料予約で待ち時間なく入れます",
+    "afterWorkNote": "毎月第1木曜日は20:00まで開館。",
+    "sources": [
+      {
+        "name": "London Mithraeum 公式サイト",
+        "url": "https://www.londonmithraeum.com/",
+        "fetchedAt": "2026-12-06T09:30:00Z"
+      }
+    ],
+    "updatedAt": "2026-12-06T09:30:00Z"
+  },
+  {
+    "id": "exmouth-market",
+    "name": "エクスマウス・マーケット",
+    "nameEn": "Exmouth Market",
+    "category": "レストラン",
+    "area": "home",
+    "description": "クラーケンウェルにある歩行者天国の通り。個人経営のカフェ、ベーカリー、レストランが軒を連ね、週末のブランチ散歩にも人気のエリアです。",
+    "walkTimes": [
+      {
+        "anchor": "home",
+        "minutes": 15,
+        "distanceBand": "under2km"
+      },
+      {
+        "anchor": "office",
+        "minutes": 36,
+        "distanceBand": "over2km"
+      }
+    ],
+    "openingHours": "各店舗により異なる（昼〜22:30頃まで賑わう）",
+    "addressNote": "Exmouth Market, Clerkenwell, London EC1R 4QL",
+    "officialUrl": "https://www.islington.gov.uk/business/markets",
+    "lat": 51.5259,
+    "lng": -0.1092,
+    "sources": [
+      {
+        "name": "Islington Council マーケット案内",
+        "url": "https://www.islington.gov.uk/business/markets",
+        "fetchedAt": "2026-12-06T09:30:00Z"
+      }
+    ],
+    "updatedAt": "2026-12-06T09:30:00Z"
+  },
+  {
+    "id": "st-pauls-cathedral",
+    "name": "セント・ポール大聖堂",
+    "nameEn": "St Paul's Cathedral",
+    "category": "文化施設",
+    "area": "office",
+    "description": "クリストファー・レン設計のランドマーク。自宅と職場の徒歩ルート途中に立ち寄りやすく、夕刻のEvensong（聖歌隊礼拝・無料）も心に染みます。",
+    "walkTimes": [
+      {
+        "anchor": "home",
+        "minutes": 13,
+        "distanceBand": "under2km"
+      },
+      {
+        "anchor": "office",
+        "minutes": 17,
+        "distanceBand": "under2km"
+      }
+    ],
+    "openingHours": "月〜土 8:30-16:00（水曜は10:00〜／Evensongは毎日17:00）",
+    "addressNote": "St. Paul's Churchyard, London EC4M 8AD",
+    "officialUrl": "https://www.stpauls.co.uk/",
+    "lat": 51.5138,
+    "lng": -0.0984,
+    "afterWorkNote": "17:00のEvensongは無料で聴けるため、仕事帰りの一息に最適。",
+    "sources": [
+      {
+        "name": "St Paul's Cathedral 公式サイト",
+        "url": "https://www.stpauls.co.uk/",
+        "fetchedAt": "2026-12-06T09:30:00Z"
+      }
+    ],
+    "updatedAt": "2026-12-06T09:30:00Z"
+  },
+  {
+    "id": "monument-great-fire",
+    "name": "ロンドン大火記念塔（ザ・モニュメント）",
+    "nameEn": "The Monument to the Great Fire of London",
+    "category": "文化施設",
+    "area": "office",
+    "description": "1666年のロンドン大火から復興を記念する高さ61mの石柱。311段の螺旋階段を登るとシティーの街並みを見渡せます。",
+    "walkTimes": [
+      {
+        "anchor": "home",
+        "minutes": 23,
+        "distanceBand": "under2km"
+      },
+      {
+        "anchor": "office",
+        "minutes": 7,
+        "distanceBand": "under1km"
+      }
+    ],
+    "openingHours": "毎日 9:30-13:00, 14:00-18:00（最終入場17:30）",
+    "addressNote": "Fish St Hill, London EC3R 8AH",
+    "officialUrl": "https://www.themonument.org.uk/",
+    "lat": 51.5101,
+    "lng": -0.0859,
+    "sources": [
+      {
+        "name": "The Monument 公式サイト",
+        "url": "https://www.themonument.org.uk/",
+        "fetchedAt": "2026-12-06T09:30:00Z"
+      }
+    ],
+    "updatedAt": "2026-12-06T09:30:00Z"
+  },
+  {
+    "id": "barts-hospital-museum",
+    "name": "聖バーソロミュー病院博物館",
+    "nameEn": "St Bartholomew's Hospital Museum",
+    "category": "医療・薬局",
+    "area": "home",
+    "description": "1123年創立の英国最古の現役病院内にある歴史博物館。ホガースの壁画や900年の医療史を展示し、スミスフィールドの散歩と合わせて訪ねられます。",
+    "walkTimes": [
+      {
+        "anchor": "home",
+        "minutes": 7,
+        "distanceBand": "under1km"
+      },
+      {
+        "anchor": "office",
+        "minutes": 20,
+        "distanceBand": "under2km"
+      }
+    ],
+    "openingHours": "火〜金 10:00-16:00",
+    "closedDays": "土〜月曜休",
+    "addressNote": "North Wing, St Bartholomew's Hospital, West Smithfield, EC1A 7BE",
+    "officialUrl": "https://www.bartscharity.org.uk/",
+    "lat": 51.5176,
+    "lng": -0.1003,
+    "sources": [
+      {
+        "name": "Barts Heritage / Charity 公式案内",
+        "url": "https://www.bartscharity.org.uk/",
+        "fetchedAt": "2026-12-06T09:30:00Z"
+      }
+    ],
+    "updatedAt": "2026-12-06T09:30:00Z"
+  },
+  {
+    "id": "marks-spencer-moorgate",
+    "name": "M&S Simply Food Moorgate",
+    "nameEn": "M&S Simply Food Moorgate",
+    "category": "食料品・日用品",
+    "area": "office",
+    "description": "ムーアゲート駅至近の食品スーパー。平日のランチ用サラダやサンドイッチ、帰宅前のちょっとした総菜やデザートの買い物に便利です。",
+    "walkTimes": [
+      {
+        "anchor": "home",
+        "minutes": 11,
+        "distanceBand": "under1km"
+      },
+      {
+        "anchor": "office",
+        "minutes": 10,
+        "distanceBand": "under1km"
+      }
+    ],
+    "openingHours": "月〜金 7:00-21:00 / 土 8:30-19:00 / 日 11:00-17:00",
+    "addressNote": "115-119 Moorgate, London EC2M 6UR",
+    "officialUrl": "https://www.marksandspencer.com/stores/finsbury-pavement-2529",
+    "lat": 51.518,
+    "lng": -0.0886,
+    "takeaway": true,
+    "afterWorkNote": "職場から自宅方面へ歩いて帰る途中に寄りやすいロケーションです。",
+    "sources": [
+      {
+        "name": "Marks & Spencer 公式店舗ページ",
+        "url": "https://www.marksandspencer.com/stores/finsbury-pavement-2529",
+        "fetchedAt": "2026-12-06T09:30:00Z"
+      }
+    ],
+    "updatedAt": "2026-12-06T09:30:00Z"
+  }
+]

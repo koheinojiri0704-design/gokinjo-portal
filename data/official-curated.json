@@ -1,0 +1,396 @@
+{
+  "policeAlerts": [
+    {
+      "id": "colp-festive-theft-2026-12",
+      "kind": "safety",
+      "severity": "medium",
+      "title": "歳末期のSquare Mileでのスリ・スマホひったくり警戒（City of London Police）",
+      "body": "クリスマス買い物客の増加に伴い、City of London Policeはバッグの盗難、スマートフォンのひったくり、万引きへの警戒巡回とサイクルチームによる取締りを強化しています。駅出入口や人通りの多い通りでの歩きスマホを控え、自転車には堅牢なDロックを使用してください。",
+      "validFrom": "2026-12-04T08:00:00Z",
+      "validUntil": "2027-01-05T23:59:59Z",
+      "sources": [
+        {
+          "name": "City of London Police 公式発表",
+          "url": "https://www.cityoflondon.police.uk/news/city-of-london/news/2026/december/city-cops-crackdown-on-shoplifting-christmas-crooks/",
+          "fetchedAt": "2026-12-06T09:30:00Z"
+        }
+      ],
+      "updatedAt": "2026-12-06T09:30:00Z"
+    },
+    {
+      "id": "colp-report-fraud-xmas-2026",
+      "kind": "safety",
+      "severity": "medium",
+      "title": "クリスマス商戦期のオンライン買い物詐欺に注意（Report Fraud / City of London Police）",
+      "body": "昨季のクリスマス期に14,000件超・1,830万ポンド相当のオンライン買い物詐欺が報告されています。初めて利用する通販サイトはURLや決済保護を確認し、不審な連絡は reportfraud.police.uk（0300 123 2040）へ通報してください。",
+      "validFrom": "2026-11-23T09:00:00Z",
+      "validUntil": "2026-12-31T23:59:59Z",
+      "sources": [
+        {
+          "name": "City of London Police / Report Fraud 公式発表",
+          "url": "https://www.cityoflondon.police.uk/news/city-of-london/news/2026/november/have-a-fraud-free-xmas-report-fraud-warns-as-criminals-stole-18.3-million-through-online-shopping-fraud-last-festive-season/",
+          "fetchedAt": "2026-12-06T09:30:00Z"
+        }
+      ],
+      "updatedAt": "2026-12-06T09:30:00Z"
+    }
+  ],
+  "areaCEvents": [
+    {
+      "id": "c-musical-paddington",
+      "title": "Paddington The Musical（パディントン・ザ・ミュージカル）",
+      "titleEn": "Paddington The Musical",
+      "venue": "Savoy Theatre (West End)",
+      "area": "london",
+      "category": "ミュージカル",
+      "description": "ウェストエンド新作ミュージカル。マーマレードサンドを携えたパディントンの世界を描いた人気作です。",
+      "startsAt": "2026-12-06T14:30:00Z",
+      "endsAt": "2027-03-31T22:00:00Z",
+      "ticketNote": "要チケット（£37.15〜、公式窓口で要確認）",
+      "stationNote": "Embankment / Charing Cross駅 徒歩約5分（FarringdonからBlackfriars経由等）",
+      "officialUrl": "https://www.thesavoytheatre.com/shows/paddington-the-musical",
+      "lat": 51.5101,
+      "lng": -0.1204,
+      "sources": [
+        {
+          "name": "Savoy Theatre 公式公演ページ",
+          "url": "https://www.thesavoytheatre.com/shows/paddington-the-musical",
+          "fetchedAt": "2026-12-06T09:30:00Z"
+        }
+      ],
+      "updatedAt": "2026-12-06T09:30:00Z"
+    },
+    {
+      "id": "c-musical-totoro",
+      "title": "舞台『となりのトトロ』（My Neighbour Totoro）千秋楽月間",
+      "titleEn": "My Neighbour Totoro",
+      "venue": "Gillian Lynne Theatre",
+      "area": "london",
+      "category": "ミュージカル",
+      "description": "RSCと久石譲によるオリヴィエ賞6部門受賞作のロンドン最終月（2027年1月3日まで上演予定）。",
+      "startsAt": "2026-12-06T14:00:00Z",
+      "endsAt": "2027-01-03T21:30:00Z",
+      "ticketNote": "要チケット（残席・公演日程は公式サイトで確認）",
+      "stationNote": "Holborn駅 徒歩約5分（FarringdonからCentral line乗り換え等）",
+      "officialUrl": "https://lwtheatres.co.uk/whats-on/my-neighbour-totoro/",
+      "lat": 51.5155,
+      "lng": -0.1228,
+      "sources": [
+        {
+          "name": "LW Theatres 公式公演ページ",
+          "url": "https://lwtheatres.co.uk/whats-on/my-neighbour-totoro/",
+          "fetchedAt": "2026-12-06T09:30:00Z"
+        }
+      ],
+      "updatedAt": "2026-12-06T09:30:00Z"
+    },
+    {
+      "id": "c-musical-hadestown",
+      "title": "Hadestown（ヘイディズタウン）",
+      "titleEn": "Hadestown",
+      "venue": "Lyric Theatre (Shaftesbury Avenue)",
+      "area": "london",
+      "category": "ミュージカル",
+      "description": "アナイス・ミッチェルの楽曲で綴るトニー賞・グラミー賞受賞ミュージカル。ジャズとフォークが響くウェストエンド公演。",
+      "startsAt": "2026-12-08T19:30:00Z",
+      "endsAt": "2027-04-30T22:00:00Z",
+      "ticketNote": "要チケット（£28〜）",
+      "stationNote": "Tottenham Court Road駅（Elizabeth line）徒歩約7分 / Piccadilly Circus駅 徒歩約3分",
+      "officialUrl": "https://uk.hadestown.com/",
+      "lat": 51.5112,
+      "lng": -0.1337,
+      "sources": [
+        {
+          "name": "Hadestown 英国公式サイト",
+          "url": "https://uk.hadestown.com/",
+          "fetchedAt": "2026-12-06T09:30:00Z"
+        }
+      ],
+      "updatedAt": "2026-12-06T09:30:00Z"
+    },
+    {
+      "id": "c-musical-choir-of-man",
+      "title": "The Choir of Man（新会場 The Arts at Marble Arch 開幕）",
+      "titleEn": "The Choir of Man",
+      "venue": "The Arts at Marble Arch",
+      "area": "london",
+      "category": "ミュージカル",
+      "description": "パブを舞台に9人のシンガー＆パフォーマーが歌い奏でる人気ミュージカル。12月10日から新会場で開幕。",
+      "startsAt": "2026-12-10T19:30:00Z",
+      "endsAt": "2027-03-07T22:00:00Z",
+      "ticketNote": "要チケット（£31〜）",
+      "stationNote": "Marble Arch / Bond Street駅（Elizabeth line利用可）",
+      "officialUrl": "https://officiallondontheatre.com/",
+      "lat": 51.5136,
+      "lng": -0.1586,
+      "sources": [
+        {
+          "name": "The West End Shows 公演日程",
+          "url": "https://www.thewestendshows.co.uk/opening-soon/",
+          "fetchedAt": "2026-12-06T09:30:00Z"
+        }
+      ],
+      "updatedAt": "2026-12-06T09:30:00Z"
+    },
+    {
+      "id": "c-musical-dirty-dancing",
+      "title": "【先取り新作】Dirty Dancing（2027年1月開幕予定）",
+      "titleEn": "Dirty Dancing",
+      "venue": "Prince Edward Theatre",
+      "area": "london",
+      "category": "ミュージカル",
+      "description": "映画『ダーティ・ダンシング』の舞台版が2027年1月19日よりウェストエンドで期間限定上演予定。",
+      "startsAt": "2027-01-19T19:30:00Z",
+      "endsAt": "2027-04-24T22:00:00Z",
+      "ticketNote": "要チケット（前売 £31〜）",
+      "stationNote": "Tottenham Court Road駅（Elizabeth line）徒歩約4分",
+      "officialUrl": "https://www.thewestendshows.co.uk/opening-soon/",
+      "lat": 51.5135,
+      "lng": -0.1307,
+      "sources": [
+        {
+          "name": "The West End Shows 新作予定",
+          "url": "https://www.thewestendshows.co.uk/opening-soon/",
+          "fetchedAt": "2026-12-06T09:30:00Z"
+        }
+      ],
+      "updatedAt": "2026-12-06T09:30:00Z"
+    },
+    {
+      "id": "c-musical-billy-elliot",
+      "title": "【先取り新作】Billy Elliot The Musical（2027年2月再演）",
+      "titleEn": "Billy Elliot The Musical",
+      "venue": "Adelphi Theatre",
+      "area": "london",
+      "category": "ミュージカル",
+      "description": "エルトン・ジョン音楽の名作ミュージカルが2027年2月12日よりアデルフィ劇場で待望の再演予定。",
+      "startsAt": "2027-02-12T19:30:00Z",
+      "endsAt": "2027-07-31T22:00:00Z",
+      "ticketNote": "要チケット（前売 £36〜）",
+      "stationNote": "Charing Cross / Embankment駅 徒歩約4分",
+      "officialUrl": "https://www.thewestendshows.co.uk/opening-soon/",
+      "lat": 51.5100,
+      "lng": -0.1228,
+      "sources": [
+        {
+          "name": "The West End Shows 新作予定",
+          "url": "https://www.thewestendshows.co.uk/opening-soon/",
+          "fetchedAt": "2026-12-06T09:30:00Z"
+        }
+      ],
+      "updatedAt": "2026-12-06T09:30:00Z"
+    },
+    {
+      "id": "c-dance-cinderella-sadlers",
+      "title": "マシュー・ボーンの『シンデレラ』30周年記念公演",
+      "titleEn": "Matthew Bourne's Cinderella",
+      "venue": "Sadler's Wells Theatre",
+      "area": "london",
+      "category": "公演",
+      "description": "第二次大戦下のロンドン・ブリッツを舞台にした名作ダンス作品。自宅エリア北側のSadler's Wellsで1月17日まで上演。",
+      "startsAt": "2026-12-06T14:30:00Z",
+      "endsAt": "2027-01-17T17:00:00Z",
+      "ticketNote": "要チケット（£18〜）",
+      "stationNote": "Angel駅 徒歩約4分（自宅周辺から徒歩でも約16分）",
+      "officialUrl": "https://officiallondontheatre.com/show/matthew-bournes-cinderella-111476743/",
+      "lat": 51.5295,
+      "lng": -0.1062,
+      "sources": [
+        {
+          "name": "Official London Theatre / Sadler's Wells",
+          "url": "https://officiallondontheatre.com/show/matthew-bournes-cinderella-111476743/",
+          "fetchedAt": "2026-12-06T09:30:00Z"
+        }
+      ],
+      "updatedAt": "2026-12-06T09:30:00Z"
+    },
+    {
+      "id": "c-theatre-little-voice",
+      "title": "The Rise and Fall of Little Voice（National Theatre）",
+      "titleEn": "The Rise and Fall of Little Voice",
+      "venue": "National Theatre (Dorfman Theatre)",
+      "area": "london",
+      "category": "公演",
+      "description": "ジム・カートライトの現代名作戯曲の大型新演出。サウスバンクのナショナル・シアターで1月23日まで上演。",
+      "startsAt": "2026-12-07T19:30:00Z",
+      "endsAt": "2027-01-23T22:00:00Z",
+      "ticketNote": "要チケット",
+      "stationNote": "Waterloo / Blackfriars駅 徒歩約8分",
+      "officialUrl": "https://www.nationaltheatre.org.uk/productions/the-rise-and-fall-of-little-voice/",
+      "lat": 51.5072,
+      "lng": -0.1144,
+      "sources": [
+        {
+          "name": "National Theatre 公式サイト",
+          "url": "https://www.nationaltheatre.org.uk/productions/the-rise-and-fall-of-little-voice/",
+          "fetchedAt": "2026-12-06T09:30:00Z"
+        }
+      ],
+      "updatedAt": "2026-12-06T09:30:00Z"
+    },
+    {
+      "id": "c-season-somerset-skate",
+      "title": "Skate at Somerset House（冬のアイススケート）",
+      "titleEn": "Skate at Somerset House",
+      "venue": "Somerset House (Edmond J. Safra Fountain Court)",
+      "area": "london",
+      "category": "季節",
+      "description": "歴史あるサマセット・ハウス中庭に巨大なクリスマスツリーとリンクが登場。夜はDJが入るSkate Latesも開催されます。",
+      "startsAt": "2026-12-06T10:00:00Z",
+      "endsAt": "2027-01-10T22:00:00Z",
+      "ticketNote": "滑走要チケット（大人 £13〜£28.50、中庭見学は無料）",
+      "stationNote": "Temple / Covent Garden / Charing Cross駅 徒歩約6分",
+      "officialUrl": "https://www.somersethouse.org.uk/whats-on/skate-somerset-house",
+      "lat": 51.5110,
+      "lng": -0.1171,
+      "sources": [
+        {
+          "name": "Somerset House 公式サイト",
+          "url": "https://www.somersethouse.org.uk/whats-on/skate-somerset-house",
+          "fetchedAt": "2026-12-06T09:30:00Z"
+        }
+      ],
+      "updatedAt": "2026-12-06T09:30:00Z"
+    },
+    {
+      "id": "c-pl-chelsea-villa",
+      "title": "プレミアリーグ: Chelsea vs Aston Villa",
+      "titleEn": "Premier League: Chelsea vs Aston Villa",
+      "venue": "Stamford Bridge",
+      "area": "london",
+      "category": "スポーツ",
+      "description": "12月21日夜20:00（GMT）キックオフのロンドンホーム戦。スタンフォード・ブリッジでのナイトゲームです。",
+      "startsAt": "2026-12-21T20:00:00Z",
+      "endsAt": "2026-12-21T22:00:00Z",
+      "ticketNote": "要チケット（クラブ会員枠・ホスピタリティは公式で確認）",
+      "stationNote": "Fulham Broadway駅（District line）すぐ",
+      "officialUrl": "https://www.chelseafc.com/en/matches/mens-fixtures-and-results",
+      "lat": 51.4817,
+      "lng": -0.1910,
+      "sources": [
+        {
+          "name": "Chelsea FC 公式日程",
+          "url": "https://www.chelseafc.com/en/matches/mens-fixtures-and-results",
+          "fetchedAt": "2026-12-06T09:30:00Z"
+        }
+      ],
+      "updatedAt": "2026-12-06T09:30:00Z"
+    },
+    {
+      "id": "c-pl-spurs-bournemouth",
+      "title": "プレミアリーグ（Boxing Day）: Tottenham vs AFC Bournemouth",
+      "titleEn": "Premier League: Tottenham Hotspur vs AFC Bournemouth",
+      "venue": "Tottenham Hotspur Stadium",
+      "area": "london",
+      "category": "スポーツ",
+      "description": "ボクシングデー（12月26日）開催のトッテナム・ホーム戦。試合当日は周辺のLondon Overground / Victoria line等が混雑します。",
+      "startsAt": "2026-12-26T15:00:00Z",
+      "endsAt": "2026-12-26T17:00:00Z",
+      "ticketNote": "要チケット（キックオフ時刻変更の可能性あり・公式で確認）",
+      "stationNote": "White Hart Lane駅（Liverpool StreetからWeaver line）",
+      "officialUrl": "https://www.tottenhamhotspur.com/teams/mens/matches",
+      "lat": 51.6042,
+      "lng": -0.0662,
+      "sources": [
+        {
+          "name": "Tottenham Hotspur 公式日程",
+          "url": "https://www.tottenhamhotspur.com/teams/mens/matches",
+          "fetchedAt": "2026-12-06T09:30:00Z"
+        }
+      ],
+      "updatedAt": "2026-12-06T09:30:00Z"
+    },
+    {
+      "id": "c-pl-spurs-brighton",
+      "title": "【先取り】プレミアリーグ: Tottenham vs Brighton",
+      "titleEn": "Premier League: Tottenham Hotspur vs Brighton & Hove Albion",
+      "venue": "Tottenham Hotspur Stadium",
+      "area": "london",
+      "category": "スポーツ",
+      "description": "年末12月29〜30日頃のトッテナム年内最終ホーム戦。日時確定の最新情報は公式マッチセンターでご確認ください。",
+      "startsAt": "2026-12-29T19:30:00Z",
+      "endsAt": "2026-12-30T22:00:00Z",
+      "ticketNote": "要チケット",
+      "stationNote": "White Hart Lane駅（Liverpool StreetからWeaver line）",
+      "officialUrl": "https://www.tottenhamhotspur.com/teams/mens/matches",
+      "lat": 51.6042,
+      "lng": -0.0662,
+      "sources": [
+        {
+          "name": "Tottenham Hotspur 公式日程",
+          "url": "https://www.tottenhamhotspur.com/teams/mens/matches",
+          "fetchedAt": "2026-12-06T09:30:00Z"
+        }
+      ],
+      "updatedAt": "2026-12-06T09:30:00Z"
+    }
+  ],
+  "openings": [
+    {
+      "id": "open-london-museum-smithfield",
+      "placeName": "London Museum Smithfield カフェ＆ダイニング",
+      "placeNameEn": "London Museum Smithfield Restaurants & Cafés",
+      "category": "カフェ・レストラン",
+      "area": "home",
+      "description": "スミスフィールド新館のオープンと同時に2026年11月28日開業。展示見学の前後に気軽に立ち寄れるカフェ・飲食スペースを備えています。",
+      "addressNote": "West Smithfield, London EC1A 9AG",
+      "openedOn": "2026-11-28",
+      "isUpcoming": false,
+      "lat": 51.5186,
+      "lng": -0.1021,
+      "officialUrl": "https://www.londonmuseum.org.uk/smithfield/",
+      "sources": [
+        {
+          "name": "London Museum 公式サイト",
+          "url": "https://www.londonmuseum.org.uk/smithfield/",
+          "fetchedAt": "2026-12-06T09:30:00Z"
+        }
+      ],
+      "updatedAt": "2026-12-06T09:30:00Z"
+    },
+    {
+      "id": "open-pam-farringdon",
+      "placeName": "PAM (People Around Me)",
+      "placeNameEn": "PAM Farringdon",
+      "category": "レストラン（タイ・薪火料理）",
+      "area": "home",
+      "description": "元KilnヘッドシェフのKarla Knowlesによる独立店。2026年10月22日にファリンドンのCharterhouse Streetへオープンしました。",
+      "addressNote": "61 Charterhouse St, Farringdon, London EC1M 6HA",
+      "openedOn": "2026-10-22",
+      "isUpcoming": false,
+      "lat": 51.5204,
+      "lng": -0.1038,
+      "officialUrl": "https://www.pamrestaurant.com/",
+      "sources": [
+        {
+          "name": "PAM 公式サイト",
+          "url": "https://www.pamrestaurant.com/",
+          "fetchedAt": "2026-12-06T09:30:00Z"
+        }
+      ],
+      "updatedAt": "2026-12-06T09:30:00Z"
+    },
+    {
+      "id": "open-cloth-cornhill",
+      "placeName": "Cloth Cornhill",
+      "placeNameEn": "Cloth Cornhill",
+      "category": "レストラン・パブ",
+      "area": "office",
+      "description": "Smithfieldの人気店Clothの2号店が、老舗Simpson's Tavern跡地に2026年10月上旬オープン。1階パブと2階ダイニングの2層構成です。",
+      "addressNote": "38½ Cornhill, London EC3V 9DR",
+      "openedOn": "2026-10-07",
+      "isUpcoming": false,
+      "lat": 51.5130,
+      "lng": -0.0858,
+      "officialUrl": "https://www.clothrestaurants.com/cloth-restaurants-cloth-cornhill-london-reservations",
+      "sources": [
+        {
+          "name": "Cloth Restaurants 公式サイト",
+          "url": "https://www.clothrestaurants.com/cloth-restaurants-cloth-cornhill-london-reservations",
+          "fetchedAt": "2026-12-06T09:30:00Z"
+        }
+      ],
+      "updatedAt": "2026-12-06T09:30:00Z"
+    }
+  ]
+}
