@@ -10,9 +10,10 @@ export function normalizeEventKeyPart(input: string): string {
     .trim();
 }
 
-export function getEventDedupeKey(ev: Pick<EventItem, "title" | "venue" | "startsAt">): string {
+export function getEventDedupeKey(ev: Pick<EventItem, "title" | "titleEn" | "venue" | "startsAt">): string {
   const day = getLondonDateString(ev.startsAt);
-  return `${normalizeEventKeyPart(ev.title)}::${normalizeEventKeyPart(ev.venue)}::${day}`;
+  const baseTitle = ev.titleEn || ev.title;
+  return `${normalizeEventKeyPart(baseTitle)}::${normalizeEventKeyPart(ev.venue)}::${day}`;
 }
 
 export interface DedupeResult<T> {
@@ -23,7 +24,7 @@ export interface DedupeResult<T> {
 }
 
 /**
- * タイトル正規化 + 会場 + 開始日で重複を排除し、変更検知（日時変更・中止・チケット更新）を既存レコード更新として扱う。
+ * ID一致 または タイトル正規化 + 会場 + 開始日で重複を排除し、変更検知（日時変更・中止・チケット更新・表記更新）を既存レコード更新として扱う。
  * 終了したイベントは自動で外す。
  */
 export function mergeAndDedupeEvents(
@@ -32,6 +33,7 @@ export function mergeAndDedupeEvents(
   now: Date | string = new Date()
 ): DedupeResult<EventItem> {
   const byKey = new Map<string, EventItem>();
+  const keyById = new Map<string, string>();
   let removedExpiredCount = 0;
   let addedCount = 0;
   let updatedCount = 0;
@@ -41,7 +43,9 @@ export function mergeAndDedupeEvents(
       removedExpiredCount++;
       continue;
     }
-    byKey.set(getEventDedupeKey(item), item);
+    const key = getEventDedupeKey(item);
+    byKey.set(key, item);
+    keyById.set(item.id, key);
   }
 
   for (const inc of incoming) {
@@ -49,13 +53,17 @@ export function mergeAndDedupeEvents(
       removedExpiredCount++;
       continue;
     }
-    const key = getEventDedupeKey(inc);
-    const prev = byKey.get(key);
+    const normalizedKey = getEventDedupeKey(inc);
+    const existingKey = keyById.get(inc.id) ?? normalizedKey;
+    const prev = byKey.get(existingKey);
     if (!prev) {
-      byKey.set(key, inc);
+      byKey.set(normalizedKey, inc);
+      keyById.set(inc.id, normalizedKey);
       addedCount++;
     } else {
       const changed =
+        prev.title !== inc.title ||
+        prev.venue !== inc.venue ||
         prev.endsAt !== inc.endsAt ||
         prev.startsAt !== inc.startsAt ||
         prev.ticketNote !== inc.ticketNote ||
@@ -63,12 +71,14 @@ export function mergeAndDedupeEvents(
         prev.officialUrl !== inc.officialUrl;
       if (changed) updatedCount++;
       // 既存IDを保ちつつ最新情報へ更新
-      byKey.set(key, {
+      byKey.delete(existingKey);
+      byKey.set(normalizedKey, {
         ...prev,
         ...inc,
         id: prev.id,
         walkTimes: inc.walkTimes.length > 0 ? inc.walkTimes : prev.walkTimes
       });
+      keyById.set(prev.id, normalizedKey);
     }
   }
 

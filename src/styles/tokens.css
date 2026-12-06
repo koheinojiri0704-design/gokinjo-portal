@@ -18,17 +18,23 @@
   --warn-soft: #FAF1DE;
   --danger: #9B2418;
   --danger-soft: #FDF0EE;
+  --gold: #8C5E14;
+  --gold-soft: #F9F0D8;
+
+  /* Elevation */
+  --shadow-card: 0 2px 10px rgba(31, 29, 26, 0.04);
+  --shadow-hover: 0 8px 22px rgba(31, 29, 26, 0.09);
 
   /* Typography */
   --font-serif: "Cormorant Garamond", "Noto Serif JP", "Yu Mincho", "Hiragino Mincho ProN", serif;
   --font-sans: "Noto Sans JP", "Hiragino Kaku Gothic ProN", -apple-system, BlinkMacSystemFont, sans-serif;
 
   --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
   --nav-height: 68px;
   --header-height: 56px;
-  --max-width: 780px;
+  --max-width: 880px;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -50,6 +56,10 @@
     --warn-soft: #2D2518;
     --danger: #E67569;
     --danger-soft: #321D1B;
+    --gold: #E4B861;
+    --gold-soft: #2D2516;
+    --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.28);
+    --shadow-hover: 0 10px 24px rgba(0, 0, 0, 0.42);
   }
 }
 
@@ -71,4 +81,8 @@
   --warn-soft: #2D2518;
   --danger: #E67569;
   --danger-soft: #321D1B;
+  --gold: #E4B861;
+  --gold-soft: #2D2516;
+  --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.28);
+  --shadow-hover: 0 10px 24px rgba(0, 0, 0, 0.42);
 }

@@ -1,17 +1,6 @@
 import type { EventItem } from "../lib/types.ts";
+import { cleanRawText, localizeEvent } from "../lib/localize.ts";
 import { computeWalkTimesForTarget, type AnchorCoords } from "./compute-walk-times.ts";
-
-function stripHtml(html: string): string {
-  return html
-    .replace(/<[^>]+>/g, " ")
-    .replace(/&amp;/g, "&")
-    .replace(/&#8217;/g, "'")
-    .replace(/&#8211;/g, "-")
-    .replace(/&rsquo;/g, "'")
-    .replace(/&nbsp;/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
-}
 
 export async function fetchLeadenhallEvents(
   anchors: AnchorCoords,
@@ -19,7 +8,7 @@ export async function fetchLeadenhallEvents(
 ): Promise<EventItem[]> {
   const fetchedAt = now.toISOString();
   const res = await fetch("https://leadenhallmarket.co.uk/wp-json/wp/v2/posts?per_page=12", {
-    headers: { "User-Agent": "WagaNiwaLocalPortal/1.0" }
+    headers: { "User-Agent": "GokinjoPortal/1.0" }
   });
   if (!res.ok) throw new Error(`Leadenhall Market WP HTTP ${res.status}`);
 
@@ -37,8 +26,8 @@ export async function fetchLeadenhallEvents(
   const events: EventItem[] = [];
 
   for (const post of posts) {
-    const title = stripHtml(post.title.rendered);
-    const bodyText = stripHtml(post.content?.rendered || post.excerpt.rendered);
+    const title = cleanRawText(post.title.rendered);
+    const bodyText = cleanRawText(post.content?.rendered || post.excerpt.rendered);
     const lowerTitle = title.toLowerCase();
     if (lowerTitle.includes("halloween") || lowerTitle.includes("hatstand")) continue;
     const lower = `${title} ${bodyText}`.toLowerCase();
@@ -72,30 +61,32 @@ export async function fetchLeadenhallEvents(
 
     if (endsAt.getTime() < now.getTime()) continue;
 
-    events.push({
-      id: `leadenhall-${post.slug}`,
-      title,
-      titleEn: title,
-      venue: "Leadenhall Market",
-      area: "office",
-      category: lower.includes("christmas") || lower.includes("festive") ? "季節" : "マーケット",
-      description: bodyText.slice(0, 140),
-      startsAt: startsAt.toISOString(),
-      endsAt: endsAt.toISOString(),
-      ticketNote: /free/i.test(bodyText) ? "無料・入場自由" : "詳細は公式サイトを確認",
-      walkTimes,
-      officialUrl: post.link,
-      lat: 51.5128,
-      lng: -0.0835,
-      sources: [
-        {
-          name: "Leadenhall Market 公式サイト",
-          url: post.link,
-          fetchedAt
-        }
-      ],
-      updatedAt: fetchedAt
-    });
+    events.push(
+      localizeEvent({
+        id: `leadenhall-${post.slug}`,
+        title,
+        titleEn: title,
+        venue: "Leadenhall Market",
+        area: "office",
+        category: lower.includes("christmas") || lower.includes("festive") ? "季節" : "マーケット",
+        description: bodyText.slice(0, 140),
+        startsAt: startsAt.toISOString(),
+        endsAt: endsAt.toISOString(),
+        ticketNote: /free/i.test(bodyText) ? "無料・入場自由" : "詳細は公式サイトを確認",
+        walkTimes,
+        officialUrl: post.link,
+        lat: 51.5128,
+        lng: -0.0835,
+        sources: [
+          {
+            name: "Leadenhall Market 公式サイト",
+            url: post.link,
+            fetchedAt
+          }
+        ],
+        updatedAt: fetchedAt
+      })
+    );
   }
 
   return events;

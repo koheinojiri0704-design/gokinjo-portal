@@ -19,6 +19,12 @@ import type {
 } from "../../lib/types.ts";
 import { GENERAL_AREA_LABELS, PUBLIC_AREA_CENTERS } from "../../lib/privacy.ts";
 import {
+  localizeAlert,
+  localizeEvent,
+  localizeTflReasonJa,
+  selectFeaturedOutings
+} from "../../lib/localize.ts";
+import {
   addDaysToDateString,
   diffDaysLondon,
   formatLondonDateHeader,
@@ -326,16 +332,6 @@ function scoreSeverity(lineId: string, desc: string, reason: string): AlertItem[
   return "low";
 }
 
-function truncateCleanly(text: string, maxLen = 360): string {
-  const clean = text.replace(/\s+/g, " ").trim();
-  if (clean.length <= maxLen) return clean;
-  const sub = clean.slice(0, maxLen);
-  const lastPeriod = sub.lastIndexOf(".");
-  if (lastPeriod >= maxLen * 0.5) return sub.slice(0, lastPeriod + 1);
-  const lastSpace = sub.lastIndexOf(" ");
-  return (lastSpace > 40 ? sub.slice(0, lastSpace) : sub) + "…";
-}
-
 async function fetchLiveTfl(
   fallbackCommute: CommuteLineStatus[],
   fallbackAlerts: AlertItem[],
@@ -385,6 +381,7 @@ async function fetchLiveTfl(
       const reason = st?.reason?.trim();
       const statusJa = translateStatusJa(statusLabel);
       const isGood = statusLabel.toLowerCase() === "good service";
+      const reasonJa = isGood ? undefined : localizeTflReasonJa(target.label, statusJa, reason);
       commuteLines.push({
         lineId: target.id,
         name: target.label,
@@ -392,7 +389,7 @@ async function fetchLiveTfl(
         severityScore: st?.statusSeverity ?? 10,
         statusLabel,
         statusJa,
-        reason: isGood ? undefined : reason,
+        reason: reasonJa,
         isDisrupted: !isGood,
         officialUrl: "https://tfl.gov.uk/tube-dlr-overground/status",
         fetchedAt
@@ -403,24 +400,26 @@ async function fetchLiveTfl(
         const validFrom = vp?.fromDate ?? fetchedAt;
         const validUntil = vp?.toDate ?? `${todayStr}T23:59:59Z`;
         const severity = scoreSeverity(target.id, statusLabel, reason ?? "");
-        liveAlerts.push({
-          id: `tfl-live-${target.id}-${todayStr}`,
-          kind: "transport",
-          severity,
-          title: `${target.label}: ${statusJa}`,
-          body: truncateCleanly(reason || `${target.label} は現在「${statusJa}」です。`, 360),
-          validFrom,
-          validUntil,
-          affectedLines: [target.label],
-          sources: [
-            {
-              name: "TfL 公式運行状況 API (リアルタイム)",
-              url: "https://tfl.gov.uk/tube-dlr-overground/status",
-              fetchedAt
-            }
-          ],
-          updatedAt: fetchedAt
-        });
+        liveAlerts.push(
+          localizeAlert({
+            id: `tfl-live-${target.id}-${todayStr}`,
+            kind: "transport",
+            severity,
+            title: `${target.label}: ${statusJa}`,
+            body: reasonJa || `${target.label} は現在「${statusJa}」です。`,
+            validFrom,
+            validUntil,
+            affectedLines: [target.label],
+            sources: [
+              {
+                name: "TfL 公式運行状況 API (リアルタイム)",
+                url: "https://tfl.gov.uk/tube-dlr-overground/status",
+                fetchedAt
+              }
+            ],
+            updatedAt: fetchedAt
+          })
+        );
       }
     }
 
@@ -431,18 +430,21 @@ async function fetchLiveTfl(
     });
     return {
       commuteLines,
-      alerts: [...liveAlerts, ...baseNonLiveAlerts]
+      alerts: [...liveAlerts, ...baseNonLiveAlerts.map(localizeAlert)]
     };
   } catch {
     if (cached) {
       return {
         commuteLines: cached.commuteLines,
-        alerts: [...cached.liveAlerts, ...baseNonLiveAlerts]
+        alerts: [...cached.liveAlerts.map(localizeAlert), ...baseNonLiveAlerts.map(localizeAlert)]
       };
     }
     return {
-      commuteLines: fallbackCommute,
-      alerts: fallbackAlerts
+      commuteLines: fallbackCommute.map((c) => ({
+        ...c,
+        reason: c.reason ? localizeTflReasonJa(c.name, c.statusJa, c.reason) : undefined
+      })),
+      alerts: fallbackAlerts.map(localizeAlert)
     };
   }
 }
@@ -469,24 +471,28 @@ export const staticApi = {
       fetchLiveTfl(bundle.commute, bundle.alerts, false)
     ]);
 
-    const activeEvents = bundle.events.filter((e) => !isEventEnded(e.endsAt, now));
+    const activeEvents = bundle.events
+      .filter((e) => !isEventEnded(e.endsAt, now))
+      .map(localizeEvent);
     const openings = bundle.openings.filter((o) => !o.isClosed);
 
-    const activeAlerts = tfl.alerts.filter(
-      (a) => !a.resolved && (a.severity === "high" || a.severity === "medium")
-    );
+    const activeAlerts = tfl.alerts
+      .map(localizeAlert)
+      .filter((a) => !a.resolved && (a.severity === "high" || a.severity === "medium"));
 
-    const liveHighOrDisrupted = activeAlerts.find(
-      (a) => a.severity === "high" || (a.kind === "transport" && a.validFrom.slice(0, 10) <= todayStr)
+    const sameDayHigh = activeAlerts.find(
+      (a) => a.severity === "high" && a.validFrom.slice(0, 10) <= todayStr
     );
-    const disruptedLine = tfl.commuteLines.find((c) => c.isDisrupted && c.lineId !== "waterloo-city");
-    let headlineOneLiner = getLondonSeasonalGreeting(now);
-    if (liveHighOrDisrupted) {
-      headlineOneLiner = liveHighOrDisrupted.title;
-    } else if (disruptedLine) {
-      headlineOneLiner = `${disruptedLine.name} に ${disruptedLine.statusJa} が出ています`;
-    } else if (activeAlerts.length > 0) {
-      headlineOneLiner = activeAlerts[0].title;
+    const severeCommute = tfl.commuteLines.find(
+      (c) => c.severityScore <= 4 && c.lineId !== "waterloo-city" && c.lineId !== "district"
+    );
+    let headlineOneLiner = isWeekendFocusDayLondon(now)
+      ? "今日はどこに出かけよう？ ご近所＆ロンドンの注目スポット"
+      : getLondonSeasonalGreeting(now);
+    if (sameDayHigh) {
+      headlineOneLiner = sameDayHigh.title;
+    } else if (severeCommute) {
+      headlineOneLiner = `${severeCommute.name} で ${severeCommute.statusJa} が発生中`;
     }
 
     const todayLocalEvents = activeEvents
@@ -499,6 +505,8 @@ export const staticApi = {
         return h === "weekend" || (isWeekendFocusDayLondon(now) && h === "today");
       })
       .slice(0, 3);
+
+    const featuredOutings = selectFeaturedOutings(activeEvents, 6);
 
     const recentOpenings = openings
       .filter((o) => {
@@ -525,6 +533,7 @@ export const staticApi = {
       commuteLines: tfl.commuteLines,
       todayEvents: todayLocalEvents,
       weekendHighlights,
+      featuredOutings,
       recentOpenings,
       todayRoute,
       todayQuiz,
@@ -555,7 +564,7 @@ export const staticApi = {
     const bundle = await loadBundle();
     const now = new Date();
     return {
-      events: bundle.events.filter((e) => !isEventEnded(e.endsAt, now)),
+      events: bundle.events.filter((e) => !isEventEnded(e.endsAt, now)).map(localizeEvent),
       lastUpdatedAt: bundle.pipelineMeta?.lastSuccessfulRunAt ?? bundle.exportedAt
     };
   },
@@ -567,7 +576,7 @@ export const staticApi = {
       bundle.events.find((e) => e.id === id) ?? bundle.eventsArchive.find((e) => e.id === id);
     if (!event) throw new Error("イベントが見つかりません");
     return {
-      event,
+      event: localizeEvent(event),
       isEnded: isEventEnded(event.endsAt, now),
       publicAreaCenters: getPublicAreaCenters()
     };
@@ -577,7 +586,7 @@ export const staticApi = {
     const bundle = await loadBundle();
     const tfl = await fetchLiveTfl(bundle.commute, bundle.alerts, false);
     return {
-      alerts: tfl.alerts,
+      alerts: tfl.alerts.map(localizeAlert),
       commuteLines: tfl.commuteLines,
       lastUpdatedAt: tfl.commuteLines[0]?.fetchedAt ?? bundle.exportedAt
     };
@@ -656,8 +665,8 @@ export const staticApi = {
     );
     const seen = new Set<string>();
     const events = [
-      ...bundle.events.map((e) => ({ ...e, isEnded: isEventEnded(e.endsAt, now) })),
-      ...bundle.eventsArchive.map((e) => ({ ...e, isEnded: true }))
+      ...bundle.events.map((e) => ({ ...localizeEvent(e), isEnded: isEventEnded(e.endsAt, now) })),
+      ...bundle.eventsArchive.map((e) => ({ ...localizeEvent(e), isEnded: true }))
     ].filter((e) => {
       if (seen.has(e.id)) return false;
       seen.add(e.id);

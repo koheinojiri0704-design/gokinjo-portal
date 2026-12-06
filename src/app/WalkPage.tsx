@@ -4,6 +4,7 @@ import { Link, useSearchParams } from "react-router-dom";
 import type { CoupleState, HistoryItem, QuizItem, WalkRoute } from "../../lib/types.ts";
 import { api, type PublicAreaCenters } from "../lib/api.ts";
 import { readCache } from "../lib/storage.ts";
+import { getRouteVisual } from "../lib/visuals.ts";
 import { QuizCard } from "../components/QuizCard.tsx";
 import { SourceBadge } from "../components/SourceBadge.tsx";
 
@@ -116,28 +117,38 @@ export function WalkPage({ coupleState, onStateChange }: Props) {
             ))}
           </div>
 
-          <div className="card-stack">
-            {filteredRoutes.map((r) => (
-              <article key={r.id} className="card card-interactive">
-                <div className="chip-row" style={{ marginBottom: "6px" }}>
-                  <span className="chip chip-accent">
-                    {r.startAnchor === "home" ? "自宅発" : "職場発"}
-                  </span>
-                  <span className="chip">約{r.durationMinutes}分 / {r.distanceKm}km</span>
-                  {r.season && <span className="chip chip-ok">{r.season}</span>}
-                </div>
-                <h2 className="serif" style={{ fontSize: "1.14rem" }}>
-                  <Link to={`/route/${r.id}`} style={{ color: "var(--ink)" }}>
-                    {r.title}
+          <div className="outing-grid">
+            {filteredRoutes.map((r) => {
+              const vis = getRouteVisual(r);
+              return (
+                <article key={r.id} className="card card-interactive visual-card">
+                  <Link to={`/route/${r.id}`} className="visual-thumb-wrap" aria-hidden="true" tabIndex={-1}>
+                    <img src={vis.src} alt={vis.alt} className="visual-thumb" loading="lazy" />
+                    <div className="visual-thumb-badges">
+                      <span className="thumb-pill thumb-pill-gold">{r.startAnchor === "home" ? "自宅発" : "職場発"}</span>
+                      <span className="thumb-pill">約{r.durationMinutes}分 / {r.distanceKm}km</span>
+                    </div>
                   </Link>
-                </h2>
-                <p style={{ fontSize: "14px", marginTop: "6px" }}>{r.summary}</p>
-                <div style={{ marginTop: "8px", fontSize: "12px", color: "var(--ink-muted)" }}>
-                  立ち寄り {r.stops.length} ヶ所 ・{" "}
-                  <Link to={`/route/${r.id}`} style={{ fontWeight: 600 }}>歩きながらガイドを開く →</Link>
-                </div>
-              </article>
-            ))}
+                  <div className="visual-card-body">
+                    {r.season && (
+                      <div className="chip-row" style={{ marginBottom: "6px" }}>
+                        <span className="chip chip-ok">{r.season}</span>
+                      </div>
+                    )}
+                    <h2 className="serif" style={{ fontSize: "1.12rem", lineHeight: 1.3 }}>
+                      <Link to={`/route/${r.id}`} style={{ color: "var(--ink)" }}>
+                        {r.title}
+                      </Link>
+                    </h2>
+                    <p className="line-clamp-2" style={{ fontSize: "13.5px", color: "var(--ink-muted)", marginTop: "6px" }}>{r.summary}</p>
+                    <div style={{ marginTop: "auto", paddingTop: "9px", fontSize: "12.5px", color: "var(--ink-muted)" }}>
+                      立ち寄り {r.stops.length} ヶ所 ・{" "}
+                      <Link to={`/route/${r.id}`} style={{ fontWeight: 600 }}>歩きながらガイドを開く →</Link>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </section>
       )}

@@ -3,24 +3,24 @@
     "lineId": "central",
     "name": "Central",
     "anchorGroup": "office",
-    "severityScore": 10,
-    "statusLabel": "Good Service",
-    "statusJa": "平常運転",
-    "isDisrupted": false,
+    "severityScore": 9,
+    "statusLabel": "Minor Delays",
+    "statusJa": "一部遅延",
+    "reason": "列車本数の調整等により、Centralの一部でやや遅れが出ています。",
+    "isDisrupted": true,
     "officialUrl": "https://tfl.gov.uk/tube-dlr-overground/status",
-    "fetchedAt": "2026-12-06T09:57:41.436Z"
+    "fetchedAt": "2026-12-06T14:47:33.385Z"
   },
   {
     "lineId": "circle",
     "name": "Circle",
     "anchorGroup": "home",
-    "severityScore": 9,
-    "statusLabel": "Minor Delays",
-    "statusJa": "一部遅延",
-    "reason": "Circle Line: Minor delays due to train cancellations.",
-    "isDisrupted": true,
+    "severityScore": 10,
+    "statusLabel": "Good Service",
+    "statusJa": "平常運転",
+    "isDisrupted": false,
     "officialUrl": "https://tfl.gov.uk/tube-dlr-overground/status",
-    "fetchedAt": "2026-12-06T09:57:41.436Z"
+    "fetchedAt": "2026-12-06T14:47:33.385Z"
   },
   {
     "lineId": "district",
@@ -29,10 +29,10 @@
     "severityScore": 5,
     "statusLabel": "Part Closure",
     "statusJa": "一部区間運休",
-    "reason": "DISTRICT LINE: Sunday 6 December, no service between Turnham Green and Richmond. There will also be no MILDMAY LINE service between Willesden Junction and Richmond. Replacement bus service R operates between Willesden Junction and Richmond via Acton Central (The Vale), South Acton (Acton Lane), Turnham Green Station, Chiswick Park (Chiswick High Road), Gunnersbury and Kew Gardens (Royal Botanic Gardens).",
+    "reason": "Turnham Green〜Richmond 間で一部区間運休があります（他区間や代替バスの案内が出ています）。",
     "isDisrupted": true,
     "officialUrl": "https://tfl.gov.uk/tube-dlr-overground/status",
-    "fetchedAt": "2026-12-06T09:57:41.436Z"
+    "fetchedAt": "2026-12-06T14:47:33.385Z"
   },
   {
     "lineId": "dlr",
@@ -43,7 +43,7 @@
     "statusJa": "平常運転",
     "isDisrupted": false,
     "officialUrl": "https://tfl.gov.uk/tube-dlr-overground/status",
-    "fetchedAt": "2026-12-06T09:57:41.436Z"
+    "fetchedAt": "2026-12-06T14:47:33.385Z"
   },
   {
     "lineId": "elizabeth",
@@ -54,31 +54,29 @@
     "statusJa": "平常運転",
     "isDisrupted": false,
     "officialUrl": "https://tfl.gov.uk/tube-dlr-overground/status",
-    "fetchedAt": "2026-12-06T09:57:41.436Z"
+    "fetchedAt": "2026-12-06T14:47:33.385Z"
   },
   {
     "lineId": "hammersmith-city",
     "name": "Hammersmith & City",
     "anchorGroup": "home",
-    "severityScore": 9,
-    "statusLabel": "Minor Delays",
-    "statusJa": "一部遅延",
-    "reason": "Hammersmith and City Line: Minor delays due to train cancellations.",
-    "isDisrupted": true,
+    "severityScore": 10,
+    "statusLabel": "Good Service",
+    "statusJa": "平常運転",
+    "isDisrupted": false,
     "officialUrl": "https://tfl.gov.uk/tube-dlr-overground/status",
-    "fetchedAt": "2026-12-06T09:57:41.436Z"
+    "fetchedAt": "2026-12-06T14:47:33.385Z"
   },
   {
     "lineId": "metropolitan",
     "name": "Metropolitan",
     "anchorGroup": "home",
-    "severityScore": 9,
-    "statusLabel": "Minor Delays",
-    "statusJa": "一部遅延",
-    "reason": "Metropolitan Line: Minor delays between Moor Park and Watford due to train cancellations. GOOD SERVICE on the rest of the line.",
-    "isDisrupted": true,
+    "severityScore": 10,
+    "statusLabel": "Good Service",
+    "statusJa": "平常運転",
+    "isDisrupted": false,
     "officialUrl": "https://tfl.gov.uk/tube-dlr-overground/status",
-    "fetchedAt": "2026-12-06T09:57:41.436Z"
+    "fetchedAt": "2026-12-06T14:47:33.385Z"
   },
   {
     "lineId": "northern",
@@ -89,7 +87,7 @@
     "statusJa": "平常運転",
     "isDisrupted": false,
     "officialUrl": "https://tfl.gov.uk/tube-dlr-overground/status",
-    "fetchedAt": "2026-12-06T09:57:41.436Z"
+    "fetchedAt": "2026-12-06T14:47:33.385Z"
   },
   {
     "lineId": "waterloo-city",
@@ -98,9 +96,9 @@
     "severityScore": 4,
     "statusLabel": "Planned Closure",
     "statusJa": "計画運休",
-    "reason": "Waterloo & City line: service operates 06:00 until 00:30, Monday to Friday only. There is no service on Saturdays, Sundays and on bank/public holidays.",
+    "reason": "平日（月〜金 06:00〜00:30頃）のみ運行のため、土日祝は終日運休です。",
     "isDisrupted": true,
     "officialUrl": "https://tfl.gov.uk/tube-dlr-overground/status",
-    "fetchedAt": "2026-12-06T09:57:41.436Z"
+    "fetchedAt": "2026-12-06T14:47:33.385Z"
   }
 ]

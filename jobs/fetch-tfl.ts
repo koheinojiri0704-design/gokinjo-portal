@@ -1,4 +1,5 @@
 import type { AlertItem, AnchorId, CommuteLineStatus } from "../lib/types.ts";
+import { localizeAlert, localizeTflReasonJa } from "../lib/localize.ts";
 import { addDaysToDateString, getLondonDateString } from "../lib/time.ts";
 
 export interface TflFetchResult {
@@ -280,5 +281,11 @@ export async function fetchTflData(now: Date = new Date()): Promise<TflFetchResu
     // 道路規制失敗時は路線情報のみで継続
   }
 
-  return { commuteLines, alerts, fetchedAt };
+  const localizedCommute = commuteLines.map((c) => ({
+    ...c,
+    reason: c.reason ? localizeTflReasonJa(c.name, c.statusJa, c.reason) : undefined
+  }));
+  const localizedAlerts = alerts.map((a) => localizeAlert(a));
+
+  return { commuteLines: localizedCommute, alerts: localizedAlerts, fetchedAt };
 }

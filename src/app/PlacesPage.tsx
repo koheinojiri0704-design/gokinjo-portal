@@ -6,6 +6,7 @@ import { api, type PublicAreaCenters } from "../lib/api.ts";
 import { readCache } from "../lib/storage.ts";
 import { diffDaysLondon, getLondonDateString, isLikelyOpenNow } from "../../lib/time.ts";
 import { getWalkTimeForAnchor } from "../../lib/walkTime.ts";
+import { getOpeningVisual } from "../lib/visuals.ts";
 import { EventCard } from "../components/EventCard.tsx";
 import { PlaceCard } from "../components/PlaceCard.tsx";
 import { SourceBadge } from "../components/SourceBadge.tsx";
@@ -180,7 +181,7 @@ export function PlacesPage({ coupleState, userRole, onStateChange }: Props) {
           <div style={{ fontSize: "13px", color: "var(--ink-muted)", marginBottom: "8px" }}>
             {anchor === "home" ? "Aldersgate St, EC1A 一帯" : "Leadenhall Building 一帯"} 起点・{filteredPlaces.length}件
           </div>
-          <div className="card-stack">
+          <div className="outing-grid">
             {filteredPlaces.map((p) => (
               <PlaceCard
                 key={p.id}
@@ -247,7 +248,7 @@ export function PlacesPage({ coupleState, userRole, onStateChange }: Props) {
               <div className="section-head">
                 <h2 className="section-title">Leadenhall Market ＆ 職場周辺の催し</h2>
               </div>
-              <div className="card-stack">
+              <div className="outing-grid">
                 {officeEvents.map((ev) => (
                   <EventCard
                     key={ev.id}
@@ -264,7 +265,7 @@ export function PlacesPage({ coupleState, userRole, onStateChange }: Props) {
             <div className="section-head">
               <h2 className="section-title">平日ランチ・帰り道スポット</h2>
             </div>
-            <div className="card-stack">
+            <div className="outing-grid">
               {officePlaces.map((p) => (
                 <PlaceCard
                   key={p.id}
@@ -284,37 +285,41 @@ export function PlacesPage({ coupleState, userRole, onStateChange }: Props) {
       {view === "openings" && (
         <section style={{ marginTop: "14px" }}>
           <div className="section-head">
-            <h2 className="section-title">エリア A / B の新店・開店予定</h2>
+            <h2 className="section-title">話題の新店・開店予定（自宅・職場エリア）</h2>
             <Link to="/places" className="section-link">スポット一覧へ</Link>
           </div>
-          <div className="card-stack">
+          <div className="outing-grid">
             {openings.map((op) => {
               const days = op.openedOn ? diffDaysLondon(op.openedOn.slice(0, 10), todayStr) : 99;
               const isThisMonth = !op.isUpcoming && days >= 0 && days <= 31;
+              const vis = getOpeningVisual(op);
               return (
-                <article key={op.id} className="card">
-                  <div className="chip-row" style={{ marginBottom: "6px" }}>
-                    {op.isUpcoming ? (
-                      <span className="chip chip-warn">開店予定</span>
-                    ) : isThisMonth ? (
-                      <span className="chip chip-accent">今月オープン</span>
-                    ) : (
-                      <span className="chip">開店済み（90日以内）</span>
+                <article key={op.id} className="card visual-card">
+                  <div className="visual-thumb-wrap">
+                    <img src={vis.src} alt={vis.alt} className="visual-thumb" loading="lazy" />
+                    <div className="visual-thumb-badges">
+                      <span className="thumb-pill thumb-pill-gold">
+                        {op.isUpcoming ? "開店予定" : isThisMonth ? "今月オープン" : "90日以内"}
+                      </span>
+                      <span className="thumb-pill">{op.category}</span>
+                    </div>
+                  </div>
+                  <div className="visual-card-body">
+                    <div className="chip-row" style={{ marginBottom: "6px" }}>
+                      <WalkTimeChip walkTimes={op.walkTimes} showBoth compact />
+                    </div>
+                    <h3 className="serif" style={{ fontSize: "1.12rem" }}>{op.placeName}</h3>
+                    {op.placeNameEn && op.placeNameEn !== op.placeName && (
+                      <div style={{ fontSize: "12px", color: "var(--ink-muted)" }}>{op.placeNameEn}</div>
                     )}
-                    <span className="chip">{op.category}</span>
-                    <WalkTimeChip walkTimes={op.walkTimes} showBoth compact />
-                  </div>
-                  <h3 className="serif" style={{ fontSize: "1.12rem" }}>{op.placeName}</h3>
-                  {op.placeNameEn && op.placeNameEn !== op.placeName && (
-                    <div style={{ fontSize: "12px", color: "var(--ink-muted)" }}>{op.placeNameEn}</div>
-                  )}
-                  {op.description && <p style={{ fontSize: "14px", marginTop: "6px" }}>{op.description}</p>}
-                  <div style={{ fontSize: "13px", color: "var(--ink-muted)", marginTop: "6px" }}>
-                    開店日: {op.openedOn ? op.openedOn.slice(0, 10) : "開店日は未発表"}
-                    {op.addressNote ? ` ・ ${op.addressNote}` : ""}
-                  </div>
-                  <div style={{ marginTop: "8px" }}>
-                    <SourceBadge sources={op.sources} />
+                    {op.description && <p style={{ fontSize: "13.5px", color: "var(--ink-muted)", marginTop: "6px" }}>{op.description}</p>}
+                    <div style={{ marginTop: "auto", paddingTop: "8px", fontSize: "12.5px", color: "var(--ink-muted)" }}>
+                      開店日: {op.openedOn ? op.openedOn.slice(0, 10) : "開店日は未発表"}
+                      {op.addressNote ? ` ・ ${op.addressNote}` : ""}
+                    </div>
+                    <div style={{ marginTop: "8px" }}>
+                      <SourceBadge sources={op.sources} />
+                    </div>
                   </div>
                 </article>
               );

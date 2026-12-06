@@ -10,6 +10,12 @@ import {
   isWeekendFocusDayLondon
 } from "../lib/time.ts";
 import { GENERAL_AREA_LABELS, PUBLIC_AREA_CENTERS } from "../lib/privacy.ts";
+import {
+  localizeAlert,
+  localizeEvent,
+  localizeTflReasonJa,
+  selectFeaturedOutings
+} from "../lib/localize.ts";
 import { runDailyPipeline } from "../jobs/run-daily.ts";
 import { isAuthEnabled, isRequestAuthenticated, setAuthCookie } from "./auth.ts";
 import { getWeatherData } from "./weather.ts";
@@ -81,9 +87,14 @@ apiRouter.get("/today", async (_req, res) => {
   const now = new Date();
   const todayStr = getLondonDateString(now);
   const weather = await getWeatherData(false);
-  const allAlerts = loadAlerts();
-  const commuteLines = loadCommute();
-  const allEvents = loadEvents().filter((e) => !isEventEnded(e.endsAt, now));
+  const allAlerts = loadAlerts().map(localizeAlert);
+  const commuteLines = loadCommute().map((c) => ({
+    ...c,
+    reason: c.reason ? localizeTflReasonJa(c.name, c.statusJa, c.reason) : undefined
+  }));
+  const allEvents = loadEvents()
+    .filter((e) => !isEventEnded(e.endsAt, now))
+    .map(localizeEvent);
   const openings = loadOpenings().filter((o) => !o.isClosed);
   const places = loadPlaces();
   const routes = loadRoutes();
@@ -91,28 +102,22 @@ apiRouter.get("/today", async (_req, res) => {
   const meta = loadPipelineMeta();
 
   // 第5章: ホーム画面に出すのは緊急度「高」と「中」のみ
-  const activeAlerts = allAlerts.filter((a) => {
-    if (a.resolved) return false;
-    if (a.severity !== "high" && a.severity !== "medium") return false;
-    // ストライキ等の先予告は本日または48時間以内、あるいはhighを優先表示
-    if (a.kind === "transport" && a.id.startsWith("tfl-planned-strike-")) {
-      return true;
-    }
-    return true;
-  });
+  const activeAlerts = allAlerts.filter((a) => !a.resolved && (a.severity === "high" || a.severity === "medium"));
 
-  // 今日の要点1行
-  const liveHighOrDisrupted = activeAlerts.find(
-    (a) => a.severity === "high" || (a.kind === "transport" && a.validFrom.slice(0, 10) <= todayStr)
+  // 当日発生中の緊急度「高」がある場合のみヘッドラインで注意喚起し、平時はおでかけ気分の上がる見出しにする
+  const sameDayHigh = activeAlerts.find(
+    (a) => a.severity === "high" && a.validFrom.slice(0, 10) <= todayStr
   );
-  const disruptedLine = commuteLines.find((c) => c.isDisrupted && c.lineId !== "waterloo-city");
-  let headlineOneLiner = getLondonSeasonalGreeting(now);
-  if (liveHighOrDisrupted) {
-    headlineOneLiner = liveHighOrDisrupted.title;
-  } else if (disruptedLine) {
-    headlineOneLiner = `${disruptedLine.name} に ${disruptedLine.statusJa} が出ています`;
-  } else if (activeAlerts.length > 0) {
-    headlineOneLiner = activeAlerts[0].title;
+  const severeCommute = commuteLines.find(
+    (c) => c.severityScore <= 4 && c.lineId !== "waterloo-city" && c.lineId !== "district"
+  );
+  let headlineOneLiner = isWeekendFocusDayLondon(now)
+    ? "今日はどこに出かけよう？ ご近所＆ロンドンの注目スポット"
+    : getLondonSeasonalGreeting(now);
+  if (sameDayHigh) {
+    headlineOneLiner = sameDayHigh.title;
+  } else if (severeCommute) {
+    headlineOneLiner = `${severeCommute.name} で ${severeCommute.statusJa} が発生中`;
   }
 
   // 今日・今夜のイベント（自宅編・職場編から最大3件）
@@ -127,6 +132,8 @@ apiRouter.get("/today", async (_req, res) => {
       return h === "weekend" || (isWeekendFocusDayLondon(now) && h === "today");
     })
     .slice(0, 3);
+
+  const featuredOutings = selectFeaturedOutings(allEvents, 6);
 
   // 直近30日以内の開店から最大2件
   const recentOpenings = openings
@@ -154,6 +161,7 @@ apiRouter.get("/today", async (_req, res) => {
     commuteLines,
     todayEvents: todayLocalEvents,
     weekendHighlights: weekendEvents,
+    featuredOutings,
     recentOpenings,
     todayRoute,
     todayQuiz,
@@ -182,7 +190,9 @@ apiRouter.get("/places/:id", (req, res) => {
 
 apiRouter.get("/events", (_req, res) => {
   const now = new Date();
-  const active = loadEvents().filter((e) => !isEventEnded(e.endsAt, now));
+  const active = loadEvents()
+    .filter((e) => !isEventEnded(e.endsAt, now))
+    .map(localizeEvent);
   res.json({
     events: active,
     lastUpdatedAt: loadPipelineMeta()?.lastSuccessfulRunAt ?? now.toISOString()
@@ -199,7 +209,7 @@ apiRouter.get("/events/:id", (req, res) => {
     return;
   }
   res.json({
-    event: found,
+    event: localizeEvent(found),
     isEnded: isEventEnded(found.endsAt, now),
     publicAreaCenters: PUBLIC_AREA_CENTERS
   });
@@ -207,8 +217,11 @@ apiRouter.get("/events/:id", (req, res) => {
 
 apiRouter.get("/alerts", (_req, res) => {
   res.json({
-    alerts: loadAlerts(),
-    commuteLines: loadCommute(),
+    alerts: loadAlerts().map(localizeAlert),
+    commuteLines: loadCommute().map((c) => ({
+      ...c,
+      reason: c.reason ? localizeTflReasonJa(c.name, c.statusJa, c.reason) : undefined
+    })),
     lastUpdatedAt: loadPipelineMeta()?.lastSuccessfulRunAt ?? new Date().toISOString()
   });
 });
@@ -291,8 +304,8 @@ apiRouter.get("/search", (req, res) => {
     `${p.name} ${p.nameEn ?? ""} ${p.category} ${p.description} ${p.addressNote ?? ""}`.toLowerCase().includes(q)
   );
 
-  const activeEvents = loadEvents().map((e) => ({ ...e, isEnded: isEventEnded(e.endsAt, now) }));
-  const archivedEvents = loadArchivedEvents().map((e) => ({ ...e, isEnded: true }));
+  const activeEvents = loadEvents().map((e) => ({ ...localizeEvent(e), isEnded: isEventEnded(e.endsAt, now) }));
+  const archivedEvents = loadArchivedEvents().map((e) => ({ ...localizeEvent(e), isEnded: true }));
   const seenEventIds = new Set<string>();
   const allEvents = [...activeEvents, ...archivedEvents].filter((e) => {
     if (seenEventIds.has(e.id)) return false;

@@ -40,6 +40,7 @@ export interface TodayPayload {
   commuteLines: CommuteLineStatus[];
   todayEvents: EventItem[];
   weekendHighlights: EventItem[];
+  featuredOutings?: EventItem[];
   recentOpenings: OpeningItem[];
   todayRoute: WalkRoute | null;
   todayQuiz: QuizItem | null;

@@ -1,15 +1,6 @@
 import type { EventItem } from "../lib/types.ts";
+import { cleanRawText, localizeEvent } from "../lib/localize.ts";
 import { computeWalkTimesForTarget, type AnchorCoords } from "./compute-walk-times.ts";
-
-function decodeEntities(str: string): string {
-  return str
-    .replace(/&amp;/g, "&")
-    .replace(/&#039;/g, "'")
-    .replace(/&#x27;/g, "'")
-    .replace(/&quot;/g, '"')
-    .replace(/\s+/g, " ")
-    .trim();
-}
 
 function parseMonthDayYear(str: string): Date | null {
   const d = new Date(`${str} 12:00:00Z`);
@@ -22,7 +13,7 @@ export async function fetchLondonMuseumEvents(
 ): Promise<EventItem[]> {
   const fetchedAt = now.toISOString();
   const res = await fetch("https://www.londonmuseum.org.uk/whats-on/", {
-    headers: { "User-Agent": "WagaNiwaLocalPortal/1.0" }
+    headers: { "User-Agent": "GokinjoPortal/1.0" }
   });
   if (!res.ok) throw new Error(`London Museum HTTP ${res.status}`);
   const html = await res.text();
@@ -37,11 +28,11 @@ export async function fetchLondonMuseumEvents(
   for (const rel of slugs) {
     const url = `https://www.londonmuseum.org.uk${rel}`;
     try {
-      const pRes = await fetch(url, { headers: { "User-Agent": "WagaNiwaLocalPortal/1.0" } });
+      const pRes = await fetch(url, { headers: { "User-Agent": "GokinjoPortal/1.0" } });
       if (!pRes.ok) continue;
       const pageHtml = await pRes.text();
       const h1 = pageHtml.match(/<h1[^>]*>([\s\S]*?)<\/h1>/);
-      const title = h1 ? decodeEntities(h1[1].replace(/<[^>]+>/g, "")) : "";
+      const title = h1 ? cleanRawText(h1[1]) : "";
       if (!title) continue;
 
       const h1Idx = pageHtml.indexOf("<h1");
@@ -69,30 +60,32 @@ export async function fetchLondonMuseumEvents(
       const isFree = /\bfree\b/i.test(text.slice(0, 12000));
       const slugId = rel.replace(/^\/whats-on\/|\/$/g, "");
 
-      events.push({
-        id: `lm-${slugId}`,
-        title,
-        titleEn: title,
-        venue: slugId.includes("roman-fort") ? "London Wall / Smithfield" : "London Museum (Smithfield)",
-        area: "home",
-        category: slugId.includes("tour") || slugId.includes("walk") ? "その他" : "展示",
-        description: "London Museum (Smithfield) 公式プログラム。歴史や地域の見どころを掘り下げる催しです。",
-        startsAt: startDate.toISOString(),
-        endsAt: endDate.toISOString(),
-        ticketNote: isFree ? "無料（公式サイトから事前確認推奨）" : "要チケット（公式サイトで確認）",
-        walkTimes: smithfieldWalk,
-        officialUrl: url,
-        lat: 51.5186,
-        lng: -0.1021,
-        sources: [
-          {
-            name: "London Museum 公式イベントページ",
-            url,
-            fetchedAt
-          }
-        ],
-        updatedAt: fetchedAt
-      });
+      events.push(
+        localizeEvent({
+          id: `lm-${slugId}`,
+          title,
+          titleEn: title,
+          venue: slugId.includes("roman-fort") ? "London Wall / Smithfield" : "London Museum (Smithfield)",
+          area: "home",
+          category: slugId.includes("tour") || slugId.includes("walk") ? "その他" : "展示",
+          description: "London Museum (Smithfield) 公式プログラム。歴史や地域の見どころを掘り下げる催しです。",
+          startsAt: startDate.toISOString(),
+          endsAt: endDate.toISOString(),
+          ticketNote: isFree ? "無料（公式サイトから事前確認推奨）" : "要チケット（公式サイトで確認）",
+          walkTimes: smithfieldWalk,
+          officialUrl: url,
+          lat: 51.5186,
+          lng: -0.1021,
+          sources: [
+            {
+              name: "London Museum 公式イベントページ",
+              url,
+              fetchedAt
+            }
+          ],
+          updatedAt: fetchedAt
+        })
+      );
     } catch {
       // 個別ページ失敗時はスキップ
     }

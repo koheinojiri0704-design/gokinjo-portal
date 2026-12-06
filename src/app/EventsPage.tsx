@@ -74,9 +74,9 @@ export function EventsContent({ events, coupleState, onToggleSave, now }: Conten
       <div className="seg-tabs" role="tablist" aria-label="エリア切替">
         {[
           { id: "all", label: "すべて" },
-          { id: "home", label: "自宅編" },
-          { id: "office", label: "職場編" },
-          { id: "london", label: "ロンドン必見" }
+          { id: "home", label: "自宅周辺" },
+          { id: "office", label: "職場周辺" },
+          { id: "london", label: "ロンドン注目" }
         ].map((t) => (
           <button
             key={t.id}
@@ -121,7 +121,7 @@ export function EventsContent({ events, coupleState, onToggleSave, now }: Conten
             <div className="section-head">
               <h2 className="section-title">{sec.label} ({sec.items.length}件)</h2>
             </div>
-            <div className="card-stack">
+            <div className="outing-grid">
               {sec.items.map((ev) => (
                 <EventCard
                   key={ev.id}
