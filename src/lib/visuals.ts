@@ -1,242 +1,220 @@
-import type { ChecklistSpot, DealItem, EventItem, OpeningItem, Place, WalkRoute } from "../../lib/types.ts";
+import type { ChecklistSpot, EventItem, OpeningItem, Place, WalkRoute } from "../../lib/types.ts";
 
 export interface VisualAsset {
   src: string;
   alt: string;
   accentTag?: string;
+  creditSlug?: string;
 }
 
 function imgPath(fileName: string): string {
-  const base = import.meta.env.BASE_URL || "/";
+  const base = import.meta.env?.BASE_URL || "/";
   return `${base}images/${fileName}`;
 }
 
-export function getEventVisual(event: EventItem): VisualAsset {
-  const text = `${event.id} ${event.venue} ${event.title} ${event.titleEn ?? ""}`.toLowerCase();
+function spotAsset(slug: string, alt: string, accentTag?: string): VisualAsset {
+  return {
+    src: imgPath(`spots/${slug}.jpg`),
+    alt,
+    accentTag,
+    creditSlug: slug
+  };
+}
 
+const CHECKLIST_PHOTO_BY_ID: Record<string, string> = {
+  "chk-british-museum": "british-museum",
+  "chk-tower-of-london": "tower-of-london",
+  "chk-westminster-abbey": "westminster-abbey",
+  "chk-st-pauls-cathedral": "st-pauls-cathedral",
+  "chk-national-gallery": "national-gallery",
+  "chk-tate-modern": "tate-modern",
+  "chk-vam-museum": "vam-museum",
+  "chk-natural-history-museum": "natural-history-museum",
+  "chk-kew-gardens": "kew-gardens",
+  "chk-borough-bankside": "borough-market",
+  "chk-greenwich": "greenwich",
+  "chk-hampton-court": "hampton-court",
+  "chk-hampstead-heath": "hampstead-heath",
+  "chk-richmond-park": "richmond-park",
+  "chk-columbia-road": "columbia-road",
+  "chk-little-venice": "little-venice",
+  "chk-highgate": "highgate",
+  "chk-windsor-castle": "windsor-castle",
+  "chk-oxford": "oxford",
+  "chk-cambridge": "cambridge",
+  "chk-bath": "bath",
+  "chk-brighton": "brighton",
+  "chk-seven-sisters": "seven-sisters",
+  "chk-canterbury": "canterbury",
+  "chk-rye": "rye",
+  "chk-cotswolds": "cotswolds",
+  "chk-york": "york",
+  "chk-edinburgh": "edinburgh",
+  "chk-lake-district": "lake-district",
+  "chk-cornwall-st-ives": "cornwall-st-ives"
+};
+
+const PLACE_PHOTO_BY_ID: Record<string, { file: string; creditSlug: string }> = {
+  "barbican-centre": { file: "barbican-lakeside.jpg", creditSlug: "barbican-lakeside" },
+  "barbican-conservatory": { file: "spots/barbican-conservatory.jpg", creditSlug: "barbican-conservatory" },
+  "london-museum-smithfield": { file: "spots/smithfield-market.jpg", creditSlug: "smithfield-market" },
+  "the-charterhouse": { file: "spots/the-charterhouse.jpg", creditSlug: "the-charterhouse" },
+  "st-bartholomew-the-great": { file: "spots/st-bartholomew-the-great.jpg", creditSlug: "st-bartholomew-the-great" },
+  "postmans-park": { file: "spots/postmans-park.jpg", creditSlug: "postmans-park" },
+  "museum-order-st-john": { file: "spots/st-johns-gate.jpg", creditSlug: "st-johns-gate" },
+  "st-giles-cripplegate": { file: "spots/st-giles-cripplegate.jpg", creditSlug: "st-giles-cripplegate" },
+  "st-john-smithfield": { file: "spots/st-john-smithfield.jpg", creditSlug: "st-john-smithfield" },
+  "quality-chop-house": { file: "spots/quality-chop-house.jpg", creditSlug: "quality-chop-house" },
+  "whitecross-street-market": { file: "spots/whitecross-street.jpg", creditSlug: "whitecross-street" },
+  "bunhill-fields": { file: "spots/bunhill-fields.jpg", creditSlug: "bunhill-fields" },
+  "exmouth-market": { file: "spots/exmouth-market.jpg", creditSlug: "exmouth-market" },
+  "leadenhall-market": { file: "spots/leadenhall-market.jpg", creditSlug: "leadenhall-market" },
+  "sky-garden": { file: "spots/sky-garden.jpg", creditSlug: "sky-garden" },
+  "horizon-22": { file: "spots/horizon-22.jpg", creditSlug: "horizon-22" },
+  "garden-at-120": { file: "spots/garden-at-120.jpg", creditSlug: "garden-at-120" },
+  "bank-of-england-museum": { file: "spots/bank-of-england.jpg", creditSlug: "bank-of-england" },
+  "guildhall-art-gallery": { file: "spots/guildhall.jpg", creditSlug: "guildhall" },
+  "st-dunstan-in-the-east": { file: "spots/st-dunstan-in-the-east.jpg", creditSlug: "st-dunstan-in-the-east" },
+  "old-spitalfields-market": { file: "spots/old-spitalfields-market.jpg", creditSlug: "old-spitalfields-market" },
+  "royal-exchange": { file: "spots/royal-exchange.jpg", creditSlug: "royal-exchange" },
+  "london-mithraeum": { file: "spots/london-mithraeum.jpg", creditSlug: "london-mithraeum" },
+  "st-pauls-cathedral": { file: "spots/st-pauls-cathedral.jpg", creditSlug: "st-pauls-cathedral" },
+  "monument-great-fire": { file: "spots/monument-great-fire.jpg", creditSlug: "monument-great-fire" },
+  "barts-hospital-museum": { file: "spots/barts-hospital.jpg", creditSlug: "barts-hospital" },
+  "monmouth-coffee-borough": { file: "spots/monmouth-coffee.jpg", creditSlug: "monmouth-coffee" },
+  "columbia-road-flower-market": { file: "spots/columbia-road.jpg", creditSlug: "columbia-road" },
+  "borough-market-london": { file: "spots/borough-market.jpg", creditSlug: "borough-market" },
+  "hampstead-heath-village": { file: "spots/hampstead-heath.jpg", creditSlug: "hampstead-heath" },
+  "greenwich-market-park": { file: "spots/greenwich.jpg", creditSlug: "greenwich" }
+};
+
+const ROUTE_PHOTO_BY_ID: Record<string, { file: string; creditSlug: string; alt: string }> = {
+  "route-home-30-barbican-wall": {
+    file: "barbican-lakeside.jpg",
+    creditSlug: "barbican-lakeside",
+    alt: "バービカン湖畔の散歩コース"
+  },
+  "route-home-60-smithfield-clerkenwell": {
+    file: "spots/smithfield-market.jpg",
+    creditSlug: "smithfield-market",
+    alt: "スミスフィールドとクラーケンウェル散策"
+  },
+  "route-home-90-city-christmas-lights": {
+    file: "spots/leadenhall-market.jpg",
+    creditSlug: "leadenhall-market",
+    alt: "レドンホール・シティー街歩きコース"
+  },
+  "route-office-30-alleyways": {
+    file: "spots/st-dunstan-in-the-east.jpg",
+    creditSlug: "st-dunstan-in-the-east",
+    alt: "セント・ダンスタン廃墟庭園とシティー路地裏散歩"
+  },
+  "route-office-45-commute-home": {
+    file: "spots/royal-exchange.jpg",
+    creditSlug: "royal-exchange",
+    alt: "シティー中心部から自宅方面への夕暮れウォーク"
+  }
+};
+
+export function getChecklistVisual(spot: ChecklistSpot): VisualAsset | null {
+  const slug = CHECKLIST_PHOTO_BY_ID[spot.id];
+  if (!slug) return null;
+  return spotAsset(slug, `${spot.name} (${spot.nameEn})`);
+}
+
+export function getPlaceVisual(place: Place): VisualAsset | null {
+  const match = PLACE_PHOTO_BY_ID[place.id];
+  if (!match) return null;
+  return {
+    src: imgPath(match.file),
+    alt: `${place.name}${place.nameEn && place.nameEn !== place.name ? ` (${place.nameEn})` : ""}`,
+    creditSlug: match.creditSlug
+  };
+}
+
+export function getEventVisual(event: EventItem): VisualAsset | null {
+  const venue = event.venue.toLowerCase();
   let accentTag: string | undefined;
   if (event.ticketNote?.includes("無料")) accentTag = "無料・予約不要あり";
   else if (event.area === "office") accentTag = "職場のすぐ近く";
   else if (event.area === "home") accentTag = "自宅徒歩圏";
 
-  if (text.includes("leadenhall")) {
-    return {
-      src: imgPath("leadenhall-winter.jpg"),
-      alt: "冬のイルミネーションが灯るレドンホール・マーケットのアーケード",
-      accentTag
-    };
+  if (event.id === "barbican-visit-the-conservatory") {
+    return spotAsset("barbican-conservatory", `${event.title} — Barbican Conservatory`, accentTag);
   }
-  if (text.includes("londonmuseum") || text.includes("smithfield") || event.id.startsWith("lm-")) {
-    return {
-      src: imgPath("smithfield-museum.jpg"),
-      alt: "歴史あるスミスフィールドの街並みとロンドン博物館周辺",
-      accentTag
-    };
-  }
-  if (text.includes("kew") || text.includes("columbia")) {
-    return {
-      src: imgPath("city-garden-walk.jpg"),
-      alt: `${event.title} — 豊かな植物と光に包まれた王立庭園の風景`,
-      accentTag
-    };
-  }
-  if (text.includes("bath") || text.includes("brighton") || text.includes("hampton")) {
-    return {
-      src: imgPath("uk-countryside-trip.jpg"),
-      alt: `${event.title} — イギリス郊外の美しい街並み・宮殿旅`,
-      accentTag
-    };
-  }
-  if (text.includes("greenwich") || text.includes("southbank") || text.includes("tate")) {
-    return {
-      src: imgPath("london-landmark-thames.jpg"),
-      alt: `${event.title} — テームズ川とロンドンの象徴的な景観`,
-      accentTag
-    };
-  }
-  if (
-    text.includes("conservatory") ||
-    text.includes("植物園") ||
-    text.includes("yuko-mohri") ||
-    text.includes("ryman") ||
-    event.category === "展示"
-  ) {
-    return {
-      src: imgPath("barbican-arts.jpg"),
-      alt: "バービカン・センターの陽光あふれる熱帯植物園・アート空間",
-      accentTag
-    };
-  }
-  if (
-    event.category === "ミュージカル" ||
-    event.category === "スポーツ" ||
-    event.area === "london" ||
-    text.includes("concert") ||
-    text.includes("theatre") ||
-    text.includes("godzilla")
-  ) {
-    return {
-      src: imgPath("westend-theatre.jpg"),
-      alt: "夜の光が輝くロンドン中心部の劇場街",
-      accentTag: event.area === "london" ? "ロンドン・近郊" : accentTag
-    };
-  }
-  if (text.includes("barbican") || text.includes("gallery") || text.includes("exhibition")) {
-    return {
-      src: imgPath("barbican-arts.jpg"),
-      alt: "バービカン・センターの建築とアート空間",
-      accentTag
-    };
-  }
-  return {
-    src: imgPath("barbican-lakeside.jpg"),
-    alt: "バービカン・センター湖畔テラスの風景",
-    accentTag
-  };
-}
-
-export function getPlaceVisual(place: Place): VisualAsset {
-  const text = `${place.id} ${place.name} ${place.nameEn ?? ""} ${place.category}`.toLowerCase();
-
-  if (place.category === "カフェ" || place.category === "レストラン" || place.category === "美容") {
-    return {
-      src: imgPath("london-cafe-dining.jpg"),
-      alt: `${place.name} — ロンドンのスペシャルティカフェ・ダイニング風景`
-    };
-  }
-  if (
-    text.includes("columbia") ||
-    text.includes("hampstead") ||
-    (place.category === "公園・水辺" && !text.includes("barbican") && !text.includes("sky garden"))
-  ) {
-    return {
-      src: imgPath("city-garden-walk.jpg"),
-      alt: `${place.name} — 緑と花に包まれたロンドンの名所`
-    };
-  }
-  if (text.includes("greenwich") || text.includes("borough-market") || text.includes("st-pauls") || text.includes("monument")) {
-    return {
-      src: imgPath("london-landmark-thames.jpg"),
-      alt: `${place.name} — テームズ川・歴史あるロンドンの風景`
-    };
-  }
-  if (
-    text.includes("leadenhall") ||
-    text.includes("royal-exchange") ||
-    text.includes("spitalfields") ||
-    text.includes("eataly") ||
-    text.includes("marks-spencer")
-  ) {
-    return {
-      src: imgPath("leadenhall-winter.jpg"),
-      alt: `${place.name} — レドンホール・シティー周辺`
-    };
-  }
-  if (text.includes("barbican") || text.includes("sky-garden") || text.includes("garden-at-120")) {
-    return {
-      src: imgPath("barbican-arts.jpg"),
-      alt: `${place.name} — 建築と緑の空間`
-    };
-  }
-  if (
-    text.includes("smithfield") ||
-    text.includes("charterhouse") ||
-    text.includes("guildhall") ||
-    text.includes("barts") ||
-    text.includes("boots") ||
-    text.includes("waitrose") ||
-    text.includes("daunt")
-  ) {
-    return {
-      src: imgPath("smithfield-museum.jpg"),
-      alt: `${place.name} — スミスフィールド・シティー周辺の街並み`
-    };
-  }
-  return {
-    src: imgPath("barbican-lakeside.jpg"),
-    alt: `${place.name} の周辺風景`
-  };
-}
-
-export function getOpeningVisual(opening: OpeningItem): VisualAsset {
-  const text = `${opening.id} ${opening.placeName} ${opening.category}`.toLowerCase();
-  if (text.includes("museum") || text.includes("smithfield")) {
-    return {
-      src: imgPath("smithfield-museum.jpg"),
-      alt: `${opening.placeName}（スミスフィールド周辺の新スポット）`
-    };
-  }
-  return {
-    src: imgPath("london-cafe-dining.jpg"),
-    alt: `${opening.placeName}（新しくオープンした注目のお店）`
-  };
-}
-
-export function getRouteVisual(route: WalkRoute): VisualAsset {
-  const text = `${route.id} ${route.title}`.toLowerCase();
-  if (text.includes("christmas") || text.includes("レドンホール") || text.includes("取引所")) {
-    return {
-      src: imgPath("leadenhall-winter.jpg"),
-      alt: `${route.title} — 冬の光が美しいレドンホール方面コース`
-    };
-  }
-  if (text.includes("alleyways") || text.includes("庭園")) {
-    return {
-      src: imgPath("city-garden-walk.jpg"),
-      alt: `${route.title} — 緑あふれる歴史庭園ウォーク`
-    };
-  }
-  if (text.includes("smithfield")) {
-    return {
-      src: imgPath("smithfield-museum.jpg"),
-      alt: `${route.title} — スミスフィールド＆クラーケンウェル散策`
-    };
-  }
-  if (text.includes("barbican")) {
+  if (venue.includes("barbican")) {
     return {
       src: imgPath("barbican-lakeside.jpg"),
-      alt: `${route.title} — バービカン湖畔の散歩コース`
+      alt: `${event.title} — Barbican Centre`,
+      accentTag,
+      creditSlug: "barbican-lakeside"
     };
   }
+  if (venue.includes("leadenhall")) {
+    return spotAsset("leadenhall-market", `${event.title} — Leadenhall Market`, accentTag);
+  }
+  if (venue.includes("smithfield") || event.id.startsWith("lm-")) {
+    return spotAsset("smithfield-market", `${event.title} — Smithfield / London Museum`, accentTag);
+  }
+  if (venue.includes("somerset house")) {
+    return spotAsset("somerset-house", `${event.title} — Somerset House`, accentTag);
+  }
+  if (venue.includes("hampton court")) {
+    return spotAsset("hampton-court", `${event.title} — Hampton Court Palace`, accentTag);
+  }
+  if (venue.includes("bath abbey") || event.id === "c-bath-christmas-market") {
+    return spotAsset("bath", `${event.title} — Bath`, accentTag);
+  }
+  if (venue.includes("tate modern")) {
+    return spotAsset("tate-modern", `${event.title} — Tate Modern`, accentTag);
+  }
+  if (venue.includes("greenwich") || venue.includes("queen's house")) {
+    return spotAsset("greenwich", `${event.title} — Greenwich`, accentTag);
+  }
+  if (venue.includes("southbank centre")) {
+    return spotAsset("southbank-centre", `${event.title} — Southbank Centre`, accentTag);
+  }
+  if (venue.includes("kew")) {
+    return spotAsset("kew-gardens", `${event.title} — Kew Gardens`, accentTag);
+  }
+  if (venue.includes("brighton")) {
+    return spotAsset("brighton", `${event.title} — Brighton`, accentTag);
+  }
+  if (venue.includes("national theatre")) {
+    return spotAsset("national-theatre", `${event.title} — National Theatre`, accentTag);
+  }
+  if (venue.includes("sadler's wells")) {
+    return spotAsset("sadlers-wells", `${event.title} — Sadler's Wells Theatre`, accentTag);
+  }
+  if (venue.includes("savoy theatre")) {
+    return spotAsset("savoy-theatre", `${event.title} — Savoy Theatre`, accentTag);
+  }
+  if (venue.includes("lyric theatre")) {
+    return spotAsset("lyric-theatre", `${event.title} — Lyric Theatre`, accentTag);
+  }
+  if (venue.includes("stamford bridge")) {
+    return spotAsset("stamford-bridge", `${event.title} — Stamford Bridge`, accentTag);
+  }
+  if (venue.includes("tottenham hotspur stadium")) {
+    return spotAsset("tottenham-hotspur-stadium", `${event.title} — Tottenham Hotspur Stadium`, accentTag);
+  }
+
+  return null;
+}
+
+export function getOpeningVisual(opening: OpeningItem): VisualAsset | null {
+  if (opening.id === "open-london-museum-smithfield") {
+    return spotAsset("smithfield-market", `${opening.placeName}（スミスフィールド周辺）`);
+  }
+  return null;
+}
+
+export function getRouteVisual(route: WalkRoute): VisualAsset | null {
+  const match = ROUTE_PHOTO_BY_ID[route.id];
+  if (!match) return null;
   return {
-    src: imgPath("city-garden-walk.jpg"),
-    alt: route.title
+    src: imgPath(match.file),
+    alt: match.alt,
+    creditSlug: match.creditSlug
   };
-}
-
-export function getChecklistVisual(spot: ChecklistSpot): VisualAsset {
-  switch (spot.imageKey) {
-    case "london-landmark":
-      return { src: imgPath("london-landmark-thames.jpg"), alt: `${spot.name} — ロンドンを代表する名所風景` };
-    case "uk-countryside":
-      return { src: imgPath("uk-countryside-trip.jpg"), alt: `${spot.name} — イギリス日帰り・週末旅の景色` };
-    case "rail-travel":
-      return { src: imgPath("rail-flight-travel.jpg"), alt: `${spot.name} — 鉄道で巡る英国旅` };
-    case "barbican-arts":
-      return { src: imgPath("barbican-arts.jpg"), alt: `${spot.name} — 美術館・建築空間` };
-    case "city-garden":
-      return { src: imgPath("city-garden-walk.jpg"), alt: `${spot.name} — 緑と花に包まれた庭園・公園` };
-    case "leadenhall":
-      return { src: imgPath("leadenhall-winter.jpg"), alt: `${spot.name} — 歴史あるアーケード` };
-    case "smithfield":
-      return { src: imgPath("smithfield-museum.jpg"), alt: `${spot.name} — 博物館・歴史建築` };
-    case "westend":
-      return { src: imgPath("westend-theatre.jpg"), alt: `${spot.name} — ロンドン中心部の文化スポット` };
-    case "cafe":
-      return { src: imgPath("london-cafe-dining.jpg"), alt: `${spot.name} — マーケット＆グルメ散歩` };
-  }
-}
-
-export function getDealVisual(deal: DealItem): VisualAsset {
-  switch (deal.category) {
-    case "rail":
-    case "eurostar":
-      return { src: imgPath("rail-flight-travel.jpg"), alt: `${deal.title} — 鉄道＆ユーロスターのお得情報` };
-    case "flight":
-      return { src: imgPath("uk-countryside-trip.jpg"), alt: `${deal.title} — イギリス発ヨーロッパ旅行セール` };
-    case "ticket":
-      return { src: imgPath("westend-theatre.jpg"), alt: `${deal.title} — 観光・ミュージカル割引情報` };
-    case "insider":
-      return { src: imgPath("london-landmark-thames.jpg"), alt: `${deal.title} — ロンドン最新の耳より情報` };
-  }
 }

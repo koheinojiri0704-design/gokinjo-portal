@@ -49,7 +49,8 @@ export default defineConfig({
         ]
       },
       injectManifest: {
-        globPatterns: ["**/*.{js,css,html,ico,png,jpg,svg,webmanifest}"]
+        globPatterns: ["**/*.{js,css,html,ico,png,jpg,svg,webmanifest}"],
+        globIgnores: ["images/spots/**"]
       },
       devOptions: {
         enabled: false

@@ -1,0 +1,514 @@
+[
+  {
+    "slug": "barbican-lakeside",
+    "file": "images/barbican-lakeside.jpg",
+    "label": "Barbican Lakeside Terrace",
+    "author": "Matt Brown",
+    "license": "CC BY 2.0",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Barbican_Lakeside_2023-08-23.jpg"
+  },
+  {
+    "slug": "british-museum",
+    "file": "images/spots/british-museum.jpg",
+    "label": "大英博物館 (British Museum)",
+    "author": "Ham",
+    "license": "CC BY-SA 3.0",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:British_Museum_from_NE_2.JPG"
+  },
+  {
+    "slug": "tower-of-london",
+    "file": "images/spots/tower-of-london.jpg",
+    "label": "ロンドン塔 (Tower of London)",
+    "author": "[Duncan] from Nottingham, UK",
+    "license": "CC BY 2.0",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Tower_of_London_from_the_Shard_(8515883950).jpg"
+  },
+  {
+    "slug": "westminster-abbey",
+    "file": "images/spots/westminster-abbey.jpg",
+    "label": "ウェストミンスター寺院 (Westminster Abbey)",
+    "author": "Ozeye",
+    "license": "CC BY-SA 3.0",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:The_West_front_of_Westminster_Abbey_and_Victoria_Tower.jpg"
+  },
+  {
+    "slug": "st-pauls-cathedral",
+    "file": "images/spots/st-pauls-cathedral.jpg",
+    "label": "セント・ポール大聖堂 (St Paul's Cathedral)",
+    "author": "Mark Fosh",
+    "license": "CC BY 2.0",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:St_Pauls_aerial_(cropped).jpg"
+  },
+  {
+    "slug": "national-gallery",
+    "file": "images/spots/national-gallery.jpg",
+    "label": "ナショナル・ギャラリー (National Gallery)",
+    "author": "Diego Delso",
+    "license": "CC BY-SA 4.0",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Galer%C3%ADa_Nacional,_Londres,_Inglaterra,_2014-08-07,_DD_036.JPG"
+  },
+  {
+    "slug": "tate-modern",
+    "file": "images/spots/tate-modern.jpg",
+    "label": "テート・モダン (Tate Modern)",
+    "author": "Richard West",
+    "license": "CC BY-SA 2.0",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:London_Cityscape_,_The_Millennium_Bridge_And_Tate_Modern_-_geograph.org.uk_-_4194311.jpg"
+  },
+  {
+    "slug": "natural-history-museum",
+    "file": "images/spots/natural-history-museum.jpg",
+    "label": "ロンドン自然史博物館 (Natural History Museum)",
+    "author": "Diliff",
+    "license": "CC BY-SA 3.0",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Natural_History_Museum_London_Jan_2006.jpg"
+  },
+  {
+    "slug": "kew-gardens",
+    "file": "images/spots/kew-gardens.jpg",
+    "label": "キュー・ガーデン (Kew Gardens)",
+    "author": "Diliff",
+    "license": "CC BY-SA 3.0",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Kew_Gardens_Palm_House,_London_-_July_2009.jpg"
+  },
+  {
+    "slug": "borough-market",
+    "file": "images/spots/borough-market.jpg",
+    "label": "バラ・マーケット (Borough Market)",
+    "author": "Chris Talbot",
+    "license": "CC BY-SA 2.0",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:London_-_Borough_Market_-_geograph.org.uk_-_2976733.jpg"
+  },
+  {
+    "slug": "greenwich",
+    "file": "images/spots/greenwich.jpg",
+    "label": "グリニッジ (Old Royal Naval College)",
+    "author": "Dmitry Tonkonog",
+    "license": "CC BY-SA 3.0",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Royal_Naval_College_Greenwich_view_from_the_Thames.jpg"
+  },
+  {
+    "slug": "hampton-court",
+    "file": "images/spots/hampton-court.jpg",
+    "label": "ハンプトン・コート宮殿 (Hampton Court Palace)",
+    "author": "Tilman2007",
+    "license": "CC BY-SA 4.0",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Hampton_Court_Palace,_West_Front_Richmond_upon_Thames_1193127_20230823_0050.jpg"
+  },
+  {
+    "slug": "hampstead-heath",
+    "file": "images/spots/hampstead-heath.jpg",
+    "label": "ハムステッド・ヒース＆ケンウッド (Hampstead Heath)",
+    "author": "Dudley Miles",
+    "license": "CC BY-SA 3.0",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:01DVG_HAMPSTEAD_HEATH_EXTENSION.jpg"
+  },
+  {
+    "slug": "richmond-park",
+    "file": "images/spots/richmond-park.jpg",
+    "label": "リッチモンド公園 (Richmond Park)",
+    "author": "Stefan Czapski",
+    "license": "CC BY-SA 2.0",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Ham_Bottom_in_late_November_-_geograph.org.uk_-_5214113.jpg"
+  },
+  {
+    "slug": "columbia-road",
+    "file": "images/spots/columbia-road.jpg",
+    "label": "コロンビア・ロード・フラワーマーケット",
+    "author": "SunDawn",
+    "license": "CC BY-SA 4.0",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Columbia_Road_Flower_Market_2022.jpg"
+  },
+  {
+    "slug": "little-venice",
+    "file": "images/spots/little-venice.jpg",
+    "label": "リトル・ヴェニス (Little Venice)",
+    "author": "Matthias v.d. Elbe",
+    "license": "CC BY-SA 4.0",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Little_Venice_in_March.jpg"
+  },
+  {
+    "slug": "highgate",
+    "file": "images/spots/highgate.jpg",
+    "label": "ハイゲート (Highgate Cemetery)",
+    "author": "Panyd The muffin is not subtle",
+    "license": "CC BY-SA 3.0",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Highgate_Cemetery_East.JPG"
+  },
+  {
+    "slug": "windsor-castle",
+    "file": "images/spots/windsor-castle.jpg",
+    "label": "ウィンザー城 (Windsor Castle)",
+    "author": "Diliff",
+    "license": "CC BY 2.5",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Windsor_Castle_at_Sunset_-_Nov_2006.jpg"
+  },
+  {
+    "slug": "oxford",
+    "file": "images/spots/oxford.jpg",
+    "label": "オックスフォード (Oxford / Radcliffe Camera)",
+    "author": "Julian Herzog ( Website )",
+    "license": "CC BY 4.0",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Radcliffe_Camera_Oxford_2018_03.jpg"
+  },
+  {
+    "slug": "cambridge",
+    "file": "images/spots/cambridge.jpg",
+    "label": "ケンブリッジ (King's College & River Cam)",
+    "author": "Ben Brooksbank",
+    "license": "CC BY-SA 2.0",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Cambridge_punting_geograph-4091576-by-Ben-Brooksbank.jpg"
+  },
+  {
+    "slug": "bath",
+    "file": "images/spots/bath.jpg",
+    "label": "バース (Roman Baths & Royal Crescent)",
+    "author": "Diliff",
+    "license": "CC BY 2.5",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Roman_Baths_in_Bath_Spa,_England_-_July_2006.jpg"
+  },
+  {
+    "slug": "brighton",
+    "file": "images/spots/brighton.jpg",
+    "label": "ブライトン (Royal Pavilion)",
+    "author": "Qmin",
+    "license": "CC BY-SA 3.0",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Brighton_royal_pavilion_Qmin.jpg"
+  },
+  {
+    "slug": "seven-sisters",
+    "file": "images/spots/seven-sisters.jpg",
+    "label": "セブン・シスターズ (Seven Sisters Cliffs)",
+    "author": "Ian Hawfinch",
+    "license": "CC BY-SA 2.0",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Coastguard_Cottages_-_view_towards_the_Seven_Sisters_-_geograph.org.uk_-_6833312.jpg"
+  },
+  {
+    "slug": "canterbury",
+    "file": "images/spots/canterbury.jpg",
+    "label": "カンタベリー大聖堂 (Canterbury Cathedral)",
+    "author": "DimiTalen",
+    "license": "CC0",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Top_of_The_Corona_from_the_south,_Canterbury_Cathedral,_2019.jpg"
+  },
+  {
+    "slug": "rye",
+    "file": "images/spots/rye.jpg",
+    "label": "ライ (Mermaid Street, Rye)",
+    "author": "Colin Park",
+    "license": "CC BY-SA 2.0",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Mermaid_Street,_Rye_-_geograph.org.uk_-_2731921.jpg"
+  },
+  {
+    "slug": "cotswolds",
+    "file": "images/spots/cotswolds.jpg",
+    "label": "コッツウォルズ (Arlington Row, Bibury)",
+    "author": "Saffron Blaze",
+    "license": "CC BY-SA 3.0",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Arlington_Row_Bibury.jpg"
+  },
+  {
+    "slug": "york",
+    "file": "images/spots/york.jpg",
+    "label": "ヨーク (The Shambles & York Minster)",
+    "author": "FEGreene",
+    "license": "CC0",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:York_Minster_(2797690).jpg"
+  },
+  {
+    "slug": "edinburgh",
+    "file": "images/spots/edinburgh.jpg",
+    "label": "エディンバラ (Edinburgh Castle & Old Town)",
+    "author": "Daniel Kraft",
+    "license": "CC BY-SA 3.0",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Edinburgh_Castle_from_Esplanade_20211019.jpg"
+  },
+  {
+    "slug": "lake-district",
+    "file": "images/spots/lake-district.jpg",
+    "label": "湖水地方 (Windermere / Lake District)",
+    "author": "Abbasi1111",
+    "license": "CC BY 3.0",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Windermere_Lake_District_from_hill.JPG"
+  },
+  {
+    "slug": "cornwall-st-ives",
+    "file": "images/spots/cornwall-st-ives.jpg",
+    "label": "コーンウォール・セント・アイヴス (St Ives)",
+    "author": "waterborough",
+    "license": "Public domain",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Stives1.jpg"
+  },
+  {
+    "slug": "barbican-conservatory",
+    "file": "images/spots/barbican-conservatory.jpg",
+    "label": "バービカン・コンサバトリー (Barbican Conservatory)",
+    "author": "User:AcousticSurveyArtLab",
+    "license": "CC BY-SA 4.0",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:BarbicanConservatorySonic.jpg"
+  },
+  {
+    "slug": "leadenhall-market",
+    "file": "images/spots/leadenhall-market.jpg",
+    "label": "レドンホール・マーケット (Leadenhall Market)",
+    "author": "Diliff",
+    "license": "CC BY 2.5",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Leadenhall_Market_In_London_-_Feb_2006_rotated.jpg"
+  },
+  {
+    "slug": "the-charterhouse",
+    "file": "images/spots/the-charterhouse.jpg",
+    "label": "ザ・チャーターハウス (London Charterhouse)",
+    "author": "KJP1",
+    "license": "CC BY-SA 4.0",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:London_Charterhouse_-_Entrance_from_Charterhouse_Square.jpg"
+  },
+  {
+    "slug": "st-bartholomew-the-great",
+    "file": "images/spots/st-bartholomew-the-great.jpg",
+    "label": "聖バーソロミュー・ザ・グレート教会",
+    "author": "Matt Brown",
+    "license": "CC BY 2.0",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:St_Bartholomew-the-Great,_2025-02-28_(cropped).jpg"
+  },
+  {
+    "slug": "postmans-park",
+    "file": "images/spots/postmans-park.jpg",
+    "label": "ポストマンズ・パーク (Postman's Park)",
+    "author": "Iridescent",
+    "license": "CC BY-SA 3.0",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Postman%27s_Park_and_the_Wall_of_Heroes.JPG"
+  },
+  {
+    "slug": "st-johns-gate",
+    "file": "images/spots/st-johns-gate.jpg",
+    "label": "聖ヨハネ騎士団門 (St John's Gate)",
+    "author": "Graham Hogg",
+    "license": "CC BY-SA 2.0",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:St_John%27s_Gate,_Clerkenwell_-_geograph.org.uk_-_2100823.jpg"
+  },
+  {
+    "slug": "st-giles-cripplegate",
+    "file": "images/spots/st-giles-cripplegate.jpg",
+    "label": "セント・ジャイルズ教会 (St Giles Cripplegate)",
+    "author": "Rich Tea",
+    "license": "CC BY-SA 2.0",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:St_Giles_Cripplegate,_the_Barbican_-_geograph.org.uk_-_2338914.jpg"
+  },
+  {
+    "slug": "bunhill-fields",
+    "file": "images/spots/bunhill-fields.jpg",
+    "label": "バンヒル・フィールズ庭園 (Bunhill Fields)",
+    "author": "GrindtXX",
+    "license": "CC BY-SA 4.0",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Bunhill_Fields_2020.jpg"
+  },
+  {
+    "slug": "whitecross-street",
+    "file": "images/spots/whitecross-street.jpg",
+    "label": "ホワイトクロス・ストリート・マーケット",
+    "author": "Jwslubbock",
+    "license": "CC BY-SA 4.0",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Whitecross_Street,_London_a.jpg"
+  },
+  {
+    "slug": "exmouth-market",
+    "file": "images/spots/exmouth-market.jpg",
+    "label": "エクスマウス・マーケット (Exmouth Market)",
+    "author": "Elizabeth021082 at English Wikipedia",
+    "license": "Public domain",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Exmouth_Market.JPG"
+  },
+  {
+    "slug": "sky-garden",
+    "file": "images/spots/sky-garden.jpg",
+    "label": "スカイ・ガーデン (20 Fenchurch St)",
+    "author": "Colin",
+    "license": "CC BY-SA 4.0",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:The_Sky_Garden.jpg"
+  },
+  {
+    "slug": "horizon-22",
+    "file": "images/spots/horizon-22.jpg",
+    "label": "Horizon 22 (22 Bishopsgate)",
+    "author": "Sebastiandoe5",
+    "license": "CC BY-SA 4.0",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:22_Bishopsgate_and_Tower_42.jpg"
+  },
+  {
+    "slug": "garden-at-120",
+    "file": "images/spots/garden-at-120.jpg",
+    "label": "The Garden at 120 (Fen Court)",
+    "author": "Andy Li",
+    "license": "CC0",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:The_Garden_at_120,_London_2026-09-22_(3).jpg"
+  },
+  {
+    "slug": "bank-of-england",
+    "file": "images/spots/bank-of-england.jpg",
+    "label": "イングランド銀行博物館 (Bank of England)",
+    "author": "acediscovery",
+    "license": "CC BY 4.0",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Bank-of-England.jpg"
+  },
+  {
+    "slug": "guildhall",
+    "file": "images/spots/guildhall.jpg",
+    "label": "ギルドホール (Guildhall London)",
+    "author": "Diego Delso",
+    "license": "CC BY-SA 4.0",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Guildhall,_Londres,_Inglaterra,_2014-08-11,_DD_139.JPG"
+  },
+  {
+    "slug": "st-dunstan-in-the-east",
+    "file": "images/spots/st-dunstan-in-the-east.jpg",
+    "label": "セント・ダンスタン廃墟庭園",
+    "author": "Mike Quinn",
+    "license": "CC BY-SA 2.0",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Garden_at_St._Dunstan-in-the-East_-_geograph.org.uk_-_2353342.jpg"
+  },
+  {
+    "slug": "royal-exchange",
+    "file": "images/spots/royal-exchange.jpg",
+    "label": "ロイヤル・エクスチェンジ (Royal Exchange)",
+    "author": "Diego Delso",
+    "license": "CC BY-SA 4.0",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Bolsa,_Londres,_Inglaterra,_2014-08-11,_DD_144.JPG"
+  },
+  {
+    "slug": "old-spitalfields-market",
+    "file": "images/spots/old-spitalfields-market.jpg",
+    "label": "オールド・スピタルフィールズ・マーケット",
+    "author": "Diliff",
+    "license": "CC BY-SA 3.0",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Old_Spitalfields_Market_Panorama,_London,_UK_-_Diliff.jpg"
+  },
+  {
+    "slug": "london-mithraeum",
+    "file": "images/spots/london-mithraeum.jpg",
+    "label": "ロンドン・ミトラエウム (London Mithraeum)",
+    "author": "amandabhslater",
+    "license": "CC BY-SA 2.0",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:2024-09-04_London_Mithraeum_-_02.jpg"
+  },
+  {
+    "slug": "monument-great-fire",
+    "file": "images/spots/monument-great-fire.jpg",
+    "label": "ロンドン大火記念塔 (The Monument)",
+    "author": "Piotr Zarobkiewicz",
+    "license": "CC BY-SA 3.0",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:London_panorama_top_monument.jpg"
+  },
+  {
+    "slug": "barts-hospital",
+    "file": "images/spots/barts-hospital.jpg",
+    "label": "聖バーソロミュー病院 (St Bartholomew's Hospital)",
+    "author": "David Sivyer from London, United Kingdom",
+    "license": "CC BY-SA 2.0",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Lameness_and_Disease_sculptures,_St_Bartholomew%27s_Hospital,_London.jpg"
+  },
+  {
+    "slug": "somerset-house",
+    "file": "images/spots/somerset-house.jpg",
+    "label": "サマセット・ハウス (Somerset House)",
+    "author": "Anthony O'Neil",
+    "license": "CC BY-SA 2.0",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:The_courtyard_of_Somerset_House,_Strand,_London_-_geograph.org.uk_-_1601172.jpg"
+  },
+  {
+    "slug": "southbank-centre",
+    "file": "images/spots/southbank-centre.jpg",
+    "label": "サウスバンク・センター (Royal Festival Hall)",
+    "author": "Stephen Richards",
+    "license": "CC BY-SA 2.0",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Royal_Festival_Hall,_Belvedere_Road_(1).jpg"
+  },
+  {
+    "slug": "national-theatre",
+    "file": "images/spots/national-theatre.jpg",
+    "label": "ナショナル・シアター (National Theatre)",
+    "author": "Anthony O'Neil",
+    "license": "CC BY-SA 2.0",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:The_National_Theatre,_South_Bank,_London_-_geograph.org.uk_-_1861458.jpg"
+  },
+  {
+    "slug": "sadlers-wells",
+    "file": "images/spots/sadlers-wells.jpg",
+    "label": "サドラーズ・ウェルズ劇場 (Sadler's Wells)",
+    "author": "Sadler's Wells Theatre",
+    "license": "CC BY-SA 4.0",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Sadler%27s_Wells_Theatre_(September_2015).jpg"
+  },
+  {
+    "slug": "savoy-theatre",
+    "file": "images/spots/savoy-theatre.jpg",
+    "label": "サヴォイ劇場 (Savoy Theatre)",
+    "author": "N Chadwick",
+    "license": "CC BY-SA 2.0",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Savoy_Theatre_-_geograph.org.uk_-_5844035.jpg"
+  },
+  {
+    "slug": "lyric-theatre",
+    "file": "images/spots/lyric-theatre.jpg",
+    "label": "リリック劇場 (Lyric Theatre)",
+    "author": "Bryn Holmes",
+    "license": "CC BY-SA 2.0",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Lyric_Theatre,_Shaftesbury_Avenue_-_geograph.org.uk_-_7746457.jpg"
+  },
+  {
+    "slug": "stamford-bridge",
+    "file": "images/spots/stamford-bridge.jpg",
+    "label": "スタンフォード・ブリッジ (Stamford Bridge)",
+    "author": "Arne Müseler",
+    "license": "CC BY-SA 3.0 de",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:London_Stamford_Bridge.jpg"
+  },
+  {
+    "slug": "tottenham-hotspur-stadium",
+    "file": "images/spots/tottenham-hotspur-stadium.jpg",
+    "label": "トッテナム・ホットスパー・スタジアム",
+    "author": "Arne Müseler",
+    "license": "CC BY-SA 3.0 de",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:London_Tottenham_Hotspur_Stadium.jpg"
+  },
+  {
+    "slug": "st-john-smithfield",
+    "file": "images/spots/st-john-smithfield.jpg",
+    "label": "St. JOHN Smithfield",
+    "author": "ireas",
+    "license": "CC BY-SA 4.0",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:2014-08-07_st_john_0203.jpg"
+  },
+  {
+    "slug": "quality-chop-house",
+    "file": "images/spots/quality-chop-house.jpg",
+    "label": "The Quality Chop House",
+    "author": "Jwslubbock",
+    "license": "CC BY-SA 4.0",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:The_Quality_Chop_House,_Farringdon.jpg"
+  },
+  {
+    "slug": "monmouth-coffee",
+    "file": "images/spots/monmouth-coffee.jpg",
+    "label": "Monmouth Coffee Company",
+    "author": "Bex Walton from London, England",
+    "license": "CC BY 2.0",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:Monmouth_Coffee,_Borough_Market_(34814297014).jpg"
+  },
+  {
+    "slug": "vam-museum",
+    "file": "images/spots/vam-museum.jpg",
+    "label": "V&A 博物館 (Victoria and Albert Museum)",
+    "author": "Photograph by Mike Peel ( www.mikepeel.net ).",
+    "license": "CC BY-SA 4.0",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:At_Victoria_and_Albert_Museum_2024_017.jpg"
+  },
+  {
+    "slug": "smithfield-market",
+    "file": "images/spots/smithfield-market.jpg",
+    "label": "スミスフィールド市場 (Smithfield Market)",
+    "author": "Robert Lamb",
+    "license": "CC BY-SA 2.0",
+    "commonsUrl": "https://commons.wikimedia.org/wiki/File:View_along_West_Poultry_Avenue_from_West_Smithfield_-_geograph.org.uk_-_5272117.jpg"
+  }
+]

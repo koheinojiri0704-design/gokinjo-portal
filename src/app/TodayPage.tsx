@@ -6,12 +6,10 @@ import {
   CloudRain,
   Coffee,
   Compass,
-  ShieldAlert,
   Sparkles,
   Store,
   Sun,
   Tag,
-  TrainFront,
   Trophy
 } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -65,7 +63,6 @@ export function TodayContent({
   const checklistTotal = data.checklistTotal ?? 0;
   const checklistPct = checklistTotal > 0 ? Math.round((conqueredCount / checklistTotal) * 100) : 0;
 
-  const disruptedHomeLines = data.commuteLines.filter((l) => l.anchorGroup === "home" && l.isDisrupted).length;
   const WeatherSmallIcon = data.weather.todayCode >= 51 ? CloudRain : data.weather.todayCode <= 1 ? Sun : Cloud;
 
   return (
@@ -84,7 +81,9 @@ export function TodayContent({
               <span style={{ whiteSpace: "nowrap" }}>{data.areaLabels.office}</span>
             </div>
             <div>
-              <div className="hero-date">{data.londonDateHeader}（ロンドン時間）</div>
+              <div className="hero-date">
+                {data.londonDateHeader} · {data.weather.todaySummaryJa} {data.weather.tempMaxC}°/{data.weather.tempMinC}°C
+              </div>
               <h1 className="hero-headline">{data.headlineOneLiner}</h1>
             </div>
           </div>
@@ -101,35 +100,51 @@ export function TodayContent({
         </div>
       </section>
 
-      {/* 2. 天気・交通 クイックサマリー */}
-      <section className="glance-strip" aria-label="おでかけ前の天気・交通ひとめ">
-        <a href="#weather-commute-section" className="glance-pill">
-          <span style={{ display: "inline-flex", alignItems: "center", gap: "8px", minWidth: 0 }}>
-            <WeatherSmallIcon size={18} color="var(--accent)" aria-hidden="true" />
-            <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
-              <strong>{data.weather.todaySummaryJa}</strong> {data.weather.tempMaxC}°/{data.weather.tempMinC}°C · {rainLikely ? "傘が安心" : "歩きやすい天気"}
+      {/* 2. 今日のお楽しみクイック入口（お得・攻略・カフェ・天気） */}
+      <section className="glance-strip" aria-label="今日のお楽しみクイック案内">
+        {data.featuredDeals && data.featuredDeals.length > 0 ? (
+          <Link to="/events?tab=deals" className="glance-pill">
+            <span style={{ display: "inline-flex", alignItems: "center", gap: "8px", minWidth: 0 }}>
+              <Tag size={18} color="var(--accent)" aria-hidden="true" />
+              <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                <strong>{data.featuredDeals[0].badge}</strong> · {data.featuredDeals[0].title}
+              </span>
             </span>
-          </span>
-          <span style={{ fontSize: "12px", color: "var(--accent)", whiteSpace: "nowrap" }}>詳細 ↓</span>
-        </a>
+            <span style={{ fontSize: "12px", color: "var(--accent)", whiteSpace: "nowrap" }}>お得へ →</span>
+          </Link>
+        ) : (
+          <Link to="/places?view=cafes" className="glance-pill">
+            <span style={{ display: "inline-flex", alignItems: "center", gap: "8px", minWidth: 0 }}>
+              <Coffee size={18} color="var(--accent)" aria-hidden="true" />
+              <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                <strong>近く＆寄り道カフェ特集</strong> · ホッと一息できる名店へ
+              </span>
+            </span>
+            <span style={{ fontSize: "12px", color: "var(--accent)", whiteSpace: "nowrap" }}>探す →</span>
+          </Link>
+        )}
 
-        <Link to="/safety" className="glance-pill">
-          <span style={{ display: "inline-flex", alignItems: "center", gap: "8px", minWidth: 0 }}>
-            {data.highAlertCount > 0 ? (
-              <ShieldAlert size={18} color="var(--danger)" aria-hidden="true" />
-            ) : (
-              <TrainFront size={18} color="var(--ok)" aria-hidden="true" />
-            )}
-            <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
-              {data.alerts.length > 0
-                ? `交通・安全のお知らせ ${data.alerts.length}件`
-                : disruptedHomeLines > 0
-                  ? `自宅側路線で一部乱れあり`
-                  : `最寄り路線・交通確認`}
+        {checklistTotal > 0 ? (
+          <Link to="/walk?tab=checklist" className="glance-pill">
+            <span style={{ display: "inline-flex", alignItems: "center", gap: "8px", minWidth: 0 }}>
+              <Trophy size={18} color="var(--accent)" aria-hidden="true" />
+              <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                <strong>英国攻略リスト</strong> {conqueredCount}/{checklistTotal} 攻略済 · 次はどこへ？
+              </span>
             </span>
-          </span>
-          <span style={{ fontSize: "12px", color: "var(--accent)", whiteSpace: "nowrap" }}>確認 →</span>
-        </Link>
+            <span style={{ fontSize: "12px", color: "var(--accent)", whiteSpace: "nowrap" }}>攻略へ →</span>
+          </Link>
+        ) : (
+          <a href="#weather-commute-section" className="glance-pill">
+            <span style={{ display: "inline-flex", alignItems: "center", gap: "8px", minWidth: 0 }}>
+              <WeatherSmallIcon size={18} color="var(--accent)" aria-hidden="true" />
+              <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                <strong>{data.weather.todaySummaryJa}</strong> {data.weather.tempMaxC}°/{data.weather.tempMinC}°C · {rainLikely ? "傘があると安心" : "おでかけ日和"}
+              </span>
+            </span>
+            <span style={{ fontSize: "12px", color: "var(--accent)", whiteSpace: "nowrap" }}>天気 ↓</span>
+          </a>
+        )}
       </section>
 
       {/* 3. 今行きたいピックアップ（ご近所〜ロンドン近郊・日帰り） */}
@@ -170,13 +185,20 @@ export function TodayContent({
               const areaBadge = ev.area === "home" ? "自宅周辺" : ev.area === "office" ? "職場周辺" : "ロンドン・近郊";
               return (
                 <article key={ev.id} className="card card-interactive visual-card carousel-card">
-                  <Link to={`/event/${ev.id}`} className="visual-thumb-wrap" aria-hidden="true" tabIndex={-1}>
-                    <img src={vis.src} alt={vis.alt} className="visual-thumb" loading="lazy" />
-                    <div className="visual-thumb-badges">
-                      <span className="thumb-pill thumb-pill-gold">{areaBadge}</span>
-                      {ev.ticketNote?.includes("無料") && <span className="thumb-pill">無料あり</span>}
+                  {vis ? (
+                    <Link to={`/event/${ev.id}`} className="visual-thumb-wrap" aria-hidden="true" tabIndex={-1}>
+                      <img src={vis.src} alt={vis.alt} className="visual-thumb" loading="lazy" />
+                      <div className="visual-thumb-badges">
+                        <span className="thumb-pill thumb-pill-gold">{areaBadge}</span>
+                        {ev.ticketNote?.includes("無料") && <span className="thumb-pill">無料あり</span>}
+                      </div>
+                    </Link>
+                  ) : (
+                    <div className="editorial-card-head">
+                      <span className="chip chip-gold">{areaBadge}</span>
+                      {ev.ticketNote?.includes("無料") && <span className="chip chip-ok">無料あり</span>}
                     </div>
-                  </Link>
+                  )}
                   <div className="visual-card-body">
                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: "8px" }}>
                       <div style={{ minWidth: 0, flex: 1 }}>
@@ -371,13 +393,20 @@ export function TodayContent({
               const vis = getOpeningVisual(op);
               return (
                 <article key={op.id} className="card visual-card">
-                  <div className="visual-thumb-wrap">
-                    <img src={vis.src} alt={vis.alt} className="visual-thumb" loading="lazy" />
-                    <div className="visual-thumb-badges">
-                      <span className="thumb-pill thumb-pill-gold">話題の新店</span>
-                      <span className="thumb-pill">{op.category}</span>
+                  {vis ? (
+                    <div className="visual-thumb-wrap">
+                      <img src={vis.src} alt={vis.alt} className="visual-thumb" loading="lazy" />
+                      <div className="visual-thumb-badges">
+                        <span className="thumb-pill thumb-pill-gold">話題の新店</span>
+                        <span className="thumb-pill">{op.category}</span>
+                      </div>
                     </div>
-                  </div>
+                  ) : (
+                    <div className="editorial-card-head">
+                      <span className="chip chip-gold">話題の新店</span>
+                      <span className="chip">{op.category}</span>
+                    </div>
+                  )}
                   <div className="visual-card-body">
                     <div className="chip-row" style={{ marginBottom: "6px" }}>
                       <WalkTimeChip walkTimes={op.walkTimes} preferredAnchor={coupleState?.defaultAnchor ?? "home"} compact />
@@ -414,7 +443,7 @@ export function TodayContent({
                 {data.featuredChecklistSpot && (() => {
                   const spot = data.featuredChecklistSpot;
                   const vis = getChecklistVisual(spot);
-                  return (
+                  return vis ? (
                     <Link to="/walk?tab=checklist" className="visual-thumb-wrap" aria-hidden="true" tabIndex={-1}>
                       <img src={vis.src} alt={vis.alt} className="visual-thumb" loading="lazy" />
                       <div className="visual-thumb-badges">
@@ -422,6 +451,11 @@ export function TodayContent({
                         <span className="thumb-pill">{spot.areaTag}</span>
                       </div>
                     </Link>
+                  ) : (
+                    <div className="editorial-card-head">
+                      <span className="chip chip-gold">今日の攻略スポット</span>
+                      <span className="chip">{spot.areaTag}</span>
+                    </div>
                   );
                 })()}
                 <div className="visual-card-body">
@@ -463,15 +497,24 @@ export function TodayContent({
               const routeVis = getRouteVisual(data.todayRoute);
               return (
                 <article className="card card-interactive visual-card">
-                  <Link to={`/route/${data.todayRoute.id}`} className="visual-thumb-wrap" aria-hidden="true" tabIndex={-1} style={{ maxHeight: "150px" }}>
-                    <img src={routeVis.src} alt={routeVis.alt} className="visual-thumb" loading="lazy" />
-                    <div className="visual-thumb-badges">
-                      <span className="thumb-pill thumb-pill-gold">本日の歴史さんぽ</span>
-                      <span className="thumb-pill">
+                  {routeVis ? (
+                    <Link to={`/route/${data.todayRoute.id}`} className="visual-thumb-wrap" aria-hidden="true" tabIndex={-1} style={{ maxHeight: "150px" }}>
+                      <img src={routeVis.src} alt={routeVis.alt} className="visual-thumb" loading="lazy" />
+                      <div className="visual-thumb-badges">
+                        <span className="thumb-pill thumb-pill-gold">本日の歴史さんぽ</span>
+                        <span className="thumb-pill">
+                          {data.todayRoute.startAnchor === "home" ? "自宅発" : "職場発"} · 約{data.todayRoute.durationMinutes}分 ({data.todayRoute.distanceKm}km)
+                        </span>
+                      </div>
+                    </Link>
+                  ) : (
+                    <div className="editorial-card-head">
+                      <span className="chip chip-gold">本日の歴史さんぽ</span>
+                      <span className="chip">
                         {data.todayRoute.startAnchor === "home" ? "自宅発" : "職場発"} · 約{data.todayRoute.durationMinutes}分 ({data.todayRoute.distanceKm}km)
                       </span>
                     </div>
-                  </Link>
+                  )}
                   <div className="visual-card-body">
                     <h3 className="serif" style={{ fontSize: "1.08rem", display: "flex", alignItems: "center", gap: "6px" }}>
                       <Compass size={16} color="var(--accent)" aria-hidden="true" />

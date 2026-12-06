@@ -1,10 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
-import { CalendarDays, ExternalLink, Music, Plane, Tag, Ticket, TrainFront } from "lucide-react";
+import { CalendarDays, ExternalLink, Music, Plane, Sparkles, Tag, Ticket, TrainFront } from "lucide-react";
 import { useSearchParams } from "react-router-dom";
 import type { AreaId, CoupleState, DealCategory, DealItem, EventCategory, EventItem, UserRole } from "../../lib/types.ts";
 import { api } from "../lib/api.ts";
 import { formatLondonDateTime, getEventHorizon } from "../../lib/time.ts";
-import { getDealVisual } from "../lib/visuals.ts";
 import { EventCard } from "../components/EventCard.tsx";
 import { SourceBadge } from "../components/SourceBadge.tsx";
 
@@ -218,15 +217,22 @@ export function EventsContent({ events, deals = [], coupleState, onToggleSave, n
 
           <div className="outing-grid">
             {filteredDeals.map((deal) => {
-              const vis = getDealVisual(deal);
+              const DealIcon =
+                deal.category === "rail" || deal.category === "eurostar"
+                  ? TrainFront
+                  : deal.category === "flight"
+                    ? Plane
+                    : deal.category === "ticket"
+                      ? Ticket
+                      : Sparkles;
               return (
                 <article key={deal.id} className="card visual-card">
-                  <div className="visual-thumb-wrap">
-                    <img src={vis.src} alt={vis.alt} className="visual-thumb" loading="lazy" />
-                    <div className="visual-thumb-badges">
+                  <div className="deal-card-banner">
+                    <span style={{ display: "inline-flex", alignItems: "center", gap: "7px" }}>
+                      <DealIcon size={16} color="var(--accent)" aria-hidden="true" />
                       <span className="deal-badge">{deal.badge}</span>
-                      {deal.isLiveFeed && <span className="thumb-pill">最新RSS速報</span>}
-                    </div>
+                    </span>
+                    {deal.isLiveFeed && <span className="chip chip-gold">最新RSS速報</span>}
                   </div>
                   <div className="visual-card-body">
                     <h2 className="serif" style={{ fontSize: "1.12rem", lineHeight: 1.35 }}>

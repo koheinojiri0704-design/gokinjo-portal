@@ -9,6 +9,7 @@ import { isLikelyOpenNow } from "../../lib/time.ts";
 import { ShareTextModal } from "../components/ShareTextModal.tsx";
 import { SourceBadge } from "../components/SourceBadge.tsx";
 import { WalkTimeChip } from "../components/WalkTimeChip.tsx";
+import { getPlaceVisual } from "../lib/visuals.ts";
 
 const LazyMap = lazy(() => import("../components/LazyMap.tsx"));
 
@@ -66,6 +67,7 @@ export function PlaceDetailPage({ coupleState, userRole, onStateChange }: Props)
   const savedEntry = coupleState?.saved.find((s) => s.targetType === "place" && s.targetId === place.id);
   const visitedEntry = coupleState?.visited[place.id];
   const openNow = isLikelyOpenNow(place.openingHours);
+  const visual = getPlaceVisual(place);
 
   const handleToggleFavorite = async () => {
     const next = savedEntry
@@ -104,7 +106,12 @@ export function PlaceDetailPage({ coupleState, userRole, onStateChange }: Props)
         <ArrowLeft size={16} /> 戻る
       </button>
 
-      <article className="card">
+      <article className="card" style={{ overflow: "hidden" }}>
+        {visual && (
+          <div className="detail-hero-photo">
+            <img src={visual.src} alt={visual.alt} />
+          </div>
+        )}
         <div className="chip-row" style={{ marginBottom: "8px" }}>
           <span className="chip chip-accent">{place.category}</span>
           {openNow === true && <span className="chip chip-ok">今営業中</span>}

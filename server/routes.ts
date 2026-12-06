@@ -105,24 +105,17 @@ apiRouter.get("/today", async (_req, res) => {
   const deals = loadDeals().map(localizeDealItem);
   const meta = loadPipelineMeta();
 
-  // 第5章: ホーム画面に出すのは緊急度「高」と「中」のみ
+  // 第5章: ホーム画面に出すのは緊急度「高」と「中」のみ（画面下部セクションで整理表示）
   const activeAlerts = allAlerts.filter((a) => !a.resolved && (a.severity === "high" || a.severity === "medium"));
 
-  // 当日発生中の緊急度「高」がある場合のみヘッドラインで注意喚起し、平時はおでかけ気分の上がる見出しにする
-  const sameDayHigh = activeAlerts.find(
-    (a) => a.severity === "high" && a.validFrom.slice(0, 10) <= todayStr
-  );
-  const severeCommute = commuteLines.find(
-    (c) => c.severityScore <= 4 && c.lineId !== "waterloo-city" && c.lineId !== "district"
-  );
-  let headlineOneLiner = isWeekendFocusDayLondon(now)
-    ? "今日はどこに出かけよう？ ご近所＆ロンドンの注目スポット"
+  const featuredOutings = selectFeaturedOutings(allEvents, 8);
+  const featuredDeals = deals.slice(0, 3);
+  const featuredCafes = selectFeaturedCafes(places, 4);
+
+  // トップのカバー見出しは常にワクワクするおでかけ気分・季節の見出しにする（遅延や規制で上書きしない）
+  const headlineOneLiner = isWeekendFocusDayLondon(now)
+    ? "今日はどこへ出かけよう？ ご近所＆ロンドンの注目おでかけ"
     : getLondonSeasonalGreeting(now);
-  if (sameDayHigh) {
-    headlineOneLiner = sameDayHigh.title;
-  } else if (severeCommute) {
-    headlineOneLiner = `${severeCommute.name} で ${severeCommute.statusJa} が発生中`;
-  }
 
   // 今日・今夜のイベント（自宅編・職場編から最大3件）
   const todayLocalEvents = allEvents
@@ -136,10 +129,6 @@ apiRouter.get("/today", async (_req, res) => {
       return h === "weekend" || (isWeekendFocusDayLondon(now) && h === "today");
     })
     .slice(0, 3);
-
-  const featuredOutings = selectFeaturedOutings(allEvents, 8);
-  const featuredDeals = deals.slice(0, 3);
-  const featuredCafes = selectFeaturedCafes(places, 4);
 
   // 直近30日以内の開店から最大2件
   const recentOpenings = openings

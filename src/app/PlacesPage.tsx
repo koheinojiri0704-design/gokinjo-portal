@@ -347,15 +347,24 @@ export function PlacesPage({ coupleState, userRole, onStateChange }: Props) {
               const vis = getOpeningVisual(op);
               return (
                 <article key={op.id} className="card visual-card">
-                  <div className="visual-thumb-wrap">
-                    <img src={vis.src} alt={vis.alt} className="visual-thumb" loading="lazy" />
-                    <div className="visual-thumb-badges">
-                      <span className="thumb-pill thumb-pill-gold">
+                  {vis ? (
+                    <div className="visual-thumb-wrap">
+                      <img src={vis.src} alt={vis.alt} className="visual-thumb" loading="lazy" />
+                      <div className="visual-thumb-badges">
+                        <span className="thumb-pill thumb-pill-gold">
+                          {op.isUpcoming ? "開店予定" : isThisMonth ? "今月オープン" : "90日以内"}
+                        </span>
+                        <span className="thumb-pill">{op.category}</span>
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="editorial-card-head">
+                      <span className="chip chip-gold">
                         {op.isUpcoming ? "開店予定" : isThisMonth ? "今月オープン" : "90日以内"}
                       </span>
-                      <span className="thumb-pill">{op.category}</span>
+                      <span className="chip">{op.category}</span>
                     </div>
-                  </div>
+                  )}
                   <div className="visual-card-body">
                     <div className="chip-row" style={{ marginBottom: "6px" }}>
                       <WalkTimeChip walkTimes={op.walkTimes} showBoth compact />

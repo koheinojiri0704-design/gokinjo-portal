@@ -30,16 +30,26 @@ export function PlaceCard({
 
   return (
     <article className="card card-interactive visual-card">
-      <Link to={`/place/${place.id}`} className="visual-thumb-wrap" aria-hidden="true" tabIndex={-1}>
-        <img src={visual.src} alt={visual.alt} className="visual-thumb" loading="lazy" />
-        <div className="visual-thumb-badges">
-          <div style={{ display: "flex", gap: "5px", flexWrap: "wrap" }}>
-            <span className="thumb-pill thumb-pill-gold">{place.category}</span>
-            <span className="thumb-pill">{areaPill}</span>
+      {visual ? (
+        <Link to={`/place/${place.id}`} className="visual-thumb-wrap" aria-hidden="true" tabIndex={-1}>
+          <img src={visual.src} alt={visual.alt} className="visual-thumb" loading="lazy" />
+          <div className="visual-thumb-badges">
+            <div style={{ display: "flex", gap: "5px", flexWrap: "wrap" }}>
+              <span className="thumb-pill thumb-pill-gold">{place.category}</span>
+              <span className="thumb-pill">{areaPill}</span>
+            </div>
+            {openNow === true && <span className="thumb-pill">今営業中</span>}
           </div>
-          {openNow === true && <span className="thumb-pill">今営業中</span>}
+        </Link>
+      ) : (
+        <div className="editorial-card-head">
+          <div style={{ display: "flex", gap: "6px", flexWrap: "wrap", alignItems: "center" }}>
+            <span className="chip chip-gold">{place.category}</span>
+            <span className="chip">{areaPill}</span>
+          </div>
+          {openNow === true && <span className="chip chip-ok">今営業中</span>}
         </div>
-      </Link>
+      )}
 
       <div className="visual-card-body">
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: "10px" }}>

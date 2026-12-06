@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 import type { PipelineMeta } from "../../lib/types.ts";
 import { api } from "../lib/api.ts";
 import { formatLondonDateTime } from "../../lib/time.ts";
+import photoCredits from "../../data/photo-credits.json";
 
 export function SourcesPage() {
   const navigate = useNavigate();
@@ -94,6 +95,27 @@ export function SourcesPage() {
             </article>
           ))}
         </div>
+      </section>
+
+      <section className="section-block">
+        <details className="card">
+          <summary style={{ cursor: "pointer", fontWeight: 700, fontSize: "14px" }}>
+            掲載写真クレジット一覧（Wikimedia Commons / {photoCredits.length}件）
+          </summary>
+          <div style={{ marginTop: "10px", display: "flex", flexDirection: "column", gap: "8px", fontSize: "12px", color: "var(--ink-muted)" }}>
+            {photoCredits.map((c) => (
+              <div key={c.slug} style={{ borderTop: "1px solid var(--border)", paddingTop: "6px" }}>
+                <div style={{ color: "var(--ink)", fontWeight: 600 }}>{c.label}</div>
+                <div>
+                  Photo: {c.author} ({c.license}) ·{" "}
+                  <a href={c.commonsUrl} target="_blank" rel="noopener noreferrer">
+                    Wikimedia Commons ↗
+                  </a>
+                </div>
+              </div>
+            ))}
+          </div>
+        </details>
       </section>
     </main>
   );

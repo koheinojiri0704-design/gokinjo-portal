@@ -28,16 +28,26 @@ export function EventCard({
 
   return (
     <article className="card card-interactive visual-card">
-      <Link to={`/event/${event.id}`} className="visual-thumb-wrap" aria-hidden="true" tabIndex={-1}>
-        <img src={visual.src} alt={visual.alt} className="visual-thumb" loading="lazy" />
-        <div className="visual-thumb-badges">
-          <div style={{ display: "flex", gap: "5px", flexWrap: "wrap" }}>
-            <span className="thumb-pill thumb-pill-gold">{event.category}</span>
-            <span className="thumb-pill">{areaLabel}</span>
+      {visual ? (
+        <Link to={`/event/${event.id}`} className="visual-thumb-wrap" aria-hidden="true" tabIndex={-1}>
+          <img src={visual.src} alt={visual.alt} className="visual-thumb" loading="lazy" />
+          <div className="visual-thumb-badges">
+            <div style={{ display: "flex", gap: "5px", flexWrap: "wrap" }}>
+              <span className="thumb-pill thumb-pill-gold">{event.category}</span>
+              <span className="thumb-pill">{areaLabel}</span>
+            </div>
+            {isFree && <span className="thumb-pill">無料あり</span>}
           </div>
-          {isFree && <span className="thumb-pill">無料あり</span>}
+        </Link>
+      ) : (
+        <div className="editorial-card-head">
+          <div style={{ display: "flex", gap: "6px", flexWrap: "wrap", alignItems: "center" }}>
+            <span className="chip chip-gold">{event.category}</span>
+            <span className="chip">{areaLabel}</span>
+          </div>
+          {isFree && <span className="chip chip-ok">無料あり</span>}
         </div>
-      </Link>
+      )}
 
       <div className="visual-card-body">
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: "10px" }}>

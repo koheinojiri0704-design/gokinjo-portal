@@ -8,6 +8,7 @@ import { formatLondonDateTime } from "../../lib/time.ts";
 import { ShareTextModal } from "../components/ShareTextModal.tsx";
 import { SourceBadge } from "../components/SourceBadge.tsx";
 import { WalkTimeChip } from "../components/WalkTimeChip.tsx";
+import { getEventVisual } from "../lib/visuals.ts";
 
 const LazyMap = lazy(() => import("../components/LazyMap.tsx"));
 
@@ -47,6 +48,7 @@ export function EventDetailPage({ coupleState, userRole, onStateChange }: Props)
   }
 
   const savedEntry = coupleState?.saved.find((s) => s.targetType === "event" && s.targetId === event.id);
+  const visual = getEventVisual(event);
 
   const handleToggleFavorite = async () => {
     const next = savedEntry
@@ -71,7 +73,12 @@ export function EventDetailPage({ coupleState, userRole, onStateChange }: Props)
         <ArrowLeft size={16} /> 戻る
       </button>
 
-      <article className="card">
+      <article className="card" style={{ overflow: "hidden" }}>
+        {visual && (
+          <div className="detail-hero-photo">
+            <img src={visual.src} alt={visual.alt} />
+          </div>
+        )}
         <div className="chip-row" style={{ marginBottom: "8px" }}>
           <span className="chip chip-accent">{event.category}</span>
           {isEnded && <span className="chip chip-warn">このイベントは終了しました</span>}

@@ -478,20 +478,15 @@ export const staticApi = {
       .map(localizeAlert)
       .filter((a) => !a.resolved && (a.severity === "high" || a.severity === "medium"));
 
-    const sameDayHigh = activeAlerts.find(
-      (a) => a.severity === "high" && a.validFrom.slice(0, 10) <= todayStr
-    );
-    const severeCommute = tfl.commuteLines.find(
-      (c) => c.severityScore <= 4 && c.lineId !== "waterloo-city" && c.lineId !== "district"
-    );
-    let headlineOneLiner = isWeekendFocusDayLondon(now)
-      ? "今日はどこに出かけよう？ ご近所＆ロンドンの注目スポット"
+    const featuredOutings = selectFeaturedOutings(activeEvents, 8);
+    const deals = (bundle.deals ?? []).map(localizeDealItem);
+    const featuredDeals = deals.slice(0, 3);
+    const featuredCafes = selectFeaturedCafes(bundle.places, 4);
+    const checklist = bundle.checklist ?? [];
+
+    const headlineOneLiner = isWeekendFocusDayLondon(now)
+      ? "今日はどこへ出かけよう？ ご近所＆ロンドンの注目おでかけ"
       : getLondonSeasonalGreeting(now);
-    if (sameDayHigh) {
-      headlineOneLiner = sameDayHigh.title;
-    } else if (severeCommute) {
-      headlineOneLiner = `${severeCommute.name} で ${severeCommute.statusJa} が発生中`;
-    }
 
     const todayLocalEvents = activeEvents
       .filter((e) => (e.area === "home" || e.area === "office") && getEventHorizon(e.startsAt, e.endsAt, now) === "today")
@@ -503,12 +498,6 @@ export const staticApi = {
         return h === "weekend" || (isWeekendFocusDayLondon(now) && h === "today");
       })
       .slice(0, 3);
-
-    const featuredOutings = selectFeaturedOutings(activeEvents, 8);
-    const deals = (bundle.deals ?? []).map(localizeDealItem);
-    const featuredDeals = deals.slice(0, 3);
-    const featuredCafes = selectFeaturedCafes(bundle.places, 4);
-    const checklist = bundle.checklist ?? [];
 
     const recentOpenings = openings
       .filter((o) => {

@@ -63,6 +63,8 @@ describe("Empty data resilience (alerts=0, events=0, openings=0)", () => {
     );
 
     expect(screen.getByText("季節の一言: 冬晴れの散歩日和です。")).toBeTruthy();
+    expect(screen.getByText(/近く＆寄り道カフェ特集/)).toBeTruthy();
+    expect(screen.queryByText(/交通・安全のお知らせ/)).toBeNull();
     expect(screen.queryByLabelText("安全・交通アラート")).toBeNull();
     expect(screen.queryByText(/問題なし/)).toBeNull();
     expect(screen.queryByLabelText("今日と今夜のイベント")).toBeNull();

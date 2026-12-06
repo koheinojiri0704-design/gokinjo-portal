@@ -336,20 +336,30 @@ export function WalkPage({ coupleState, userRole, onStateChange }: Props) {
                     className="card visual-card"
                     style={isConquered ? { borderColor: "color-mix(in srgb, var(--ok) 45%, var(--border))" } : undefined}
                   >
-                    <div className="visual-thumb-wrap">
-                      <img src={vis.src} alt={vis.alt} className="visual-thumb" loading="lazy" />
-                      <div className="visual-thumb-badges">
-                        <div style={{ display: "flex", gap: "5px", flexWrap: "wrap" }}>
-                          <span className="thumb-pill thumb-pill-gold">{regLabel}</span>
-                          <span className="thumb-pill">{spot.areaTag}</span>
+                    {vis ? (
+                      <div className="visual-thumb-wrap">
+                        <img src={vis.src} alt={vis.alt} className="visual-thumb" loading="lazy" />
+                        <div className="visual-thumb-badges">
+                          <div style={{ display: "flex", gap: "5px", flexWrap: "wrap" }}>
+                            <span className="thumb-pill thumb-pill-gold">{regLabel}</span>
+                            <span className="thumb-pill">{spot.areaTag}</span>
+                          </div>
+                          {isConquered && (
+                            <span className="thumb-pill" style={{ background: "rgba(38, 92, 66, 0.92)" }}>
+                              攻略済 ✓
+                            </span>
+                          )}
                         </div>
-                        {isConquered && (
-                          <span className="thumb-pill" style={{ background: "rgba(38, 92, 66, 0.92)" }}>
-                            攻略済 ✓
-                          </span>
-                        )}
                       </div>
-                    </div>
+                    ) : (
+                      <div className="editorial-card-head">
+                        <div style={{ display: "flex", gap: "6px", flexWrap: "wrap" }}>
+                          <span className="chip chip-gold">{regLabel}</span>
+                          <span className="chip">{spot.areaTag}</span>
+                        </div>
+                        {isConquered && <span className="chip chip-ok">攻略済 ✓</span>}
+                      </div>
+                    )}
 
                     <div className="visual-card-body">
                       <h2 className="serif" style={{ fontSize: "1.15rem", lineHeight: 1.3 }}>
@@ -511,13 +521,20 @@ export function WalkPage({ coupleState, userRole, onStateChange }: Props) {
               const vis = getRouteVisual(r);
               return (
                 <article key={r.id} className="card card-interactive visual-card">
-                  <Link to={`/route/${r.id}`} className="visual-thumb-wrap" aria-hidden="true" tabIndex={-1}>
-                    <img src={vis.src} alt={vis.alt} className="visual-thumb" loading="lazy" />
-                    <div className="visual-thumb-badges">
-                      <span className="thumb-pill thumb-pill-gold">{r.startAnchor === "home" ? "自宅発" : "職場発"}</span>
-                      <span className="thumb-pill">約{r.durationMinutes}分 / {r.distanceKm}km</span>
+                  {vis ? (
+                    <Link to={`/route/${r.id}`} className="visual-thumb-wrap" aria-hidden="true" tabIndex={-1}>
+                      <img src={vis.src} alt={vis.alt} className="visual-thumb" loading="lazy" />
+                      <div className="visual-thumb-badges">
+                        <span className="thumb-pill thumb-pill-gold">{r.startAnchor === "home" ? "自宅発" : "職場発"}</span>
+                        <span className="thumb-pill">約{r.durationMinutes}分 / {r.distanceKm}km</span>
+                      </div>
+                    </Link>
+                  ) : (
+                    <div className="editorial-card-head">
+                      <span className="chip chip-gold">{r.startAnchor === "home" ? "自宅発" : "職場発"}</span>
+                      <span className="chip">約{r.durationMinutes}分 / {r.distanceKm}km</span>
                     </div>
-                  </Link>
+                  )}
                   <div className="visual-card-body">
                     {r.season && (
                       <div className="chip-row" style={{ marginBottom: "6px" }}>

@@ -1,7 +1,7 @@
 /// <reference lib="webworker" />
 import { cleanupOutdatedCaches, precacheAndRoute } from "workbox-precaching";
 import { registerRoute } from "workbox-routing";
-import { NetworkFirst, StaleWhileRevalidate } from "workbox-strategies";
+import { CacheFirst, NetworkFirst, StaleWhileRevalidate } from "workbox-strategies";
 import { ExpirationPlugin } from "workbox-expiration";
 
 declare let self: ServiceWorkerGlobalScope & {
@@ -10,6 +10,20 @@ declare let self: ServiceWorkerGlobalScope & {
 
 cleanupOutdatedCaches();
 precacheAndRoute(self.__WB_MANIFEST);
+
+// Matched spot photos cached lazily on view so initial PWA precache stays lightweight
+registerRoute(
+  ({ url }) => url.pathname.includes("/images/spots/"),
+  new CacheFirst({
+    cacheName: "gokinjo-spot-photos-v1",
+    plugins: [
+      new ExpirationPlugin({
+        maxEntries: 100,
+        maxAgeSeconds: 30 * 24 * 60 * 60
+      })
+    ]
+  })
+);
 
 // API responses cached with NetworkFirst so Today / Places / Saved / Walk work offline
 registerRoute(

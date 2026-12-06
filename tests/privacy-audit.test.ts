@@ -30,7 +30,8 @@ describe("Chapter 3.3 Privacy Audit & Source Completeness", () => {
       path.join(root, "data/routes.json"),
       path.join(root, "data/checklist.json"),
       path.join(root, "data/deals-curated.json"),
-      path.join(root, "data/official-curated.json")
+      path.join(root, "data/official-curated.json"),
+      path.join(root, "data/photo-credits.json")
     ];
     const generatedDeals = path.join(root, "data/generated/deals.json");
     if (fs.existsSync(generatedDeals)) {

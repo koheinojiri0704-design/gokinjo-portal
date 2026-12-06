@@ -41,6 +41,7 @@ describe("Express API endpoints & privacy runtime guarantees", () => {
     expect(Array.isArray(json.featuredDeals)).toBe(true);
     expect(Array.isArray(json.featuredCafes)).toBe(true);
     expect(typeof json.checklistTotal).toBe("number");
+    expect(json.headlineOneLiner).not.toMatch(/大幅遅延|運転見合わせ|道路規制/);
     expect(containsForbiddenPersonalInfo(text)).toBe(false);
 
     const secretLat = process.env.HOME_ANCHOR_LAT;
