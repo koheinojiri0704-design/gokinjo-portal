@@ -68,7 +68,8 @@ export function TodayContent({
           />
           <div className="hero-scrim">
             <div className="hero-kicker">
-              <span>{data.areaLabels.home} ＆ {data.areaLabels.office}</span>
+              <span style={{ whiteSpace: "nowrap" }}>{data.areaLabels.home} ＆</span>
+              <span style={{ whiteSpace: "nowrap" }}>{data.areaLabels.office}</span>
             </div>
             <div>
               <div className="hero-date">{data.londonDateHeader}（ロンドン時間）</div>
@@ -125,7 +126,7 @@ export function TodayContent({
           <div className="section-head">
             <h2 className="section-title">
               <Sparkles size={18} color="var(--accent)" aria-hidden="true" />
-              <span>今行きたい！おでかけピックアップ</span>
+              <span>今行きたいピックアップ</span>
             </h2>
             <Link to="/events" className="section-link">すべて見る →</Link>
           </div>

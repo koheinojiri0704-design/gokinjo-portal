@@ -26,17 +26,23 @@ export function getEventVisual(event: EventItem): VisualAsset {
       accentTag
     };
   }
-  if (text.includes("conservatory") || text.includes("植物園")) {
-    return {
-      src: imgPath("barbican-arts.jpg"),
-      alt: "バービカン・センターの陽光あふれる熱帯植物園（コンサバトリー）",
-      accentTag
-    };
-  }
   if (text.includes("londonmuseum") || text.includes("smithfield") || event.id.startsWith("lm-")) {
     return {
       src: imgPath("smithfield-museum.jpg"),
       alt: "歴史あるスミスフィールドの街並みとロンドン博物館周辺",
+      accentTag
+    };
+  }
+  if (
+    text.includes("conservatory") ||
+    text.includes("植物園") ||
+    text.includes("yuko-mohri") ||
+    text.includes("ryman") ||
+    event.category === "展示"
+  ) {
+    return {
+      src: imgPath("barbican-arts.jpg"),
+      alt: "バービカン・センターの陽光あふれる熱帯植物園・アート空間",
       accentTag
     };
   }
@@ -54,7 +60,7 @@ export function getEventVisual(event: EventItem): VisualAsset {
       accentTag: event.area === "london" ? "ロンドン注目" : accentTag
     };
   }
-  if (text.includes("barbican") || text.includes("gallery") || text.includes("exhibition") || event.category === "展示") {
+  if (text.includes("barbican") || text.includes("gallery") || text.includes("exhibition")) {
     return {
       src: imgPath("barbican-arts.jpg"),
       alt: "バービカン・センターの建築とアート空間",
