@@ -104,45 +104,45 @@ export function TodayContent({
       <section className="glance-strip" aria-label="今日のお楽しみクイック案内">
         {data.featuredDeals && data.featuredDeals.length > 0 ? (
           <Link to="/events?tab=deals" className="glance-pill">
-            <span style={{ display: "inline-flex", alignItems: "center", gap: "8px", minWidth: 0 }}>
-              <Tag size={18} color="var(--accent)" aria-hidden="true" />
-              <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+            <span style={{ display: "inline-flex", alignItems: "center", gap: "8px", minWidth: 0, flex: 1 }}>
+              <Tag size={18} color="var(--accent)" aria-hidden="true" style={{ flexShrink: 0 }} />
+              <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", minWidth: 0 }}>
                 <strong>{data.featuredDeals[0].badge}</strong> · {data.featuredDeals[0].title}
               </span>
             </span>
-            <span style={{ fontSize: "12px", color: "var(--accent)", whiteSpace: "nowrap" }}>お得へ →</span>
+            <span style={{ fontSize: "12px", color: "var(--accent)", whiteSpace: "nowrap", flexShrink: 0 }}>お得へ →</span>
           </Link>
         ) : (
           <Link to="/places?view=cafes" className="glance-pill">
-            <span style={{ display: "inline-flex", alignItems: "center", gap: "8px", minWidth: 0 }}>
-              <Coffee size={18} color="var(--accent)" aria-hidden="true" />
-              <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+            <span style={{ display: "inline-flex", alignItems: "center", gap: "8px", minWidth: 0, flex: 1 }}>
+              <Coffee size={18} color="var(--accent)" aria-hidden="true" style={{ flexShrink: 0 }} />
+              <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", minWidth: 0 }}>
                 <strong>近く＆寄り道カフェ特集</strong> · ホッと一息できる名店へ
               </span>
             </span>
-            <span style={{ fontSize: "12px", color: "var(--accent)", whiteSpace: "nowrap" }}>探す →</span>
+            <span style={{ fontSize: "12px", color: "var(--accent)", whiteSpace: "nowrap", flexShrink: 0 }}>探す →</span>
           </Link>
         )}
 
         {checklistTotal > 0 ? (
           <Link to="/walk?tab=checklist" className="glance-pill">
-            <span style={{ display: "inline-flex", alignItems: "center", gap: "8px", minWidth: 0 }}>
-              <Trophy size={18} color="var(--accent)" aria-hidden="true" />
-              <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+            <span style={{ display: "inline-flex", alignItems: "center", gap: "8px", minWidth: 0, flex: 1 }}>
+              <Trophy size={18} color="var(--accent)" aria-hidden="true" style={{ flexShrink: 0 }} />
+              <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", minWidth: 0 }}>
                 <strong>英国攻略リスト</strong> {conqueredCount}/{checklistTotal} 攻略済 · 次はどこへ？
               </span>
             </span>
-            <span style={{ fontSize: "12px", color: "var(--accent)", whiteSpace: "nowrap" }}>攻略へ →</span>
+            <span style={{ fontSize: "12px", color: "var(--accent)", whiteSpace: "nowrap", flexShrink: 0 }}>攻略へ →</span>
           </Link>
         ) : (
           <a href="#weather-commute-section" className="glance-pill">
-            <span style={{ display: "inline-flex", alignItems: "center", gap: "8px", minWidth: 0 }}>
-              <WeatherSmallIcon size={18} color="var(--accent)" aria-hidden="true" />
-              <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+            <span style={{ display: "inline-flex", alignItems: "center", gap: "8px", minWidth: 0, flex: 1 }}>
+              <WeatherSmallIcon size={18} color="var(--accent)" aria-hidden="true" style={{ flexShrink: 0 }} />
+              <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", minWidth: 0 }}>
                 <strong>{data.weather.todaySummaryJa}</strong> {data.weather.tempMaxC}°/{data.weather.tempMinC}°C · {rainLikely ? "傘があると安心" : "おでかけ日和"}
               </span>
             </span>
-            <span style={{ fontSize: "12px", color: "var(--accent)", whiteSpace: "nowrap" }}>天気 ↓</span>
+            <span style={{ fontSize: "12px", color: "var(--accent)", whiteSpace: "nowrap", flexShrink: 0 }}>天気 ↓</span>
           </a>
         )}
       </section>
